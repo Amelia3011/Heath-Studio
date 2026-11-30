@@ -289,7 +289,7 @@
                 <img src="Untitled design.png" alt="Golf course green" class="absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/228b22/ffffff?text=GOLF+GREEN'">
             </section>
 
-            <!-- Spotted on the Fairways — Looping 5-Photo Community Slideshow & Customer Reviews -->
+            <!-- Spotted on the Fairways — Looping Community Slideshow & Customer Reviews -->
             <section id="clubhouse" class="py-16 md:py-24 bg-white border-t border-[#4c111f]/10 scroll-mt-24">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
@@ -307,12 +307,12 @@
                         </div>
                     </div>
 
-                    <!-- Seamless Infinite-Looping 5-Photo "In The Bag" Slideshow (Pauses on Hover, Tap to Zoom) -->
+                    <!-- Seamless Infinite-Looping "In The Bag" Slideshow (Pauses on Hover, Tap to Zoom) -->
                     <div class="community-slideshow-wrap relative overflow-hidden mb-10 py-2">
                         <div class="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-white to-transparent z-10"></div>
                         <div class="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-white to-transparent z-10"></div>
                         <div id="communitySlideshowTrack" class="animate-community-loop flex items-stretch">
-                            <!-- 5 customer bag photos injected & looped seamlessly via JS -->
+                            <!-- Customer bag photos injected & looped seamlessly via JS -->
                         </div>
                     </div>
 
@@ -1108,7 +1108,7 @@
    <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-       import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, orderBy, limit, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, orderBy, limit, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = 'heath-studio-dev';
         const firebaseConfig = {
@@ -1124,18 +1124,28 @@
         const db = getFirestore(app);
         const auth = getAuth(app);
 
+        // Skip Firebase cloud calls inside temporary preview sandboxes where the API key's domain lock blocks requests
+        const isPreviewSandbox = window.location.protocol === 'blob:' || window.location.href.includes('scf.usercontent.goog');
+
         async function authenticate() {
+            if (isPreviewSandbox) return;
             try {
                 await signInAnonymously(auth);
             } catch (error) {
-                console.error("Firebase Auth Error:", error);
+                const msg = error?.code || error?.message || '';
+                if (msg.includes('requests-from-referer')) {
+                    console.warn("Firebase Auth blocked on this preview domain (allowed on your live site).");
+                } else {
+                    console.error("Firebase Auth Error:", error);
+                }
             }
         }
         const authReady = authenticate();
 
         window.generateUniversalOrderID = async function() {
-            if (!db || !auth) return generateLocalFallbackID();
+            if (!db || !auth || isPreviewSandbox) return generateLocalFallbackID();
             try {
+                await authReady;
                 if (!auth.currentUser) await signInAnonymously(auth);
                 const counterRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_metadata', 'order_counter');
                 const docSnap = await getDoc(counterRef);
@@ -1148,11 +1158,32 @@
             }
         };
 
-        window.fetchCloudReviews = async function() {
-            if (!db) return [];
+        // Real-time listener for Clubhouse reviews (syncs across all devices automatically)
+        window.startLiveReviewsSync = async function(onReviewsUpdated) {
+            if (!db || isPreviewSandbox) return;
             try {
+                await authReady;
                 const reviewsCol = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
-                const q = query(reviewsCol, orderBy('createdAt', 'desc'), limit(12));
+                const q = query(reviewsCol, orderBy('createdAt', 'desc'), limit(50));
+                onSnapshot(q, (snap) => {
+                    const cloudReviews = snap.docs.map(d => d.data());
+                    if (typeof onReviewsUpdated === 'function') {
+                        onReviewsUpdated(cloudReviews);
+                    }
+                }, (error) => {
+                    console.warn("Cloud reviews unavailable (check Firestore Rules for public read):", error.code || error.message);
+                });
+            } catch (error) {
+                console.warn("Start Reviews Sync skipped:", error.code || error.message);
+            }
+        };
+
+        window.fetchCloudReviews = async function() {
+            if (!db || isPreviewSandbox) return [];
+            try {
+                await authReady;
+                const reviewsCol = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
+                const q = query(reviewsCol, orderBy('createdAt', 'desc'), limit(50));
                 const snap = await getDocs(q);
                 return snap.docs.map(d => d.data());
             } catch (error) {
@@ -1162,8 +1193,9 @@
         };
 
         window.saveCloudReview = async function(reviewObj) {
-            if (!db || !auth) return false;
+            if (!db || !auth || isPreviewSandbox) return false;
             try {
+                await authReady;
                 if (!auth.currentUser) await signInAnonymously(auth);
                 const reviewsCol = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
                 await addDoc(reviewsCol, reviewObj);
@@ -1178,13 +1210,15 @@
             const randomNum = Math.floor(Math.random() * 90000 + 10000);
             return `HTHG-${randomNum}`;
         }
-   const inventoryRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_metadata', 'inventory');
 
-        // 1. Listen to live stock in real time (auto-creates inventory doc on first run)
-        window.startLiveStockSync = function(allProductsList, onStockUpdated) {
+        const inventoryRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_metadata', 'inventory');
+
+        // 1. Listen to live stock in real time (auto-creates inventory doc or adds any new/renamed keys)
+        window.startLiveStockSync = async function(allProductsList, onStockUpdated) {
+            if (!db || isPreviewSandbox) return;
+            await authReady;
             onSnapshot(inventoryRef, async (snap) => {
                 if (!snap.exists()) {
-                    // First-time setup: automatically upload your current HTML stock counts to Firebase!
                     const initialStock = {};
                     allProductsList.forEach(prod => {
                         prod.colors.forEach(c => {
@@ -1194,7 +1228,6 @@
                         });
                     });
                     try {
-                        await authReady;
                         await setDoc(inventoryRef, initialStock);
                     } catch (e) {
                         console.error("Initial stock upload error:", e);
@@ -1203,27 +1236,54 @@
                 }
 
                 const cloudStock = snap.data() || {};
+                const missingKeys = {};
+
                 allProductsList.forEach(prod => {
                     prod.colors.forEach(c => {
                         Object.keys(c.stock || {}).forEach(clubType => {
                             const key = `${prod.series} - ${c.name} - ${clubType}`;
                             if (typeof cloudStock[key] === 'number') {
                                 c.stock[clubType] = cloudStock[key];
+                            } else {
+                                // New or renamed colorway detected — seed it into Firebase without overwriting other items
+                                missingKeys[key] = c.stock[clubType];
                             }
                         });
                     });
                 });
 
+                if (Object.keys(missingKeys).length > 0) {
+                    try {
+                        await setDoc(inventoryRef, missingKeys, { merge: true });
+                    } catch (e) {
+                        console.error("Sync missing stock keys error:", e);
+                    }
+                }
+
                 if (typeof onStockUpdated === 'function') onStockUpdated();
+            }, (error) => {
+                console.warn("Cloud stock sync unavailable (check Firestore Rules for public read):", error.code || error.message);
             });
         };
 
-        // 2. Safely deduct purchased items in Firebase (never goes below 0)
-        window.deductStockInFirebase = async function(purchasedItems) {
-            if (!Array.isArray(purchasedItems) || purchasedItems.length === 0) return;
+        // 2. Safely deduct purchased items in Firebase (checks pending_orders.deducted so webhook + browser NEVER double-deduct)
+        window.deductStockInFirebase = async function(purchasedItems, orderId = null) {
+            if (isPreviewSandbox || !Array.isArray(purchasedItems) || purchasedItems.length === 0) return;
             try {
                 await authReady;
+                if (!auth.currentUser) await signInAnonymously(auth);
+
                 await runTransaction(db, async (transaction) => {
+                    let orderRef = null;
+                    if (orderId) {
+                        orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_orders', orderId);
+                        const orderSnap = await transaction.get(orderRef);
+                        if (orderSnap.exists() && orderSnap.data().deducted === true) {
+                            console.log("Stock already deducted for order:", orderId);
+                            return;
+                        }
+                    }
+
                     const snap = await transaction.get(inventoryRef);
                     if (!snap.exists()) return;
 
@@ -1239,17 +1299,23 @@
                     });
 
                     transaction.update(inventoryRef, updates);
+
+                    if (orderRef) {
+                        transaction.set(orderRef, { deducted: true, deductedAt: Date.now() }, { merge: true });
+                    }
                 });
                 console.log("Live stock deducted in Firebase!");
             } catch (err) {
                 console.error("Stock deduction error:", err);
             }
-        }; 
-    // 3. Save pending order items so HitPay's webhook knows what to deduct
+        };
+
+        // 3. Save pending order items so HitPay's webhook (or browser return) knows what to deduct
         window.savePendingOrderToFirebase = async function(orderId, cartItems) {
-            if (!orderId || !Array.isArray(cartItems) || cartItems.length === 0) return;
+            if (isPreviewSandbox || !orderId || !Array.isArray(cartItems) || cartItems.length === 0) return;
             try {
                 await authReady;
+                if (!auth.currentUser) await signInAnonymously(auth);
                 const orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_orders', orderId);
                 const itemKeys = cartItems.map(i => `${i.series} - ${i.color} - ${i.type}`);
                 await setDoc(orderRef, {
@@ -1261,14 +1327,12 @@
                 console.error("Save pending order error:", err);
             }
         };
-
    </script>
 
 
     <script>
         // ============================================================
-        // NEW: 5 Customer Bag Photos for Looping Community Slideshow
-        // Replace 'customer1.jpg'..'customer5.jpg' with your 5 photo filenames!
+        // Customer Bag Photos for Looping Community Slideshow
         // ============================================================
         const communityPhotos = [
             { img: 'Clubhouse1.JPG', handle: '@amrrhkmi', caption: 'Tartan Crimson • KL' },
@@ -1500,7 +1564,7 @@
         let discountAmount = 0;
 
         // ----------------------------------------------------
-        // LOOPING COMMUNITY SLIDESHOW (5 Customer Photos)
+        // LOOPING COMMUNITY SLIDESHOW (Customer Photos)
         // ----------------------------------------------------
         function renderCommunitySlideshow() {
             const track = document.getElementById('communitySlideshowTrack');
@@ -1516,7 +1580,6 @@
                 </div>
             `;
 
-            // Duplicate the 5 photos once so CSS translateX(-50%) loops seamlessly with zero jump
             const loopedSlides = [...communityPhotos, ...communityPhotos];
             track.innerHTML = loopedSlides.map(buildSlideCard).join('');
         }
@@ -1600,7 +1663,7 @@
             startDropCountdown();
             setupEventListeners();
             renderProductGrids();
-             if (typeof window.startLiveStockSync === 'function') {
+            if (typeof window.startLiveStockSync === 'function') {
                 window.startLiveStockSync(allProducts, () => {
                     renderShopAllGrid();
                     if (currentModalProduct && !document.getElementById('productModal').classList.contains('hidden')) {
@@ -1617,7 +1680,7 @@
         });
 
         // ----------------------------------------------------
-        // COMMUNITY REVIEWS (Display + Leave a Review Modal)
+        // COMMUNITY REVIEWS (Live Real-Time Sync + Leave a Review Modal)
         // ----------------------------------------------------
         function escapeHtml(str) {
             return String(str || '')
@@ -1681,7 +1744,13 @@
             const localReviews = loadLocalReviews();
             renderReviews([...localReviews, ...DEFAULT_REVIEWS]);
 
-            if (typeof window.fetchCloudReviews === 'function') {
+            if (typeof window.startLiveReviewsSync === 'function') {
+                window.startLiveReviewsSync((cloudReviews) => {
+                    if (cloudReviews && cloudReviews.length > 0) {
+                        renderReviews([...cloudReviews, ...DEFAULT_REVIEWS]);
+                    }
+                });
+            } else if (typeof window.fetchCloudReviews === 'function') {
                 const cloudReviews = await window.fetchCloudReviews();
                 if (cloudReviews && cloudReviews.length > 0) {
                     renderReviews([...cloudReviews, ...DEFAULT_REVIEWS]);
@@ -1778,8 +1847,6 @@
                 await window.saveCloudReview(newReview);
             }
 
-            await loadAndRenderReviews();
-
             okEl.innerHTML = '<i class="fas fa-check-circle mr-1.5"></i>Thank you! Your review is now live on our page.';
             okEl.classList.remove('hidden');
             btn.disabled = false;
@@ -1826,11 +1893,27 @@
         }
 
         // ----------------------------------------------------
-        // PAYMENT STATUS CHECK
+        // PAYMENT STATUS CHECK (With Double-Deduction-Safe Stock Sync)
         // ----------------------------------------------------
         function checkPaymentStatus() {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('status') === 'success' || urlParams.get('status') === 'completed' || urlParams.has('reference')) {
+                // Deduct purchased items in Firebase (safely skips if HitPay webhook already deducted this orderID)
+                try {
+                    const pendingRaw = localStorage.getItem('heath_pending_order_v1');
+                    if (pendingRaw) {
+                        const parsed = JSON.parse(pendingRaw);
+                        localStorage.removeItem('heath_pending_order_v1');
+                        const pendingItems = Array.isArray(parsed) ? parsed : (parsed.items || []);
+                        const pendingOrderId = Array.isArray(parsed) ? null : (parsed.orderID || null);
+                        if (pendingItems.length > 0 && typeof window.deductStockInFirebase === 'function') {
+                            window.deductStockInFirebase(pendingItems, pendingOrderId);
+                        }
+                    }
+                } catch (e) {
+                    console.error('Pending order deduction read error:', e);
+                }
+
                 const successModal = document.getElementById('successModal');
                 const backdrop = document.getElementById('successModalBackdrop');
                 const content = document.getElementById('successModalContent');
@@ -2528,7 +2611,6 @@
             const colorData = currentModalProduct.colors[selectedColorIndex];
             const primaryImg = getSelectedItemImage(colorData, type);
 
-            // Use per-colorway galleryImages when available so switching swatches shows that colorway's angles
             const extraAngles = colorData.galleryImages || currentModalProduct.slideshowImages || [];
             const gallerySet = [primaryImg, ...extraAngles].filter(Boolean);
             modalGalleryImages = [...new Set(gallerySet)];
@@ -2975,7 +3057,7 @@
             document.body.removeChild(tempInput);
         }
 
-          window.trackJTParcel = function(event) {
+        window.trackJTParcel = function(event) {
             event.preventDefault();
             const inputEl = document.getElementById('jtTrackingInput');
             const errEl = document.getElementById('jtTrackError');
@@ -3405,10 +3487,11 @@
                 payload.append("send_email", "true"); 
                 payload.append("redirect_url", window.location.origin + window.location.pathname + "?status=success"); 
                 payload.append("webhook", window.location.origin + "/webhook");
+
                 try {
                     if (typeof window.savePendingOrderToFirebase === 'function') {
-                    await window.savePendingOrderToFirebase(orderID, cart);
-                }
+                        await window.savePendingOrderToFirebase(orderID, cart);
+                    }
                     const response = await fetch("/checkout", {
                         method: "POST",
                         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -3416,8 +3499,8 @@
                     });
                     const data = await response.json();
                     if (response.ok && data.url) {
-                        // Save items temporarily so we can deduct stock when HitPay returns ?status=success
-                        localStorage.setItem('heath_pending_order_v1', JSON.stringify(cart));
+                        // Save orderID + items so browser return can deduct stock safely if webhook hasn't already
+                        localStorage.setItem('heath_pending_order_v1', JSON.stringify({ orderID, items: cart }));
                         window.location.href = data.url;
                     }
                     else throw new Error("API Error");
