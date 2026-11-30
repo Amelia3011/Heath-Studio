@@ -1022,6 +1022,29 @@
         </div>
     </div>
 
+    <!-- Payment Incomplete / Forgot to Pay Modal -->
+    <div id="unpaidModal" class="fixed inset-0 z-[90] hidden items-center justify-center">
+        <div class="absolute inset-0 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity duration-300 opacity-0" id="unpaidModalBackdrop" onclick="closeUnpaidModal(true)"></div>
+        <div class="bg-white rounded-2xl w-full max-w-md m-4 relative z-10 shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col items-center p-8 md:p-10 text-center" id="unpaidModalContent">
+            <button type="button" onclick="closeUnpaidModal(true)" class="absolute top-4 right-4 text-gray-400 hover:text-[#4c111f] w-9 h-9 rounded-full flex items-center justify-center focus:outline-none transition-colors" aria-label="Close payment reminder">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mb-6 shadow-inner border border-amber-100">
+                <i class="fas fa-credit-card text-3xl text-amber-600"></i>
+            </div>
+            <h2 class="font-serif text-3xl font-bold text-[#4c111f] mb-3">Forgot to Make Payment?</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed text-sm sm:text-base">Your order isn't confirmed yet because payment wasn't completed. Your items are still saved in your cart — complete payment now to proceed with your order.</p>
+            <div class="w-full space-y-3">
+                <button type="button" onclick="resumeUnpaidOrder()" class="w-full bg-[#4c111f] text-white py-3.5 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg active:scale-95 focus:outline-none">
+                    Complete Payment Now
+                </button>
+                <button type="button" onclick="reviewUnpaidCart()" class="w-full bg-gray-100 text-[#4c111f] py-3 rounded-xl font-bold hover:bg-gray-200 transition-colors text-sm focus:outline-none">
+                    Review My Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Leave a Review Modal -->
     <div id="reviewModal" class="fixed inset-0 z-[95] hidden items-center justify-center">
         <div class="absolute inset-0 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity duration-300 opacity-0" id="reviewModalBackdrop" onclick="closeReviewModal()"></div>
@@ -1558,6 +1581,7 @@
         let shopAllInStockOnly = false;
         let modalGalleryImages = [];
         let currentGalleryIndex = 0;
+        let pendingPaymentUrl = null;
         
         let discountApplied = false;
         let discountType = '';
@@ -1677,6 +1701,18 @@
             await detectUserLocation();
             setupMobileAutoplay(); 
             checkPaymentStatus();
+        });
+
+        // Handle browser Back button restoring the page from cache (bfcache) when leaving HitPay unpaid
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                const btn = document.getElementById('checkoutBtn');
+                if (btn) {
+                    btn.innerHTML = 'Proceed to Payment';
+                    btn.disabled = cart.length === 0;
+                }
+                checkPaymentStatus();
+            }
         });
 
         // ----------------------------------------------------
@@ -1893,12 +1929,21 @@
         }
 
         // ----------------------------------------------------
-        // PAYMENT STATUS CHECK (With Double-Deduction-Safe Stock Sync)
+        // PAYMENT STATUS CHECK (Strict Paid vs. Unpaid / Back Return)
         // ----------------------------------------------------
         function checkPaymentStatus() {
             const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('status') === 'success' || urlParams.get('status') === 'completed' || urlParams.has('reference')) {
-                // Deduct purchased items in Firebase (safely skips if HitPay webhook already deducted this orderID)
+            const allStatuses = urlParams.getAll('status').map(s => s.toLowerCase());
+
+            const isCancelledOrFailed = allStatuses.some(s =>
+                ['canceled', 'cancelled', 'failed', 'pending', 'expired'].includes(s)
+            );
+            const isPaid = !isCancelledOrFailed && allStatuses.some(s =>
+                ['completed', 'succeeded', 'success'].includes(s)
+            );
+
+            // 1. CONFIRMED PAYMENT: Only trigger when HitPay explicitly confirms payment
+            if (isPaid) {
                 try {
                     const pendingRaw = localStorage.getItem('heath_pending_order_v1');
                     if (pendingRaw) {
@@ -1931,7 +1976,80 @@
                 cart = [];
                 saveCartToStorage();
                 updateCartUI();
+                return;
             }
+
+            // 2. UNPAID RETURN (Customer clicked Cancel/Back on HitPay OR hit browser Back button)
+            let pendingOrder = null;
+            try {
+                const pendingRaw = localStorage.getItem('heath_pending_order_v1');
+                if (pendingRaw) {
+                    const parsed = JSON.parse(pendingRaw);
+                    const ageMs = parsed && parsed.createdAt ? (Date.now() - parsed.createdAt) : 0;
+                    // Only prompt for recent checkout attempts (within 2 hours)
+                    if (parsed && ageMs < 2 * 60 * 60 * 1000) {
+                        pendingOrder = parsed;
+                    } else {
+                        localStorage.removeItem('heath_pending_order_v1');
+                    }
+                }
+            } catch (e) {
+                localStorage.removeItem('heath_pending_order_v1');
+            }
+
+            if (isCancelledOrFailed || (pendingOrder && cart.length > 0)) {
+                if (isCancelledOrFailed || urlParams.has('reference')) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                pendingPaymentUrl = pendingOrder && pendingOrder.paymentUrl ? pendingOrder.paymentUrl : null;
+                openUnpaidModal();
+            }
+        }
+
+        window.openUnpaidModal = function() {
+            const modal = document.getElementById('unpaidModal');
+            const backdrop = document.getElementById('unpaidModalBackdrop');
+            const content = document.getElementById('unpaidModalContent');
+            if (!modal || !backdrop || !content) return;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                content.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+        }
+
+        window.closeUnpaidModal = function(clearPending = true) {
+            const modal = document.getElementById('unpaidModal');
+            const backdrop = document.getElementById('unpaidModalBackdrop');
+            const content = document.getElementById('unpaidModalContent');
+            if (clearPending) {
+                localStorage.removeItem('heath_pending_order_v1');
+                pendingPaymentUrl = null;
+            }
+            if (!modal || !backdrop || !content) return;
+
+            backdrop.classList.add('opacity-0');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        window.resumeUnpaidOrder = function() {
+            if (pendingPaymentUrl) {
+                window.location.href = pendingPaymentUrl;
+            } else {
+                closeUnpaidModal(true);
+                openCart();
+            }
+        }
+
+        window.reviewUnpaidCart = function() {
+            closeUnpaidModal(true);
+            openCart();
         }
 
         window.closeSuccessModal = function() {
@@ -3485,7 +3603,8 @@
                 payload.append("phone", cPhone);
                 payload.append("purpose", `Order: ${cartDetails}. ${isPickup ? fullAddress : 'Ship to: ' + fullAddress}`);
                 payload.append("send_email", "true"); 
-                payload.append("redirect_url", window.location.origin + window.location.pathname + "?status=success"); 
+                // HitPay appends ?reference=...&status=completed (or status=canceled/failed) automatically
+                payload.append("redirect_url", window.location.origin + window.location.pathname); 
                 payload.append("webhook", window.location.origin + "/webhook");
 
                 try {
@@ -3499,8 +3618,13 @@
                     });
                     const data = await response.json();
                     if (response.ok && data.url) {
-                        // Save orderID + items so browser return can deduct stock safely if webhook hasn't already
-                        localStorage.setItem('heath_pending_order_v1', JSON.stringify({ orderID, items: cart }));
+                        // Save orderID, items, and HitPay URL so unpaid returns can prompt "Forgot to Make Payment?"
+                        localStorage.setItem('heath_pending_order_v1', JSON.stringify({
+                            orderID,
+                            items: cart,
+                            paymentUrl: data.url,
+                            createdAt: Date.now()
+                        }));
                         window.location.href = data.url;
                     }
                     else throw new Error("API Error");
