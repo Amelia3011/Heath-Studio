@@ -3647,9 +3647,12 @@
                             createdAt: Date.now()
                         }));
                         window.location.href = data.url;
+                    } else {
+                        console.error("Checkout API response:", response.status, data);
+                        throw new Error(data.error || data.message || "API Error");
                     }
-                    else throw new Error("API Error");
                 } catch (error) {
+                    console.error("Checkout error:", error);
                     err.innerHTML = 'Payment gateway error. Please try again.';
                     err.classList.remove('hidden');
                     btn.innerHTML = originalText;
