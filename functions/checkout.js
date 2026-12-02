@@ -1,11 +1,14 @@
 export async function onRequestPost(context) {
     try {
         const bodyText = await context.request.text();
-        const HITPAY_API_KEY = context.env.HITPAY_API_KEY;
+        const rawKey = context.env.HITPAY_API_KEY;
+        const HITPAY_API_KEY = rawKey ? rawKey.trim() : "";
 
         if (!HITPAY_API_KEY) {
             return new Response(
-                JSON.stringify({ error: "Missing HITPAY_API_KEY in Cloudflare settings." }),
+                JSON.stringify({
+                    error: "Missing HITPAY_API_KEY in Cloudflare Production Secrets."
+                }),
                 { status: 500, headers: { "Content-Type": "application/json" } }
             );
         }
@@ -20,7 +23,16 @@ export async function onRequestPost(context) {
             body: bodyText
         });
 
-        const data = await response.json();
+        const responseText = await response.text();
+        let data;
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            data = {
+                error: "HitPay returned an unexpected response.",
+                raw: responseText.slice(0, 200)
+            };
+        }
 
         return new Response(JSON.stringify(data), {
             status: response.status,
@@ -28,9 +40,9 @@ export async function onRequestPost(context) {
         });
 
     } catch (error) {
-        return new Response(JSON.stringify({ error: "Backend connection failed." }), { 
-            status: 500,
-            headers: { "Content-Type": "application/json" }
-        });
+        return new Response(
+            JSON.stringify({ error: "Backend connection failed: " + error.message }),
+            { status: 500, headers: { "Content-Type": "application/json" } }
+        );
     }
 }
