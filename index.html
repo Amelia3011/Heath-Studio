@@ -1289,9 +1289,15 @@
             });
         };
 
-        // 2. Safely deduct purchased items in Firebase (checks pending_orders.deducted so webhook + browser NEVER double-deduct)
-        window.deductStockInFirebase = async function(purchasedItems, orderId = null) {
-            if (isPreviewSandbox || !Array.isArray(purchasedItems) || purchasedItems.length === 0) return;
+        // 2. Safely deduct purchased items in Firebase (works from localStorage OR directly from Firebase pending_orders/{orderId} if buyer switched browsers)
+        window.deductStockInFirebase = async function(purchasedItems = [], orderId = null) {
+            if (isPreviewSandbox) return;
+            let itemKeys = Array.isArray(purchasedItems) && purchasedItems.length > 0
+                ? purchasedItems.map(item => typeof item === 'string' ? item : `${item.series} - ${item.color} - ${item.type}`)
+                : [];
+
+            if (itemKeys.length === 0 && !orderId) return;
+
             try {
                 await authReady;
                 if (!auth.currentUser) await signInAnonymously(auth);
@@ -1301,11 +1307,18 @@
                     if (orderId) {
                         orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_orders', orderId);
                         const orderSnap = await transaction.get(orderRef);
-                        if (orderSnap.exists() && orderSnap.data().deducted === true) {
-                            console.log("Stock already deducted for order:", orderId);
-                            return;
+                        if (orderSnap.exists()) {
+                            if (orderSnap.data().deducted === true) {
+                                console.log("Stock already deducted for order:", orderId);
+                                return;
+                            }
+                            if (itemKeys.length === 0 && Array.isArray(orderSnap.data().items)) {
+                                itemKeys = orderSnap.data().items;
+                            }
                         }
                     }
+
+                    if (itemKeys.length === 0) return;
 
                     const snap = await transaction.get(inventoryRef);
                     if (!snap.exists()) return;
@@ -1313,8 +1326,7 @@
                     const data = snap.data();
                     const updates = {};
 
-                    purchasedItems.forEach(item => {
-                        const key = `${item.series} - ${item.color} - ${item.type}`;
+                    itemKeys.forEach(key => {
                         const currentQty = typeof updates[key] === 'number'
                             ? updates[key]
                             : (typeof data[key] === 'number' ? data[key] : 0);
@@ -1929,34 +1941,43 @@
         }
 
         // ----------------------------------------------------
-        // PAYMENT STATUS CHECK (Strict Paid vs. Unpaid / Back Return)
+        // PAYMENT STATUS CHECK (Mobile-Proof Paid vs. Unpaid Return)
         // ----------------------------------------------------
         function checkPaymentStatus() {
-            const urlParams = new URLSearchParams(window.location.search);
+            // Normalize double '?' in case HitPay appends ?status=... after ?order=HTHG-xxxx
+            const normalizedSearch = window.location.search.replace(/\?/g, (m, offset) => offset === 0 ? '?' : '&');
+            const urlParams = new URLSearchParams(normalizedSearch);
             const allStatuses = urlParams.getAll('status').map(s => s.toLowerCase());
+            const urlOrderId = urlParams.get('order') || urlParams.get('reference_number') || null;
 
             const isCancelledOrFailed = allStatuses.some(s =>
-                ['canceled', 'cancelled', 'failed', 'pending', 'expired'].includes(s)
+                ['canceled', 'cancelled', 'failed', 'expired'].includes(s)
             );
             const isPaid = !isCancelledOrFailed && allStatuses.some(s =>
                 ['completed', 'succeeded', 'success'].includes(s)
             );
 
-            // 1. CONFIRMED PAYMENT: Only trigger when HitPay explicitly confirms payment
+            // 1. CONFIRMED PAYMENT: Deduct from localStorage OR directly from Firebase pending_orders/{orderId}
             if (isPaid) {
+                let pendingItems = [];
+                let pendingOrderId = urlOrderId;
+
                 try {
                     const pendingRaw = localStorage.getItem('heath_pending_order_v1');
                     if (pendingRaw) {
                         const parsed = JSON.parse(pendingRaw);
                         localStorage.removeItem('heath_pending_order_v1');
-                        const pendingItems = Array.isArray(parsed) ? parsed : (parsed.items || []);
-                        const pendingOrderId = Array.isArray(parsed) ? null : (parsed.orderID || null);
-                        if (pendingItems.length > 0 && typeof window.deductStockInFirebase === 'function') {
-                            window.deductStockInFirebase(pendingItems, pendingOrderId);
+                        pendingItems = Array.isArray(parsed) ? parsed : (parsed.items || []);
+                        if (!pendingOrderId && !Array.isArray(parsed) && parsed.orderID) {
+                            pendingOrderId = parsed.orderID;
                         }
                     }
                 } catch (e) {
                     console.error('Pending order deduction read error:', e);
+                }
+
+                if ((pendingItems.length > 0 || pendingOrderId) && typeof window.deductStockInFirebase === 'function') {
+                    window.deductStockInFirebase(pendingItems, pendingOrderId);
                 }
 
                 const successModal = document.getElementById('successModal');
@@ -1998,7 +2019,7 @@
             }
 
             if (isCancelledOrFailed || (pendingOrder && cart.length > 0)) {
-                if (isCancelledOrFailed || urlParams.has('reference')) {
+                if (isCancelledOrFailed || urlParams.has('reference') || urlParams.has('order')) {
                     window.history.replaceState({}, document.title, window.location.pathname);
                 }
                 pendingPaymentUrl = pendingOrder && pendingOrder.paymentUrl ? pendingOrder.paymentUrl : null;
@@ -3603,8 +3624,8 @@
                 payload.append("phone", cPhone);
                 payload.append("purpose", `Order: ${cartDetails}. ${isPickup ? fullAddress : 'Ship to: ' + fullAddress}`);
                 payload.append("send_email", "true"); 
-                // HitPay appends ?reference=...&status=completed (or status=canceled/failed) automatically
-                payload.append("redirect_url", window.location.origin + window.location.pathname); 
+                // Attach ?order=HTHG-xxxx so mobile buyers switching browsers (IG -> Bank App -> Safari) still auto-deduct stock from Firebase
+                payload.append("redirect_url", window.location.origin + window.location.pathname + "?order=" + encodeURIComponent(orderID)); 
                 payload.append("webhook", window.location.origin + "/webhook");
 
                 try {
