@@ -7,8 +7,10 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Afacad:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Afacad:wght@300;400;500;600&family=Dancing+Script:wght@600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
     <script src="https://www.tracking.my/track-button.js" async></script>
+    <!-- Three.js for interactive 360° 3D Custom Lab preview -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -120,14 +122,15 @@
 <body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen relative">
 
     <header class="bg-[#4c111f] shadow-md sticky top-0 z-50">
-        <div class="marquee-container w-full overflow-hidden bg-white/10 backdrop-blur-md py-3 border-b border-white/20 mb-4">
+        <!-- Updated Announcement Bar (Exclusivity + Balanced) -->
+        <a href="#custom-lab" class="marquee-container block w-full overflow-hidden bg-white/10 backdrop-blur-md py-3 border-b border-white/20 mb-4 hover:bg-white/15 transition-colors">
           <div id="mainMarquee" class="animate-marquee flex items-center whitespace-nowrap text-white font-bold tracking-widest text-sm uppercase">
-            <span class="mx-6">WELCOME TO HEATH.STUDIO ⛳️ THE PUTTER SERIES | CADENCE COLLECTION DROP on 28th Nov ⛳️ </span>
-            <span class="mx-6">WELCOME TO HEATH.STUDIO ⛳️ THE PUTTER SERIES | CADENCE COLLECTION DROP on 28th Nov ⛳️ </span>
-            <span class="mx-6">WELCOME TO HEATH.STUDIO ⛳️ THE PUTTER SERIES | CADENCE COLLECTION DROP on 28th Nov ⛳️ </span>
-            <span class="mx-6">WELCOME TO HEATH.STUDIO ⛳️ THE PUTTER SERIES | CADENCE COLLECTION DROP on 28th Nov ⛳️ </span>
+            <span class="mx-6">LIMITED READY-TO-SHIP STOCK LEFT ⛳️ MISSED THE LAST DROP? BUILD A 1-OF-1 HEADCOVER IN OUR CUSTOM LAB (TURNAROUND: 7–14 DAYS) &rarr;</span>
+            <span class="mx-6">LIMITED READY-TO-SHIP STOCK LEFT ⛳️ MISSED THE LAST DROP? BUILD A 1-OF-1 HEADCOVER IN OUR CUSTOM LAB (TURNAROUND: 7–14 DAYS) &rarr;</span>
+            <span class="mx-6">LIMITED READY-TO-SHIP STOCK LEFT ⛳️ MISSED THE LAST DROP? BUILD A 1-OF-1 HEADCOVER IN OUR CUSTOM LAB (TURNAROUND: 7–14 DAYS) &rarr;</span>
+            <span class="mx-6">LIMITED READY-TO-SHIP STOCK LEFT ⛳️ MISSED THE LAST DROP? BUILD A 1-OF-1 HEADCOVER IN OUR CUSTOM LAB (TURNAROUND: 7–14 DAYS) &rarr;</span>
           </div>
-        </div>
+        </a>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-0">
@@ -195,7 +198,7 @@
                     <div class="text-center max-w-3xl mx-auto flex flex-col items-center bg-white/3 backdrop-blur-[1px] p-8 rounded-2xl shadow-sm">
                         <h1 class="font-serif text-5xl md:text-7xl font-bold text-[#550202] mb-6 leading-tight drop-shadow-sm">Golf, Considered Differently.</h1>
                         <p class="text-l text-[##eeeeee]-800 mb-6 font-medium">Handcrafted headcovers designed with character, precision, and a considered approach to the game.</p>
-                        <p id="heroBadgeText" class="text-lg text-[#550202] mb-5 font-bold leading-tight">The Putter Series | Cadence Collection.<br>Arriving 28th Nov</p>
+                        <p id="heroBadgeText" class="text-lg text-[#550202] mb-5 font-bold leading-tight">Limited Monthly Drops &bull; Custom Lab Now Open<br><span class="text-sm font-semibold">Ready-to-Ship Stock Available &bull; 1-of-1 Turnaround: 7–14 Days</span></p>
                         <!-- Live Drop Countdown Timer (Hero) -->
                         <div id="heroCountdown" class="mb-8 bg-white/90 backdrop-blur-md border border-[#4c111f]/15 rounded-2xl px-5 py-3 shadow-md hidden">
                             <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">Cadence Drop Unlocks In</span>
@@ -209,8 +212,9 @@
                                 <div class="text-center"><span class="cd-secs text-xl sm:text-2xl text-red-600">00</span><span class="block text-[9px] font-sans uppercase text-gray-400">Sec</span></div>
                             </div>
                         </div>
-                        <div class="flex justify-center gap-4">
-                            <a id="heroShopBtn" href="#cadence" class="bg-[#ef4726] text-white px-8 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(0,0,0,0.25),_0_0_20px_rgba(57,255,20,0.5)] animate-pulse hover:animate-none hover:scale-105 hover:shadow-[0_15px_35px_rgba(0,0,0,0.3),_0_0_30px_rgba(57,255,20,0.7)] transition-all duration-300">Shop The Drop</a>
+                        <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                            <a id="heroCustomBtn" href="#custom-lab" class="bg-[#ef4726] text-white px-7 py-4 rounded-full font-bold shadow-[0_10px_25px_rgba(0,0,0,0.25),_0_0_20px_rgba(57,255,20,0.5)] animate-pulse hover:animate-none hover:scale-105 hover:shadow-[0_15px_35px_rgba(0,0,0,0.3),_0_0_30px_rgba(57,255,20,0.7)] transition-all duration-300">Start a Custom Order</a>
+                            <a id="heroShopBtn" href="#shop-all" class="bg-white/95 text-[#4c111f] border border-[#4c111f]/20 px-7 py-4 rounded-full font-bold shadow-md hover:bg-white hover:scale-105 transition-all duration-300">Shop Ready-to-Ship</a>
                         </div>
                     </div>
                 </div>
@@ -285,11 +289,29 @@
                 </div>
             </section>
 
+            <!-- Compact Teaser Strip Linking to Dedicated Custom Lab Page -->
+            <section class="py-10 bg-[#4c111f] text-white border-t border-white/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6 bg-white/5 border border-white/15 rounded-2xl p-6 sm:p-8">
+                        <div class="text-center md:text-left">
+                            <span class="inline-flex items-center gap-1.5 text-amber-300 text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> The Custom Lab &bull; Slots Open
+                            </span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#fffaf1]">Missed a drop? Build a 1-of-1 cover.</h3>
+                            <p class="text-gray-200 text-xs sm:text-sm mt-1">Customize your club type, colors, fabric pattern &amp; embroidery—finalized directly on WhatsApp.</p>
+                        </div>
+                        <a href="#custom-lab" class="flex-shrink-0 bg-[#fffaf1] text-[#4c111f] px-7 py-3.5 rounded-full font-bold text-sm shadow-lg hover:bg-white hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2">
+                            Enter The Custom Lab <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
             <section class="w-full h-48 md:h-96 lg:h-[500px] relative overflow-hidden border-t border-[#4c111f]/20">
                 <img src="Untitled design.png" alt="Golf course green" class="absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/228b22/ffffff?text=GOLF+GREEN'">
             </section>
 
-            <!-- Spotted on the Fairways — Looping 5-Photo Community Slideshow & Customer Reviews -->
+            <!-- Spotted on the Fairways — Looping Community Slideshow & Customer Reviews -->
             <section id="clubhouse" class="py-16 md:py-24 bg-white border-t border-[#4c111f]/10 scroll-mt-24">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
@@ -307,12 +329,12 @@
                         </div>
                     </div>
 
-                    <!-- Seamless Infinite-Looping 5-Photo "In The Bag" Slideshow (Pauses on Hover, Tap to Zoom) -->
+                    <!-- Seamless Infinite-Looping "In The Bag" Slideshow (Pauses on Hover, Tap to Zoom) -->
                     <div class="community-slideshow-wrap relative overflow-hidden mb-10 py-2">
                         <div class="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-white to-transparent z-10"></div>
                         <div class="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-white to-transparent z-10"></div>
                         <div id="communitySlideshowTrack" class="animate-community-loop flex items-stretch">
-                            <!-- 5 customer bag photos injected & looped seamlessly via JS -->
+                            <!-- Customer bag photos injected & looped seamlessly via JS -->
                         </div>
                     </div>
 
@@ -454,9 +476,15 @@
                          <a href="#shop-all-hybrid" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f] hover:text-white transition-colors whitespace-nowrap">Hybrid</a>
                          <a href="#shop-all-wood" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f] hover:text-white transition-colors whitespace-nowrap">Wood</a>
                          <a href="#shop-all-driver" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f] hover:text-white transition-colors whitespace-nowrap">Driver</a>
-                         <button id="inStockToggleBtn" onclick="toggleShopAllInStock()" class="px-3 py-1.5 rounded-full bg-white border border-[#4c111f]/30 text-xs font-bold text-[#4c111f] hover:opacity-90 transition-all flex items-center gap-1.5 whitespace-nowrap">
-                             <i id="inStockToggleIcon" class="far fa-square text-xs"></i> In-Stock Only
-                         </button>
+                         <!-- In Stock / Out of Stock Tick Boxes -->
+                         <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#4c111f]/25 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f]/5 transition-all whitespace-nowrap select-none">
+                             <input type="checkbox" id="filterInStock" checked onchange="updateShopAllFilters()" class="w-3.5 h-3.5 accent-[#4c111f] rounded cursor-pointer">
+                             <span>In Stock</span>
+                         </label>
+                         <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#4c111f]/25 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f]/5 transition-all whitespace-nowrap select-none">
+                             <input type="checkbox" id="filterOutOfStock" checked onchange="updateShopAllFilters()" class="w-3.5 h-3.5 accent-[#4c111f] rounded cursor-pointer">
+                             <span>Out of Stock</span>
+                         </label>
                      </div>
                  </div>
             </div>
@@ -468,8 +496,43 @@
                         <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#4c111f] mb-4">SHOP ALL HEADCOVERS</h2>
                         <p class="text-gray-600 md:text-lg max-w-2xl mx-auto font-medium">Browse every collection in one place, organized by club type with live availability.</p>
                     </div>
+
+                    <!-- Shown at top ONLY when user filters specifically to Out of Stock -->
+                    <div id="shopAllOutOfStockPrompt" class="hidden mb-10 bg-[#4c111f] text-[#fffaf1] rounded-2xl p-6 sm:p-8 shadow-md border border-white/10 animate-fade-in-down">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                            <div class="max-w-2xl">
+                                <span class="inline-flex items-center gap-1.5 bg-white/10 text-amber-300 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2.5">
+                                    Custom Lab Open &bull; All Club Types
+                                </span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-1.5">Missed out on a sold-out design?</h3>
+                                <p class="text-gray-200 text-xs sm:text-sm leading-relaxed">
+                                    Our monthly drops are strictly limited and rarely restock. Whether you need a Driver, Wood, Hybrid, Blade, or Mallet cover, you can build a 1-of-1 piece in our Custom Lab.
+                                </p>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <a href="#custom-lab" class="bg-[#fffaf1] text-[#4c111f] px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm shadow-md hover:bg-white hover:scale-105 transition-all inline-flex items-center gap-2">
+                                    Start a Custom Order <i class="fas fa-arrow-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                     <div id="shopAllContainer" class="space-y-14">
                         <!-- Sections injected via JS -->
+                    </div>
+
+                    <!-- Bottom Custom Order Prompt (Always at the bottom for uninterrupted ready-to-ship browsing) -->
+                    <div class="mt-16 bg-white rounded-2xl border border-[#4c111f]/15 shadow-sm p-7 sm:p-10 text-center">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-accent bg-amber-50 px-3 py-1 rounded-full mb-3">
+                            The Custom Lab &bull; Driver &bull; Wood &bull; Hybrid &bull; Putter
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#4c111f] mb-2">Don’t see the exact one you’re looking for?</h3>
+                        <p class="text-gray-600 text-sm sm:text-base max-w-xl mx-auto mb-6">
+                            Why not custom-make one with us? Pick your club type, colorway, fabric pattern, and embroidery—handcrafted 1-of-1 for your bag.
+                        </p>
+                        <a href="#custom-lab" class="inline-flex items-center gap-2 bg-[#4c111f] text-white px-7 py-3.5 rounded-full font-bold text-sm shadow-md hover:opacity-90 active:scale-95 transition-all">
+                            Custom-Make Yours Here <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -558,6 +621,287 @@
             </section>
         </div>
 
+
+        <!-- ========================================== -->
+        <!-- VIEW: THE CUSTOM LAB (Dedicated Page)      -->
+        <!-- ========================================== -->
+        <div id="view-custom-lab" class="hidden">
+            <div class="bg-gray-50 pt-6 pb-2 border-b border-gray-200/50 sticky top-[72px] md:top-[90px] z-30">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                    <a href="#home" class="inline-flex items-center text-gray-500 hover:text-[#4c111f] font-bold text-xs uppercase tracking-wider transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Home
+                    </a>
+                    <span class="text-[11px] font-bold text-green-700 bg-green-50 border border-green-200 px-3 py-1 rounded-full">
+                        <i class="fab fa-whatsapp mr-1"></i> Quote &amp; Payment via WhatsApp
+                    </span>
+                </div>
+            </div>
+
+            <section class="py-10 md:py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Page Header -->
+                    <div class="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+                        <span class="inline-flex items-center gap-2 bg-[#4c111f] text-amber-300 text-[10px] md:text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-4 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> The Custom Lab &bull; 1-of-1 Builds
+                        </span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#4c111f] mb-3">Built for Your Bag.</h2>
+                        <p class="text-gray-600 text-sm md:text-base font-medium leading-relaxed">
+                            Our monthly drops are strictly limited. Configure your structured 1-of-1 headcover below and send your brief directly to our studio on WhatsApp—no upfront website payment required.
+                        </p>
+                    </div>
+
+                    <!-- Interactive 3D Studio + Brief Form -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- Left Column: Live 360° 3D Structured Headcover Preview -->
+                        <div class="lg:col-span-5 lg:sticky lg:top-36">
+                            <div class="bg-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden">
+                                <div class="bg-[#fffaf1] border-b border-[#4c111f]/10 px-5 py-3.5 flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#4c111f] flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> 360° 3D Studio Preview
+                                    </span>
+                                    <span id="customPreviewClubBadge" class="text-[11px] font-bold uppercase tracking-wider bg-[#4c111f] text-white px-2.5 py-0.5 rounded-full">
+                                        Driver
+                                    </span>
+                                </div>
+
+                                <!-- 3D WebGL Canvas Stage (Hover on Desktop / Swipe on Mobile) -->
+                                <div id="custom3DStage" class="relative bg-[#EDE8D0] flex flex-col items-center justify-center h-[350px] sm:h-[410px] w-full overflow-hidden select-none cursor-grab active:cursor-grabbing touch-none">
+                                    <canvas id="custom3DCanvas" class="w-full h-full block"></canvas>
+
+                                    <!-- Interaction Hint Pill -->
+                                    <div class="pointer-events-none absolute top-3 left-3 bg-white/85 backdrop-blur-sm text-[#4c111f] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm border border-[#4c111f]/10 flex items-center gap-1.5">
+                                        <i class="fas fa-sync-alt text-accent"></i>
+                                        <span class="hidden sm:inline">Hover 360° + Top &amp; Bottom</span>
+                                        <span class="sm:hidden">Swipe 360° + Top &amp; Bottom</span>
+                                    </div>
+
+                                    <!-- Reset View Button -->
+                                    <button type="button" onclick="resetCustom3DView()" class="absolute top-3 right-3 bg-white/85 hover:bg-white backdrop-blur-sm text-[#4c111f] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm border border-[#4c111f]/10 transition-all focus:outline-none">
+                                        <i class="fas fa-undo-alt mr-1"></i>Reset
+                                    </button>
+
+                                    <!-- Quick Camera Angle Pills (Stacked Vertically on the Right) -->
+                                    <div class="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col items-stretch gap-1 bg-white/85 backdrop-blur-sm p-1.5 rounded-2xl shadow-sm border border-[#4c111f]/10 z-10">
+                                        <button type="button" onclick="setCustom3DView('front')" class="w-full text-center text-[10px] font-bold uppercase tracking-wider text-[#4c111f] hover:bg-[#4c111f] hover:text-white px-2.5 py-1.5 rounded-xl transition-colors focus:outline-none">Front</button>
+                                        <button type="button" onclick="setCustom3DView('back')" class="w-full text-center text-[10px] font-bold uppercase tracking-wider text-[#4c111f] hover:bg-[#4c111f] hover:text-white px-2.5 py-1.5 rounded-xl transition-colors focus:outline-none">Back</button>
+                                        <button type="button" onclick="setCustom3DView('top')" class="w-full text-center text-[10px] font-bold uppercase tracking-wider text-[#4c111f] hover:bg-[#4c111f] hover:text-white px-2.5 py-1.5 rounded-xl transition-colors focus:outline-none">Top</button>
+                                        <button type="button" onclick="setCustom3DView('bottom')" class="w-full text-center text-[10px] font-bold uppercase tracking-wider text-[#4c111f] hover:bg-[#4c111f] hover:text-white px-2.5 py-1.5 rounded-xl transition-colors focus:outline-none">Lining</button>
+                                    </div>
+
+                                    <p id="custom3DFallback" class="hidden text-xs text-gray-500 text-center px-6">
+                                        3D preview unavailable on this browser. You can still configure your brief and send it on WhatsApp!
+                                    </p>
+                                </div>
+
+                                <div class="px-5 py-2.5 bg-gray-50/70 border-t border-gray-100">
+                                    <p class="text-[11px] text-gray-400 font-medium text-center">
+                                        Illustrative 3D mock-up. Exact fabric swatches &amp; stitch layout will be confirmed with you on WhatsApp before crafting.
+                                    </p>
+                                </div>
+
+                                <!-- Starting From Price Footer -->
+                                <div class="p-5 bg-white border-t border-gray-100">
+                                    <div class="flex items-end justify-between gap-4">
+                                        <div>
+                                            <span id="customLabPriceLabel" class="block text-[10px] font-bold uppercase tracking-widest text-gray-400">Estimated Custom Price</span>
+                                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                                <span class="text-xs font-bold text-gray-500">Starting from</span>
+                                                <span id="customLabStartPrice" class="font-serif text-3xl font-bold text-[#4c111f]">RM 159</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="block text-[11px] font-bold text-accent"><i class="far fa-clock mr-1"></i>7–14 Business Days</span>
+                                            <span class="block text-[10px] text-gray-400">Final quote on WhatsApp</span>
+                                        </div>
+                                    </div>
+                                    <p id="customLabSummaryLine" class="mt-3 pt-3 border-t border-gray-100 text-xs text-gray-600 font-medium">
+                                        Custom Order &bull; Driver &bull; Heath Burgundy &bull; Plain Structured &bull; Black Lining
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Custom Brief Form -->
+                        <div class="lg:col-span-7">
+                            <form id="customLabForm" onsubmit="submitCustomLabToWhatsApp(event)" class="bg-white rounded-2xl shadow-md border border-gray-200/80 p-6 sm:p-8 space-y-7">
+                                <!-- Top-Level Mode Selector: Upcycle Project vs Custom Order -->
+                                <div>
+                                    <label class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider mb-3">Choose Your Project Type</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <!-- Option 1: Upcycle Project -->
+                                        <button type="button" id="modeCardUpcycle" onclick="selectCustomMode('upcycle')"
+                                            class="rounded-xl border-2 border-gray-200 p-4 text-left transition-all hover:border-[#4c111f]/40 bg-white focus:outline-none">
+                                            <div class="flex items-start gap-3">
+                                                <i id="modeCheckUpcycle" class="far fa-square text-lg text-gray-400 mt-0.5"></i>
+                                                <div>
+                                                    <span class="block font-bold text-sm text-[#4c111f]">
+                                                        <i class="fas fa-recycle text-accent mr-1"></i>Upcycle Project
+                                                    </span>
+                                                    <span class="block text-xs text-gray-600 mt-1 leading-relaxed">
+                                                        Have your own fabric? Send an old jacket, golf shirt, or garment for us to upcycle.
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </button>
+
+                                        <!-- Option 2: Custom Order -->
+                                        <button type="button" id="modeCardCustom" onclick="selectCustomMode('custom')"
+                                            class="rounded-xl border-2 border-[#4c111f] bg-[#4c111f]/5 p-4 text-left transition-all hover:border-[#4c111f] focus:outline-none">
+                                            <div class="flex items-start gap-3">
+                                                <i id="modeCheckCustom" class="fas fa-check-square text-lg text-[#4c111f] mt-0.5"></i>
+                                                <div>
+                                                    <span class="block font-bold text-sm text-[#4c111f]">
+                                                        <i class="fas fa-cut text-accent mr-1"></i>Custom Order
+                                                    </span>
+                                                    <span class="block text-xs text-gray-600 mt-1 leading-relaxed">
+                                                        Design a 1-of-1 cover using our studio fabrics, colorways &amp; weaves.
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Club Type (Shows Mode-Specific "From" Pricing) -->
+                                <div>
+                                    <label class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider mb-3">Select Club Type</label>
+                                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="customClubOptions">
+                                        <!-- Injected via JS to reflect MYR/SGD "From" prices -->
+                                    </div>
+                                </div>
+
+                                <!-- Upcycle Project Fabric Details (Shown ONLY when Upcycle Project is ticked) -->
+                                <div id="customUpcycleSection" class="hidden border border-amber-200/90 rounded-xl p-5 bg-[#fffaf1] space-y-3 animate-fade-in-down">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-[#4c111f] text-amber-300 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full">Upcycle Pricing Active</span>
+                                    </div>
+                                    <div>
+                                        <label for="customLabUpcycleItem" class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider mb-1.5">What garment / fabric are you sending?</label>
+                                        <input type="text" id="customLabUpcycleItem" placeholder="e.g. Vintage golf polo, old denim jacket, club jersey..." class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:border-[#4c111f] outline-none" oninput="updateCustomLabUI()">
+                                    </div>
+                                    <p class="text-[11px] text-gray-600 leading-relaxed">
+                                        <i class="fas fa-map-marker-alt text-accent mr-1"></i>We’ll review your garment photos and share our Glenmarie studio drop-off or courier address directly on WhatsApp.
+                                    </p>
+                                </div>
+
+                                <!-- Studio Colorway & Pattern Section (Shown ONLY when Custom Order is ticked) -->
+                                <div id="customStudioFabricSection" class="space-y-7">
+                                    <!-- Primary Colorway -->
+                                    <div>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <label class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider">Primary Colorway</label>
+                                            <span id="customSelectedColorLabel" class="text-xs font-semibold text-gray-500">Heath Burgundy</span>
+                                        </div>
+                                        <div class="flex flex-wrap gap-3 mb-3" id="customColorSwatches">
+                                            <!-- Swatches injected via JS -->
+                                        </div>
+                                        <input type="text" id="customColorNote" placeholder="Or type a specific shade (e.g. Sage Green, Vintage Tan, Match Titleist Bag)" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#4c111f] focus:ring-[#4c111f] outline-none">
+                                    </div>
+
+                                    <!-- Fabric / Pattern Style -->
+                                    <div>
+                                        <label class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider mb-3">Fabric / Pattern Style</label>
+                                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="customPatternOptions">
+                                            <!-- Injected via JS -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Plush Velvet Lining -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <label class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider">Plush Velvet Lining</label>
+                                        <span id="customSelectedLiningLabel" class="text-xs font-semibold text-gray-500">Black</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2.5" id="customLiningSwatches">
+                                        <!-- Injected via JS -->
+                                    </div>
+                                </div>
+
+                                <!-- Optional Custom Embroidery Patch -->
+                                <div class="border border-gray-200 rounded-xl p-4 bg-gray-50/60">
+                                    <label class="flex items-center justify-between cursor-pointer select-none">
+                                        <div class="flex items-center gap-3">
+                                            <input type="checkbox" id="customLabPatchToggle" class="w-5 h-5 text-[#4c111f] rounded border-gray-300 focus:ring-[#4c111f] cursor-pointer" onchange="updateCustomLabUI()">
+                                            <div>
+                                                <span class="block font-bold text-sm text-[#4c111f]">Add Custom Embroidery Patch</span>
+                                                <span id="customLabPatchFeeLabel" class="block text-xs text-gray-500">+RM 30 (Included in estimate)</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <div id="customLabPatchFields" class="hidden mt-4 pt-4 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-2 gap-3 animate-fade-in-down">
+                                        <div>
+                                            <label for="customLabPatchText" class="block text-[11px] font-bold text-[#4c111f] uppercase tracking-wider mb-1">Name / Initials (Max 8)</label>
+                                            <input type="text" id="customLabPatchText" maxlength="8" placeholder="e.g. HEATH" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm font-semibold uppercase bg-white focus:border-[#4c111f] outline-none" oninput="updateCustomLabUI()">
+                                        </div>
+                                        <div>
+                                            <label for="customLabPatchPos" class="block text-[11px] font-bold text-[#4c111f] uppercase tracking-wider mb-1">Placement</label>
+                                            <select id="customLabPatchPos" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:border-[#4c111f] outline-none" onchange="updateCustomLabUI()">
+                                                <option value="Horizontal">Horizontal</option>
+                                                <option value="Vertical">Vertical</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 6: Your Name & Notes -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="customLabName" class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider mb-1.5">Your Name</label>
+                                        <input type="text" id="customLabName" placeholder="e.g. Amirul" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#4c111f] outline-none" required>
+                                    </div>
+                                    <div>
+                                        <label for="customLabQty" class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider mb-1.5">Order Type</label>
+                                        <select id="customLabQty" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:border-[#4c111f] outline-none">
+                                            <option value="Single Headcover">Single Headcover</option>
+                                            <option value="Matching Set (2–4 Covers)">Matching Set (2–4 Covers)</option>
+                                            <option value="Corporate / Event / Gift Batch">Corporate / Event / Gift Batch</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="customLabNotes" class="block text-xs font-bold text-[#4c111f] uppercase tracking-wider mb-1.5">Extra Details / Inspiration (Optional)</label>
+                                    <textarea id="customLabNotes" rows="3" placeholder="Share your bag colors, club model (e.g. Spider mallet), or let us know if you'll send reference photos on WhatsApp..." class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:border-[#4c111f] outline-none resize-none"></textarea>
+                                </div>
+
+                                <!-- WhatsApp Submit CTA -->
+                                <div class="pt-2">
+                                    <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-4 px-6 rounded-xl font-bold text-base sm:text-lg shadow-lg active:scale-[0.99] transition-all flex items-center justify-center gap-2.5">
+                                        <i class="fab fa-whatsapp text-2xl"></i>
+                                        <span>Send Custom Brief to WhatsApp</span>
+                                    </button>
+                                    <p class="text-[11px] text-center text-gray-500 mt-3 leading-relaxed">
+                                        <i class="fas fa-info-circle mr-1 text-[#4c111f]"></i>
+                                        All custom order consultations, fabric confirmations, final pricing &amp; payments are handled directly via WhatsApp—nothing is charged on this page.
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- How It Works Strip -->
+                    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200/70 shadow-sm">
+                            <span class="inline-flex w-8 h-8 rounded-full bg-[#4c111f]/10 text-[#4c111f] font-bold text-xs items-center justify-center mb-3">01</span>
+                            <h4 class="font-serif text-lg font-bold text-[#4c111f] mb-1">Send Your Brief</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed">Pick your club type, colors, and pattern above—it opens directly in our WhatsApp chat with all specs pre-filled.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200/70 shadow-sm">
+                            <span class="inline-flex w-8 h-8 rounded-full bg-[#4c111f]/10 text-[#4c111f] font-bold text-xs items-center justify-center mb-3">02</span>
+                            <h4 class="font-serif text-lg font-bold text-[#4c111f] mb-1">Confirm Swatches &amp; Quote</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed">We’ll share actual fabric photos, confirm your final price, and settle payment securely via WhatsApp.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200/70 shadow-sm">
+                            <span class="inline-flex w-8 h-8 rounded-full bg-[#4c111f]/10 text-[#4c111f] font-bold text-xs items-center justify-center mb-3">03</span>
+                            <h4 class="font-serif text-lg font-bold text-[#4c111f] mb-1">Handcrafted in 7–14 Days</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed">Your 1-of-1 piece is cut, stitched, velvet-lined in our studio, and shipped across MY &amp; SG (or Glenmarie pickup).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
     </main>
 
     <footer class="bg-[#2f0a13] text-white">
@@ -567,6 +911,8 @@
                     <p class="font-serif text-xl font-bold">HEATH STUDIO</p>
                 </div>
                 <div class="flex flex-wrap justify-center gap-4 text-sm mt-4 md:mt-0">
+                    <a href="#custom-lab" class="text-amber-300 hover:text-white underline-offset-4 hover:underline transition-colors font-semibold">Custom Lab</a>
+                    <span class="text-gray-500 hidden sm:inline">|</span>
                     <a href="#track-order" class="text-gray-300 hover:text-white underline-offset-4 hover:underline transition-colors font-semibold">Track Order</a>
                     <span class="text-gray-500 hidden sm:inline">|</span>
                     <a href="shipping_policy.html" class="text-gray-300 hover:text-white underline-offset-4 hover:underline transition-colors">Shipping Policy</a>
@@ -611,6 +957,12 @@
         </div>
         <div class="flex-1 px-6 pt-6 space-y-2 overflow-y-auto no-scrollbar">
             <a href="#home" class="menu-link block py-3 text-lg font-medium text-[#4c111f] hover:opacity-80 border-b border-gray-100 transition-all">Home</a>
+
+            <!-- Added: The Custom Lab (Preserving exact menu style) -->
+            <a href="#custom-lab" class="menu-link flex items-center justify-between py-3 text-lg font-medium text-[#4c111f] hover:opacity-80 border-b border-gray-100 transition-all">
+                <span>The Custom Lab</span>
+                <span class="text-[10px] font-bold bg-amber-100 text-[#4c111f] px-2 py-0.5 rounded-full uppercase tracking-wider">Open</span>
+            </a>
             
             <!-- Shop All Dropdown -->
             <div class="border-b border-gray-100">
@@ -997,10 +1349,17 @@
                                 Add to Cart
                             </button>
                         </div>
-                        <!-- Sold Out Restock / Custom Order Lead Button -->
-                        <a id="whatsappRestockBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-3 px-4 rounded-xl font-bold text-sm text-center shadow-md transition-all flex items-center justify-center gap-2">
-                            <i class="fab fa-whatsapp text-lg"></i> Request Restock / Custom Order on WhatsApp
-                        </a>
+                        <!-- Sold Out Custom Lab Redirect Box (Exclusivity + Balanced) -->
+                        <div id="soldOutCustomBox" class="hidden bg-[#fffaf1] border border-[#4c111f]/20 rounded-xl p-4 text-left animate-fade-in-down">
+                            <p class="font-bold text-sm text-[#4c111f]">This drop is gone—make yours 1-of-1.</p>
+                            <p class="text-xs text-gray-700 mt-1 leading-relaxed">
+                                We release new patterns monthly and rarely restock. Want a Hybrid, Wood, or Driver cover in your own colorway?
+                            </p>
+                            <a id="whatsappRestockBtn" href="#" target="_blank" rel="noopener noreferrer" class="mt-3 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-center shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fab fa-whatsapp text-base"></i> Request a Custom Slot &rarr;
+                            </a>
+                            <span class="block text-[11px] text-gray-500 mt-2 text-center">(Turnaround: 7–14 business days)</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1019,6 +1378,29 @@
             <button onclick="closeSuccessModal()" class="w-full bg-[#4c111f] text-white py-4 rounded-xl font-bold hover:opacity-90 transition-colors shadow-lg active:scale-95 focus:outline-none">
                 Return to Store
             </button>
+        </div>
+    </div>
+
+    <!-- Payment Incomplete / Forgot to Pay Modal -->
+    <div id="unpaidModal" class="fixed inset-0 z-[90] hidden items-center justify-center">
+        <div class="absolute inset-0 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity duration-300 opacity-0" id="unpaidModalBackdrop" onclick="closeUnpaidModal(true)"></div>
+        <div class="bg-white rounded-2xl w-full max-w-md m-4 relative z-10 shadow-2xl transform scale-95 opacity-0 transition-all duration-300 flex flex-col items-center p-8 md:p-10 text-center" id="unpaidModalContent">
+            <button type="button" onclick="closeUnpaidModal(true)" class="absolute top-4 right-4 text-gray-400 hover:text-[#4c111f] w-9 h-9 rounded-full flex items-center justify-center focus:outline-none transition-colors" aria-label="Close payment reminder">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <div class="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center mb-6 shadow-inner border border-amber-100">
+                <i class="fas fa-credit-card text-3xl text-amber-600"></i>
+            </div>
+            <h2 class="font-serif text-3xl font-bold text-[#4c111f] mb-3">Forgot to Make Payment?</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed text-sm sm:text-base">Your order isn't confirmed yet because payment wasn't completed. Your items are still saved in your cart — complete payment now to proceed with your order.</p>
+            <div class="w-full space-y-3">
+                <button type="button" onclick="resumeUnpaidOrder()" class="w-full bg-[#4c111f] text-white py-3.5 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg active:scale-95 focus:outline-none">
+                    Complete Payment Now
+                </button>
+                <button type="button" onclick="reviewUnpaidCart()" class="w-full bg-gray-100 text-[#4c111f] py-3 rounded-xl font-bold hover:bg-gray-200 transition-colors text-sm focus:outline-none">
+                    Review My Cart
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1105,69 +1487,103 @@
         </div>
     </div>
 
-    <script type="module">
+   <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, orderBy, limit, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'heath-studio-dev';
-        const firebaseConfigStr = typeof __firebase_config !== 'undefined' ? __firebase_config : '{}';
-        
-        let db, auth;
+        const appId = 'heath-studio-dev';
+        const firebaseConfig = {
+            apiKey: "AIzaSyCdBsXYRV6RiACh7X2eiPWvPxszBEZMX6A",
+            authDomain: "heath-studio.firebaseapp.com",
+            projectId: "heath-studio",
+            storageBucket: "heath-studio.firebasestorage.app",
+            messagingSenderId: "1067588243315",
+            appId: "1:1067588243315:web:db2aecb97ba5860f2e3f06"
+        };
 
-        if (firebaseConfigStr !== '{}') {
-            const firebaseConfig = JSON.parse(firebaseConfigStr);
-            const app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-            auth = getAuth(app);
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
 
-            async function authenticate() {
-                try {
-                    await signInAnonymously(auth);
-                } catch (error) { console.error("Firebase Error"); }
+        // Skip Firebase cloud calls inside temporary preview sandboxes where the API key's domain lock blocks requests
+        const isPreviewSandbox = window.location.protocol === 'blob:' || window.location.href.includes('scf.usercontent.goog');
+
+        async function authenticate() {
+            if (isPreviewSandbox) return;
+            try {
+                await signInAnonymously(auth);
+            } catch (error) {
+                const msg = error?.code || error?.message || '';
+                if (msg.includes('requests-from-referer')) {
+                    console.warn("Firebase Auth blocked on this preview domain (allowed on your live site).");
+                } else {
+                    console.error("Firebase Auth Error:", error);
+                }
             }
-            authenticate();
         }
+        const authReady = authenticate();
 
         window.generateUniversalOrderID = async function() {
-            if (!db || !auth) return generateLocalFallbackID();
-            if (!auth.currentUser) await new Promise(r => setTimeout(r, 800)); 
-            if (!auth.currentUser) return generateLocalFallbackID(); 
-
+            if (!db || !auth || isPreviewSandbox) return generateLocalFallbackID();
             try {
+                await authReady;
+                if (!auth.currentUser) await signInAnonymously(auth);
                 const counterRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_metadata', 'order_counter');
                 const docSnap = await getDoc(counterRef);
                 let currentCount = docSnap.exists() && docSnap.data().count ? docSnap.data().count : 0;
                 await setDoc(counterRef, { count: currentCount + 1 }, { merge: true });
                 return `HTHG-${(currentCount + 1).toString().padStart(4, '0')}`;
             } catch (error) {
+                console.error("Order ID Error:", error);
                 return generateLocalFallbackID();
             }
         };
 
-        window.fetchCloudReviews = async function() {
-            if (!db || !auth) return [];
-            if (!auth.currentUser) await new Promise(r => setTimeout(r, 600));
-            if (!auth.currentUser) return [];
+        // Real-time listener for Clubhouse reviews (syncs across all devices automatically)
+        window.startLiveReviewsSync = async function(onReviewsUpdated) {
+            if (!db || isPreviewSandbox) return;
             try {
+                await authReady;
                 const reviewsCol = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
-                const q = query(reviewsCol, orderBy('createdAt', 'desc'), limit(12));
+                const q = query(reviewsCol, orderBy('createdAt', 'desc'), limit(50));
+                onSnapshot(q, (snap) => {
+                    const cloudReviews = snap.docs.map(d => d.data());
+                    if (typeof onReviewsUpdated === 'function') {
+                        onReviewsUpdated(cloudReviews);
+                    }
+                }, (error) => {
+                    console.warn("Cloud reviews unavailable (check Firestore Rules for public read):", error.code || error.message);
+                });
+            } catch (error) {
+                console.warn("Start Reviews Sync skipped:", error.code || error.message);
+            }
+        };
+
+        window.fetchCloudReviews = async function() {
+            if (!db || isPreviewSandbox) return [];
+            try {
+                await authReady;
+                const reviewsCol = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
+                const q = query(reviewsCol, orderBy('createdAt', 'desc'), limit(50));
                 const snap = await getDocs(q);
                 return snap.docs.map(d => d.data());
             } catch (error) {
+                console.error("Fetch Reviews Error:", error);
                 return [];
             }
         };
 
         window.saveCloudReview = async function(reviewObj) {
-            if (!db || !auth) return false;
-            if (!auth.currentUser) await new Promise(r => setTimeout(r, 600));
-            if (!auth.currentUser) return false;
+            if (!db || !auth || isPreviewSandbox) return false;
             try {
+                await authReady;
+                if (!auth.currentUser) await signInAnonymously(auth);
                 const reviewsCol = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
                 await addDoc(reviewsCol, reviewObj);
                 return true;
             } catch (error) {
+                console.error("Save Review Error:", error);
                 return false;
             }
         };
@@ -1176,12 +1592,141 @@
             const randomNum = Math.floor(Math.random() * 90000 + 10000);
             return `HTHG-${randomNum}`;
         }
-    </script>
+
+        const inventoryRef = doc(db, 'artifacts', appId, 'public', 'data', 'store_metadata', 'inventory');
+
+        // 1. Listen to live stock in real time (auto-creates inventory doc or adds any new/renamed keys)
+        window.startLiveStockSync = async function(allProductsList, onStockUpdated) {
+            if (!db || isPreviewSandbox) return;
+            await authReady;
+            onSnapshot(inventoryRef, async (snap) => {
+                if (!snap.exists()) {
+                    const initialStock = {};
+                    allProductsList.forEach(prod => {
+                        prod.colors.forEach(c => {
+                            Object.entries(c.stock || {}).forEach(([clubType, qty]) => {
+                                initialStock[`${prod.series} - ${c.name} - ${clubType}`] = qty;
+                            });
+                        });
+                    });
+                    try {
+                        await setDoc(inventoryRef, initialStock);
+                    } catch (e) {
+                        console.error("Initial stock upload error:", e);
+                    }
+                    return;
+                }
+
+                const cloudStock = snap.data() || {};
+                const missingKeys = {};
+
+                allProductsList.forEach(prod => {
+                    prod.colors.forEach(c => {
+                        Object.keys(c.stock || {}).forEach(clubType => {
+                            const key = `${prod.series} - ${c.name} - ${clubType}`;
+                            if (typeof cloudStock[key] === 'number') {
+                                c.stock[clubType] = cloudStock[key];
+                            } else {
+                                // New or renamed colorway detected — seed it into Firebase without overwriting other items
+                                missingKeys[key] = c.stock[clubType];
+                            }
+                        });
+                    });
+                });
+
+                if (Object.keys(missingKeys).length > 0) {
+                    try {
+                        await setDoc(inventoryRef, missingKeys, { merge: true });
+                    } catch (e) {
+                        console.error("Sync missing stock keys error:", e);
+                    }
+                }
+
+                if (typeof onStockUpdated === 'function') onStockUpdated();
+            }, (error) => {
+                console.warn("Cloud stock sync unavailable (check Firestore Rules for public read):", error.code || error.message);
+            });
+        };
+
+        // 2. Safely deduct purchased items in Firebase (works from localStorage OR directly from Firebase pending_orders/{orderId} if buyer switched browsers)
+        window.deductStockInFirebase = async function(purchasedItems = [], orderId = null) {
+            if (isPreviewSandbox) return;
+            let itemKeys = Array.isArray(purchasedItems) && purchasedItems.length > 0
+                ? purchasedItems.map(item => typeof item === 'string' ? item : `${item.series} - ${item.color} - ${item.type}`)
+                : [];
+
+            if (itemKeys.length === 0 && !orderId) return;
+
+            try {
+                await authReady;
+                if (!auth.currentUser) await signInAnonymously(auth);
+
+                await runTransaction(db, async (transaction) => {
+                    let orderRef = null;
+                    if (orderId) {
+                        orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_orders', orderId);
+                        const orderSnap = await transaction.get(orderRef);
+                        if (orderSnap.exists()) {
+                            if (orderSnap.data().deducted === true) {
+                                console.log("Stock already deducted for order:", orderId);
+                                return;
+                            }
+                            if (itemKeys.length === 0 && Array.isArray(orderSnap.data().items)) {
+                                itemKeys = orderSnap.data().items;
+                            }
+                        }
+                    }
+
+                    if (itemKeys.length === 0) return;
+
+                    const snap = await transaction.get(inventoryRef);
+                    if (!snap.exists()) return;
+
+                    const data = snap.data();
+                    const updates = {};
+
+                    itemKeys.forEach(key => {
+                        const currentQty = typeof updates[key] === 'number'
+                            ? updates[key]
+                            : (typeof data[key] === 'number' ? data[key] : 0);
+                        updates[key] = Math.max(0, currentQty - 1);
+                    });
+
+                    transaction.update(inventoryRef, updates);
+
+                    if (orderRef) {
+                        transaction.set(orderRef, { deducted: true, deductedAt: Date.now() }, { merge: true });
+                    }
+                });
+                console.log("Live stock deducted in Firebase!");
+            } catch (err) {
+                console.error("Stock deduction error:", err);
+            }
+        };
+
+        // 3. Save pending order items so HitPay's webhook (or browser return) knows what to deduct
+        window.savePendingOrderToFirebase = async function(orderId, cartItems) {
+            if (isPreviewSandbox || !orderId || !Array.isArray(cartItems) || cartItems.length === 0) return;
+            try {
+                await authReady;
+                if (!auth.currentUser) await signInAnonymously(auth);
+                const orderRef = doc(db, 'artifacts', appId, 'public', 'data', 'pending_orders', orderId);
+                const itemKeys = cartItems.map(i => `${i.series} - ${i.color} - ${i.type}`);
+                await setDoc(orderRef, {
+                    items: itemKeys,
+                    deducted: false,
+                    createdAt: Date.now()
+                });
+            } catch (err) {
+                console.error("Save pending order error:", err);
+            }
+        };
+   </script>
+
 
     <script>
         // ============================================================
-        // NEW: 5 Customer Bag Photos for Looping Community Slideshow
-        // Replace 'customer1.jpg'..'customer5.jpg' with your 5 photo filenames!
+        // Customer Bag Photos for Looping Community Slideshow
         // ============================================================
         const communityPhotos = [
             { img: 'Clubhouse1.JPG', handle: '@amrrhkmi', caption: 'Tartan Crimson • KL' },
@@ -1208,7 +1753,7 @@
                         bladeImg: 'WaffleB.JPG', 
                         malletImg: 'Waffle4.JPEG', 
                         galleryImages: ['Waffle1.JPG', 'WaffleB.JPG', 'Waffle2.JPG', 'Waffle4.JPEG', 'WaffleB2.JPG'],
-                        stock: { blade: 3, mallet: 3 } 
+                        stock: { blade: 1, mallet: 3 } 
                     },
                      { 
                         name: 'Pine', 
@@ -1216,7 +1761,7 @@
                         bladeImg: 'PineB.JPG', 
                         malletImg: 'Pine4.JPEG', 
                         galleryImages: ['Pine1.JPG', 'PineB.JPG', 'Pine2.JPG', 'PineB2.JPG', 'Pine4.JPEG','Pine3.JPG'],
-                        stock: { blade: 3, mallet: 3 } 
+                        stock: { blade: 1, mallet: 2 } 
                     },
                     { 
                         name: 'Bunker', 
@@ -1224,7 +1769,7 @@
                         bladeImg: 'BunkerB.JPG', 
                         malletImg: 'Bunker4.JPEG', 
                         galleryImages: ['Bunker1.JPG', 'BunkerB.JPG', 'Bunker2.JPG', 'BunkerB2.JPG', 'Bunker4.JPEG', 'Bunker3.JPG'],
-                        stock: { blade: 3, mallet: 3 } 
+                        stock: { blade: 2, mallet: 3 } 
                     }
                 ] 
             },
@@ -1240,7 +1785,7 @@
                         bladeImg: 'BreezeB.JPG', 
                         malletImg: 'Breeze2.JPG', 
                         galleryImages: ['Breeze1.JPG', 'BreezeB.JPG', 'Breeze2.JPG', 'BreezeB2.JPG', 'Breeze3.JPG'],
-                        stock: { blade: 3, mallet: 3 } 
+                        stock: { blade: 2, mallet: 3 } 
                     },
                     { 
                         name: 'Porcelain', 
@@ -1248,7 +1793,7 @@
                         bladeImg: 'ChimeB.JPG', 
                         malletImg: 'Porcelain4.JPEG', 
                         galleryImages: ['Porcelain.JPG', 'ChimeB.JPG', 'Porcelain2.JPG', 'ChimeB2.JPG', 'Porcelain4.JPEG'],
-                        stock: { blade: 3, mallet: 3 } 
+                        stock: { blade: 1, mallet: 3 } 
                     }
                 ] 
             },
@@ -1394,13 +1939,6 @@
                 collection: 'Heritage Collection',
                 rating: 5,
                 comment: 'Ordered on Tuesday night and received it in Singapore by Thursday via Teleport. Quality rivals luxury golf brands at twice the price.'
-            },
-            {
-                name: 'Rachel L.',
-                region: 'MY',
-                collection: 'Heritage Collection',
-                rating: 5,
-                comment: 'Picked up the Heritage bundle in Glenmarie before my weekend round. Snug fit, zero slipping in the cart, and the tartan texture looks unreal in person.'
             }
         ];
 
@@ -1411,16 +1949,1130 @@
         let selectedColorIndex = 0;
         let calculatedFinalTotal = 0; 
         let hoverIntervals = {};
-        let shopAllInStockOnly = false;
+        let shopAllFilterInStock = true;
+        let shopAllFilterOutOfStock = true;
         let modalGalleryImages = [];
         let currentGalleryIndex = 0;
+        let pendingPaymentUrl = null;
         
         let discountApplied = false;
         let discountType = '';
         let discountAmount = 0;
 
         // ----------------------------------------------------
-        // LOOPING COMMUNITY SLIDESHOW (5 Customer Photos)
+        // THE CUSTOM LAB (Dedicated Page 3D Studio + WhatsApp Brief)
+        // ----------------------------------------------------
+        // Pricing for Custom Order (Studio Fabrics)
+        const CUSTOM_LAB_PRICING = {
+            MYR: { driver: 159, wood: 139, hybrid: 129, blade: 179, mallet: 179 },
+            SGD: { driver: 52, wood: 45, hybrid: 42, blade: 58, mallet: 58 }
+        };
+
+        // Separate Pricing for Upcycle Project (Customer Provides Own Fabric)
+        const CUSTOM_LAB_UPCYCLE_PRICING = {
+            MYR: { driver: 139, wood: 119, hybrid: 109, blade: 159, mallet: 159 },
+            SGD: { driver: 45, wood: 39, hybrid: 35, blade: 52, mallet: 52 }
+        };
+
+        const CUSTOM_LAB_CLUBS = [
+            { id: 'driver', label: 'Driver', desc: '32cm H • Ø14cm Top' },
+            { id: 'wood', label: 'Fairway Wood', desc: '28cm H • Ø12cm Top' },
+            { id: 'hybrid', label: 'Hybrid', desc: 'Sculpted Sock Fit' },
+            { id: 'blade', label: 'Blade Putter', desc: '17cm W • 13cm H' },
+            { id: 'mallet', label: 'Mallet Putter', desc: 'Square Flap • Magnetic' }
+        ];
+
+        const CUSTOM_LAB_COLORS = [
+            { name: 'Heath Burgundy', hex: '#4c111f' },
+            { name: 'Fairway Forest', hex: '#1E3F20' },
+            { name: 'Midnight Black', hex: '#18181b' },
+            { name: 'Coastal Navy', hex: '#1b365d' },
+            { name: 'Saddle Tan', hex: '#8B5A2B' },
+            { name: 'Warm Cream', hex: '#e8dcc8' },
+            { name: 'Sage Moss', hex: '#5E6B5A' },
+            { name: 'Sky Blue', hex: '#7ba6c7' }
+        ];
+
+        const CUSTOM_LAB_PATTERNS = [
+            { id: 'plain', label: 'Plain Structured', fill: 'none' },
+            { id: 'boucle', label: 'Bouclé Weave', fill: 'none' },
+            { id: 'tweed', label: 'Classic Tweed', fill: 'url(#pat-tweed)' },
+            { id: 'houndstooth', label: 'Houndstooth', fill: 'url(#pat-houndstooth)' },
+            { id: 'argyle', label: 'Heritage Argyle', fill: 'url(#pat-argyle)' },
+            { id: 'tartan', label: 'Tartan Plaid', fill: 'url(#pat-tartan)' },
+            { id: 'waffle', label: 'Tactile Waffle', fill: 'url(#pat-waffle)' }
+        ];
+
+        const CUSTOM_LAB_LININGS = [
+            { name: 'Black', hex: '#191818', innerHex: '#0b0b0b' },
+            { name: 'Burgundy', hex: '#6e0f1c', innerHex: '#3b060d' },
+            { name: 'Brown', hex: '#52301b', innerHex: '#2c170b' }
+        ];
+
+        const customLabState = {
+            mode: 'custom', // 'custom' or 'upcycle'
+            club: 'driver',
+            color: CUSTOM_LAB_COLORS[0],
+            pattern: CUSTOM_LAB_PATTERNS[0],
+            lining: CUSTOM_LAB_LININGS[0]
+        };
+
+        window.selectCustomMode = function(mode) {
+            customLabState.mode = mode === 'upcycle' ? 'upcycle' : 'custom';
+            updateCustomLabUI();
+        };
+
+        window.openCustomLab = function(presetClub = null) {
+            if (presetClub) {
+                const map = { putter: 'blade', hybrid: 'hybrid', wood: 'wood', driver: 'driver', blade: 'blade', mallet: 'mallet' };
+                if (map[presetClub]) customLabState.club = map[presetClub];
+            }
+            try {
+                if (window.location.hash !== '#custom-lab') {
+                    window.location.hash = '#custom-lab';
+                }
+            } catch (err) {}
+            handleRoute('#custom-lab');
+        };
+
+        function initCustomLabControls() {
+            const colorWrap = document.getElementById('customColorSwatches');
+            const patternWrap = document.getElementById('customPatternOptions');
+            const liningWrap = document.getElementById('customLiningSwatches');
+            if (!colorWrap || !patternWrap || !liningWrap) return;
+
+            colorWrap.innerHTML = CUSTOM_LAB_COLORS.map((c, idx) => `
+                <button type="button" onclick="selectCustomColor(${idx})" title="${c.name}" aria-label="${c.name}" data-color-idx="${idx}"
+                    class="custom-color-btn w-10 h-10 rounded-full transition-all border-2 border-gray-200 hover:scale-110 focus:outline-none"
+                    style="background-color: ${c.hex};"></button>
+            `).join('');
+
+            patternWrap.innerHTML = CUSTOM_LAB_PATTERNS.map((p, idx) => `
+                <button type="button" onclick="selectCustomPattern(${idx})" data-pattern-idx="${idx}"
+                    class="custom-pattern-btn rounded-xl border-2 border-gray-200 px-3 py-2.5 text-xs font-bold text-gray-700 hover:border-[#4c111f]/40 transition-all text-left focus:outline-none">
+                    ${p.label}
+                </button>
+            `).join('');
+
+            liningWrap.innerHTML = CUSTOM_LAB_LININGS.map((l, idx) => `
+                <button type="button" onclick="selectCustomLining(${idx})" data-lining-idx="${idx}"
+                    class="custom-lining-btn inline-flex items-center gap-2 rounded-full border-2 border-gray-200 px-3.5 py-2 text-xs font-bold text-gray-700 hover:border-[#4c111f]/40 transition-all focus:outline-none">
+                    <span class="w-4 h-4 rounded-full border border-gray-300 shadow-inner" style="background-color:${l.hex};"></span>
+                    <span>${l.name}</span>
+                </button>
+            `).join('');
+
+            updateCustomLabUI();
+        }
+
+        window.selectCustomClub = function(clubId) {
+            customLabState.club = clubId;
+            updateCustomLabUI();
+        };
+
+        window.selectCustomColor = function(idx) {
+            customLabState.color = CUSTOM_LAB_COLORS[idx] || CUSTOM_LAB_COLORS[0];
+            updateCustomLabUI();
+        };
+
+        window.selectCustomPattern = function(idx) {
+            customLabState.pattern = CUSTOM_LAB_PATTERNS[idx] || CUSTOM_LAB_PATTERNS[0];
+            updateCustomLabUI();
+        };
+
+        window.selectCustomLining = function(idx) {
+            customLabState.lining = CUSTOM_LAB_LININGS[idx] || CUSTOM_LAB_LININGS[0];
+            updateCustomLabUI();
+        };
+
+        window.updateCustomLabUI = function() {
+            const clubWrap = document.getElementById('customClubOptions');
+            if (!clubWrap) return;
+
+            const isUpcycle = customLabState.mode === 'upcycle';
+            const sym = PRICING[currentCurrency].symbol;
+            const prices = isUpcycle ? CUSTOM_LAB_UPCYCLE_PRICING[currentCurrency] : CUSTOM_LAB_PRICING[currentCurrency];
+            const patchFee = PRICING[currentCurrency].patch;
+
+            // 0. Update top-level Upcycle vs Custom Order tick-box cards & conditional sections
+            const cardUpcycle = document.getElementById('modeCardUpcycle');
+            const cardCustom = document.getElementById('modeCardCustom');
+            const checkUpcycle = document.getElementById('modeCheckUpcycle');
+            const checkCustom = document.getElementById('modeCheckCustom');
+            const upcycleSec = document.getElementById('customUpcycleSection');
+            const studioSec = document.getElementById('customStudioFabricSection');
+
+            if (cardUpcycle && cardCustom && checkUpcycle && checkCustom) {
+                cardUpcycle.className = `rounded-xl border-2 p-4 text-left transition-all focus:outline-none ${isUpcycle ? 'border-[#4c111f] bg-[#4c111f]/5 shadow-sm' : 'border-gray-200 hover:border-[#4c111f]/40 bg-white'}`;
+                cardCustom.className = `rounded-xl border-2 p-4 text-left transition-all focus:outline-none ${!isUpcycle ? 'border-[#4c111f] bg-[#4c111f]/5 shadow-sm' : 'border-gray-200 hover:border-[#4c111f]/40 bg-white'}`;
+                checkUpcycle.className = isUpcycle ? 'fas fa-check-square text-lg text-[#4c111f] mt-0.5' : 'far fa-square text-lg text-gray-400 mt-0.5';
+                checkCustom.className = !isUpcycle ? 'fas fa-check-square text-lg text-[#4c111f] mt-0.5' : 'far fa-square text-lg text-gray-400 mt-0.5';
+            }
+            if (upcycleSec) upcycleSec.classList.toggle('hidden', !isUpcycle);
+            if (studioSec) studioSec.classList.toggle('hidden', isUpcycle);
+
+            // 1. Render club buttons with live MYR/SGD "From" prices for the active project mode
+            clubWrap.innerHTML = CUSTOM_LAB_CLUBS.map(club => {
+                const active = customLabState.club === club.id;
+                return `
+                    <button type="button" onclick="selectCustomClub('${club.id}')"
+                        class="rounded-xl border-2 p-3 text-left transition-all focus:outline-none ${active ? 'border-[#4c111f] bg-[#4c111f]/5 shadow-sm' : 'border-gray-200 hover:border-[#4c111f]/30 bg-white'}">
+                        <span class="block font-bold text-sm text-[#4c111f]">${club.label}</span>
+                        <span class="block text-[10px] text-gray-500 mt-0.5">${club.desc}</span>
+                        <span class="block text-xs font-bold text-accent mt-1.5">From ${sym}${prices[club.id]}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. Highlight active color, pattern, and lining buttons
+            document.querySelectorAll('.custom-color-btn').forEach((btn, idx) => {
+                const isSelected = CUSTOM_LAB_COLORS[idx].name === customLabState.color.name;
+                btn.classList.toggle('ring-2', isSelected);
+                btn.classList.toggle('ring-[#4c111f]', isSelected);
+                btn.classList.toggle('ring-offset-2', isSelected);
+                btn.classList.toggle('scale-110', isSelected);
+            });
+            document.querySelectorAll('.custom-pattern-btn').forEach((btn, idx) => {
+                const isSelected = CUSTOM_LAB_PATTERNS[idx].id === customLabState.pattern.id;
+                btn.classList.toggle('border-[#4c111f]', isSelected);
+                btn.classList.toggle('bg-[#4c111f]/5', isSelected);
+                btn.classList.toggle('text-[#4c111f]', isSelected);
+                btn.classList.toggle('border-gray-200', !isSelected);
+            });
+            document.querySelectorAll('.custom-lining-btn').forEach((btn, idx) => {
+                const isSelected = CUSTOM_LAB_LININGS[idx].name === customLabState.lining.name;
+                btn.classList.toggle('border-[#4c111f]', isSelected);
+                btn.classList.toggle('bg-[#4c111f]/5', isSelected);
+                btn.classList.toggle('text-[#4c111f]', isSelected);
+                btn.classList.toggle('border-gray-200', !isSelected);
+            });
+
+            // 3. Patch toggle & fields
+            const patchToggle = document.getElementById('customLabPatchToggle');
+            const patchFields = document.getElementById('customLabPatchFields');
+            const patchFeeLabel = document.getElementById('customLabPatchFeeLabel');
+            const wantsPatch = patchToggle && patchToggle.checked;
+            if (patchFields) patchFields.classList.toggle('hidden', !wantsPatch);
+            if (patchFeeLabel) patchFeeLabel.textContent = `+${sym}${patchFee} (Included in estimate)`;
+
+            // 4. Update interactive 360° 3D Headcover Model
+            updateCustom3DModel();
+
+            // 5. Update Labels & Starting From Price
+            const activeClubObj = CUSTOM_LAB_CLUBS.find(c => c.id === customLabState.club) || CUSTOM_LAB_CLUBS[0];
+            const estTotal = prices[customLabState.club] + (wantsPatch ? patchFee : 0);
+            const priceLabelEl = document.getElementById('customLabPriceLabel');
+            if (priceLabelEl) {
+                priceLabelEl.textContent = isUpcycle ? 'Estimated Upcycle Price' : 'Estimated Custom Price';
+            }
+
+            const modeSummary = isUpcycle
+                ? `Upcycle Project (Own Fabric)`
+                : `Custom Order • ${customLabState.color.name} • ${customLabState.pattern.label}`;
+
+            document.getElementById('customPreviewClubBadge').textContent = activeClubObj.label;
+            document.getElementById('customSelectedColorLabel').textContent = customLabState.color.name;
+            document.getElementById('customSelectedLiningLabel').textContent = customLabState.lining.name;
+            document.getElementById('customLabStartPrice').textContent = `${sym}${estTotal}`;
+            document.getElementById('customLabSummaryLine').textContent =
+                `${activeClubObj.label} • ${modeSummary} • ${customLabState.lining.name} Lining${wantsPatch ? ' • +Custom Patch' : ''}`;
+        };
+
+        // ----------------------------------------------------
+        // 360° INTERACTIVE 3D HEADCOVER STUDIO (Three.js)
+        // ----------------------------------------------------
+        let custom3D = {
+            initialized: false,
+            scene: null,
+            camera: null,
+            renderer: null,
+            rootGroup: null,
+            targetRotY: 0.35,
+            targetRotX: 0.08,
+            currentRotY: 0.35,
+            currentRotX: 0.08,
+            isHovering: false,
+            isTouching: false,
+            lastTouchX: 0,
+            lastTouchY: 0,
+            animFrameId: null
+        };
+
+        // Generate procedural fabric canvas texture (color + pattern)
+        function createCustomFabricTexture(baseHex, patternId) {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 512;
+            const ctx = c.getContext('2d');
+
+            // Base woven fill
+            ctx.fillStyle = baseHex;
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Subtle fine cloth grain
+            ctx.fillStyle = 'rgba(255,255,255,0.03)';
+            for (let y = 0; y < 512; y += 4) {
+                ctx.fillRect(0, y, 512, 1);
+            }
+
+            // Pattern overlays
+            if (patternId === 'boucle') {
+                // Textured bouclé / basketweave check (matching Cadence Mallet reference)
+                const step = 18;
+                for (let y = 0; y < 512; y += step) {
+                    for (let x = 0; x < 512; x += step) {
+                        const alt = ((x / step) + (y / step)) % 2 === 0;
+                        // Raised yarn nubs
+                        ctx.fillStyle = alt ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.08)';
+                        ctx.fillRect(x + 2, y + 2, step - 4, step - 4);
+                        // Interwoven darker accent threads
+                        ctx.fillStyle = 'rgba(15,23,42,0.22)';
+                        ctx.fillRect(x, y, step, 2);
+                        ctx.fillRect(x, y, 2, step);
+                    }
+                }
+                // Horizontal woven slub flecks
+                for (let y = 8; y < 512; y += 36) {
+                    ctx.fillStyle = 'rgba(15,23,42,0.26)';
+                    ctx.fillRect(0, y, 512, 3);
+                    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+                    ctx.fillRect(0, y + 4, 512, 2);
+                }
+            } else if (patternId === 'tweed') {
+                for (let x = 0; x < 512; x += 12) {
+                    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+                    ctx.fillRect(x, 0, 2, 512);
+                    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+                    ctx.fillRect(x + 6, 0, 2, 512);
+                }
+                for (let y = 0; y < 512; y += 12) {
+                    ctx.fillStyle = 'rgba(255,255,255,0.10)';
+                    ctx.fillRect(0, y, 512, 2);
+                }
+            } else if (patternId === 'houndstooth') {
+                const s = 24;
+                for (let y = 0; y < 512; y += s) {
+                    for (let x = 0; x < 512; x += s) {
+                        const even = ((x / s) + (y / s)) % 2 === 0;
+                        ctx.fillStyle = even ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.18)';
+                        ctx.fillRect(x, y, s / 2, s / 2);
+                        ctx.beginPath();
+                        ctx.moveTo(x + s / 2, y);
+                        ctx.lineTo(x + s, y + s / 2);
+                        ctx.lineTo(x + s / 2, y + s / 2);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                }
+            } else if (patternId === 'argyle') {
+                const w = 48, h = 64;
+                for (let y = 0; y < 512; y += h) {
+                    for (let x = 0; x < 512; x += w) {
+                        ctx.fillStyle = 'rgba(255,255,255,0.14)';
+                        ctx.beginPath();
+                        ctx.moveTo(x + w / 2, y);
+                        ctx.lineTo(x + w, y + h / 2);
+                        ctx.lineTo(x + w / 2, y + h);
+                        ctx.lineTo(x, y + h / 2);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(x, y); ctx.lineTo(x + w, y + h);
+                        ctx.moveTo(x + w, y); ctx.lineTo(x, y + h);
+                        ctx.stroke();
+                    }
+                }
+            } else if (patternId === 'tartan') {
+                for (let i = 0; i < 512; i += 48) {
+                    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+                    ctx.fillRect(0, i, 512, 12);
+                    ctx.fillRect(i, 0, 12, 512);
+                    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                    ctx.fillRect(0, i + 24, 512, 3);
+                    ctx.fillRect(i + 24, 0, 3, 512);
+                }
+            } else if (patternId === 'waffle') {
+                ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+                ctx.lineWidth = 2;
+                for (let y = 0; y < 512; y += 16) {
+                    for (let x = 0; x < 512; x += 16) {
+                        ctx.strokeRect(x + 2, y + 2, 12, 12);
+                    }
+                }
+            }
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.ClampToEdgeWrapping;
+            return tex;
+        }
+
+        // Generate embroidered patch texture
+        function createCustomPatchTexture(text, borderHex) {
+            const c = document.createElement('canvas');
+            c.width = 256;
+            c.height = 96;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 256, 96);
+
+            ctx.strokeStyle = borderHex || '#4c111f';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(4, 4, 248, 88);
+
+            ctx.setLineDash([6, 4]);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(14, 14, 228, 68);
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = borderHex || '#4c111f';
+            ctx.font = 'bold 34px "Playfair Display", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text || 'HEATH', 128, 50);
+
+            return new THREE.CanvasTexture(c);
+        }
+
+        // Generate Heath Studio's signature woven cream "Heath." label tag ("MADE IN MALAYSIA" on reverse)
+        function createHeathTagMesh(isVerticalText = true) {
+            const makeFaceCanvas = (text, fontSpec) => {
+                const c = document.createElement('canvas');
+                c.width = 256;
+                c.height = 110;
+                const ctx = c.getContext('2d');
+
+                // Warm ivory/cream woven cotton background
+                ctx.fillStyle = '#f4edd6';
+                ctx.fillRect(0, 0, 256, 110);
+
+                // Subtle woven cotton texture lines
+                ctx.fillStyle = 'rgba(120, 100, 70, 0.07)';
+                for (let y = 0; y < 110; y += 4) {
+                    ctx.fillRect(0, y, 256, 1);
+                }
+                ctx.strokeStyle = 'rgba(130, 110, 80, 0.25)';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(2, 2, 252, 106);
+
+                ctx.fillStyle = '#1c1917';
+                ctx.font = fontSpec;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, 128, 57);
+                return new THREE.CanvasTexture(c);
+            };
+
+            const frontTex = makeFaceCanvas('Heath.', '56px "UnifrakturMaguntia", "Playfair Display", Georgia, serif');
+            const backTex = makeFaceCanvas('MADE IN MALAYSIA', '600 18px "Afacad", sans-serif');
+
+            const frontMat = new THREE.MeshStandardMaterial({ map: frontTex, roughness: 0.88, metalness: 0.0 });
+            const backMat = new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.88, metalness: 0.0 });
+            const edgeMat = new THREE.MeshStandardMaterial({ color: 0xede3c4, roughness: 0.9 });
+
+            // Thin folded fabric ribbon (front: "Heath.", back: "MADE IN MALAYSIA")
+            const tagGeo = new THREE.BoxGeometry(0.42, 0.19, 0.022);
+            const tagMesh = new THREE.Mesh(tagGeo, [edgeMat, edgeMat, edgeMat, edgeMat, frontMat, backMat]);
+            if (isVerticalText) {
+                tagMesh.rotation.z = Math.PI / 2;
+            }
+            return tagMesh;
+        }
+
+        function initCustom3D() {
+            if (custom3D.initialized) return;
+            const stage = document.getElementById('custom3DStage');
+            const canvas = document.getElementById('custom3DCanvas');
+            const fallback = document.getElementById('custom3DFallback');
+            if (!stage || !canvas || typeof THREE === 'undefined') {
+                if (fallback) fallback.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+                camera.position.set(0, 0.25, 6.2);
+
+                const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+                // Studio 3-point lighting (+ soft under-fill light so bottom plush lining is clearly visible)
+                const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+                scene.add(ambient);
+
+                const keyLight = new THREE.DirectionalLight(0xfffaf1, 0.78);
+                keyLight.position.set(4, 6, 5);
+                scene.add(keyLight);
+
+                const rimLight = new THREE.DirectionalLight(0xffffff, 0.45);
+                rimLight.position.set(-5, 3, -4);
+                scene.add(rimLight);
+
+                const underLight = new THREE.DirectionalLight(0xfffaf1, 0.42);
+                underLight.position.set(0, -6, 3);
+                scene.add(underLight);
+
+                const rootGroup = new THREE.Group();
+                scene.add(rootGroup);
+
+                custom3D.scene = scene;
+                custom3D.camera = camera;
+                custom3D.renderer = renderer;
+                custom3D.rootGroup = rootGroup;
+                custom3D.initialized = true;
+
+                // Desktop: Hover cursor across stage to smoothly spin 360° + inspect top & bottom lining
+                stage.addEventListener('mousemove', (e) => {
+                    const rect = stage.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const normX = (e.clientX - rect.left) / rect.width; // 0 to 1
+                    const normY = (e.clientY - rect.top) / rect.height; // 0 to 1
+                    custom3D.isHovering = true;
+                    // Full 360° horizontal sweep + top-to-bottom vertical tilt (±95°)
+                    custom3D.targetRotY = (normX - 0.5) * Math.PI * 2.2;
+                    custom3D.targetRotX = (normY - 0.5) * Math.PI * 1.15;
+                });
+                stage.addEventListener('mouseleave', () => {
+                    custom3D.isHovering = false;
+                });
+
+                // Mobile: Swipe horizontally & vertically to spin 360° + top/bottom
+                stage.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        custom3D.isTouching = true;
+                        custom3D.lastTouchX = e.touches[0].clientX;
+                        custom3D.lastTouchY = e.touches[0].clientY;
+                    }
+                }, { passive: true });
+
+                stage.addEventListener('touchmove', (e) => {
+                    if (custom3D.isTouching && e.touches.length === 1) {
+                        e.preventDefault();
+                        const dx = e.touches[0].clientX - custom3D.lastTouchX;
+                        const dy = e.touches[0].clientY - custom3D.lastTouchY;
+                        custom3D.targetRotY += dx * 0.015;
+                        custom3D.targetRotX = Math.max(-Math.PI * 0.58, Math.min(Math.PI * 0.58, custom3D.targetRotX + dy * 0.014));
+                        custom3D.lastTouchX = e.touches[0].clientX;
+                        custom3D.lastTouchY = e.touches[0].clientY;
+                    }
+                }, { passive: false });
+
+                stage.addEventListener('touchend', () => {
+                    custom3D.isTouching = false;
+                }, { passive: true });
+
+                window.addEventListener('resize', resizeCustom3D);
+                resizeCustom3D();
+                animateCustom3D();
+            } catch (err) {
+                console.warn('3D preview init failed:', err);
+                if (fallback) fallback.classList.remove('hidden');
+            }
+        }
+
+        function resizeCustom3D() {
+            if (!custom3D.initialized) return;
+            const stage = document.getElementById('custom3DStage');
+            if (!stage || stage.clientWidth === 0 || stage.clientHeight === 0) return;
+            const w = stage.clientWidth;
+            const h = stage.clientHeight;
+            custom3D.camera.aspect = w / h;
+            custom3D.camera.updateProjectionMatrix();
+            custom3D.renderer.setSize(w, h, false);
+        }
+
+        window.resetCustom3DView = function() {
+            custom3D.isHovering = false;
+            custom3D.targetRotY = 0.35;
+            custom3D.targetRotX = 0.08;
+        };
+
+        window.setCustom3DView = function(view) {
+            custom3D.isHovering = true;
+            if (view === 'front') {
+                custom3D.targetRotY = 0;
+                custom3D.targetRotX = 0.05;
+            } else if (view === 'back') {
+                custom3D.targetRotY = customLabState.club === 'blade' ? Math.PI * 0.5 : Math.PI;
+                custom3D.targetRotX = 0.08;
+            } else if (view === 'top') {
+                custom3D.targetRotY = 0;
+                custom3D.targetRotX = Math.PI * 0.48;
+            } else if (view === 'bottom') {
+                if (customLabState.club === 'blade') {
+                    // Showcase the L-shaped back-to-bottom hollow plush opening on Blade
+                    custom3D.targetRotY = Math.PI * 0.36;
+                    custom3D.targetRotX = -Math.PI * 0.32;
+                } else {
+                    custom3D.targetRotY = 0.2;
+                    custom3D.targetRotX = -Math.PI * 0.48;
+                }
+            }
+        };
+
+        function animateCustom3D() {
+            if (!custom3D.initialized) return;
+            custom3D.animFrameId = requestAnimationFrame(animateCustom3D);
+
+            // Gentle turntable rotation when idle
+            if (!custom3D.isHovering && !custom3D.isTouching) {
+                custom3D.targetRotY += 0.0045;
+            }
+
+            custom3D.currentRotY += (custom3D.targetRotY - custom3D.currentRotY) * 0.12;
+            custom3D.currentRotX += (custom3D.targetRotX - custom3D.currentRotX) * 0.12;
+
+            if (custom3D.rootGroup) {
+                custom3D.rootGroup.rotation.y = custom3D.currentRotY;
+                custom3D.rootGroup.rotation.x = custom3D.currentRotX;
+            }
+            custom3D.renderer.render(custom3D.scene, custom3D.camera);
+        }
+
+        function updateCustom3DModel() {
+            if (!custom3D.initialized || !custom3D.rootGroup) return;
+
+            // Clear previous meshes (safely handles both single materials and material arrays like the Heath tag)
+            while (custom3D.rootGroup.children.length > 0) {
+                const child = custom3D.rootGroup.children[0];
+                custom3D.rootGroup.remove(child);
+                if (child.geometry) child.geometry.dispose();
+                if (child.material) {
+                    const mats = Array.isArray(child.material) ? child.material : [child.material];
+                    mats.forEach(mat => {
+                        if (mat && mat.map && typeof mat.map.dispose === 'function') {
+                            mat.map.dispose();
+                        }
+                        if (mat && typeof mat.dispose === 'function') {
+                            mat.dispose();
+                        }
+                    });
+                }
+            }
+
+            const fabricTex = createCustomFabricTexture(
+                customLabState.color.hex,
+                customLabState.pattern.id
+            );
+            const fabricMat = new THREE.MeshStandardMaterial({
+                map: fabricTex,
+                roughness: 0.78,
+                metalness: 0.04
+            });
+            // Selected Plush Velvet Lining (Black, Burgundy, or Brown)
+            const liningMat = new THREE.MeshStandardMaterial({
+                color: customLabState.lining.hex,
+                roughness: 0.94,
+                metalness: 0.01
+            });
+            const innerTunnelMat = new THREE.MeshStandardMaterial({
+                color: customLabState.lining.hex,
+                roughness: 0.96,
+                metalness: 0.0,
+                side: THREE.BackSide
+            });
+            const deepCavityMat = new THREE.MeshStandardMaterial({
+                color: customLabState.lining.innerHex,
+                roughness: 0.98,
+                metalness: 0.0,
+                side: THREE.DoubleSide
+            });
+            const seamMat = new THREE.MeshStandardMaterial({
+                color: customLabState.color.hex,
+                roughness: 0.85
+            });
+
+            const club = customLabState.club;
+            let patchZ = 0.78;
+            let patchY = 0.15;
+            let patchRotX = 0;
+
+            // Scale factor: 1 Three.js unit = 12 cm (keeps all 5 clubs proportionally accurate to each other)
+            const CM = 1 / 12;
+
+            if (club === 'driver' || club === 'wood') {
+                // Exact barrel-style proportions from Heath Studio measurements:
+                // Driver: 43cm wrap (W) x 32cm (H), 14cm top circle diameter
+                // Wood:   32cm wrap (W) x 28cm (H), 12cm top circle diameter
+                const dims = {
+                    driver: {
+                        rTop: (14 / 2) * CM,
+                        rBot: (43 / (2 * Math.PI)) * CM * 0.90,
+                        h: 32 * CM
+                    },
+                    wood: {
+                        rTop: (12 / 2) * CM,
+                        rBot: (32 / (2 * Math.PI)) * CM * 0.94,
+                        h: 28 * CM
+                    }
+                }[club];
+
+                // Main structured barrel body (OPEN bottom for true hollow circumference)
+                const bodyGeo = new THREE.CylinderGeometry(dims.rTop, dims.rBot, dims.h, 48, 1, true);
+                const body = new THREE.Mesh(bodyGeo, fabricMat);
+                custom3D.rootGroup.add(body);
+
+                // Gently cushioned circular top panel (exact 14cm / 12cm top circle)
+                const topCapGeo = new THREE.SphereGeometry(dims.rTop, 48, 20, 0, Math.PI * 2, 0, Math.PI * 0.5);
+                const topCap = new THREE.Mesh(topCapGeo, fabricMat);
+                topCap.position.y = dims.h / 2 - 0.01;
+                topCap.scale.set(1, 0.22, 1);
+                custom3D.rootGroup.add(topCap);
+
+                // Subtle stitched seam ring around the circular top panel
+                const topPipingGeo = new THREE.TorusGeometry(dims.rTop * 0.995, 0.018, 12, 48);
+                const topPiping = new THREE.Mesh(topPipingGeo, seamMat);
+                topPiping.rotation.x = Math.PI / 2;
+                topPiping.position.y = dims.h / 2;
+                custom3D.rootGroup.add(topPiping);
+
+                // Hollow inner plush velvet lining wall (visible when looking up from bottom)
+                const innerWallGeo = new THREE.CylinderGeometry(dims.rTop * 0.90, dims.rBot * 0.90, dims.h * 0.96, 48, 1, true);
+                const innerWall = new THREE.Mesh(innerWallGeo, innerTunnelMat);
+                innerWall.position.y = 0.02;
+                custom3D.rootGroup.add(innerWall);
+
+                // Deep recessed plush ceiling inside the top of the headcover
+                const innerCeilingGeo = new THREE.CircleGeometry(dims.rTop * 0.90, 40);
+                const innerCeiling = new THREE.Mesh(innerCeilingGeo, deepCavityMat);
+                innerCeiling.rotation.x = Math.PI / 2;
+                innerCeiling.position.y = dims.h / 2 - 0.12;
+                custom3D.rootGroup.add(innerCeiling);
+
+                // Plush velvet rolled rim along the hollow bottom circumference (matches selected lining color)
+                const cuffGeo = new THREE.TorusGeometry(dims.rBot * 0.95, 0.055, 16, 48);
+                const cuff = new THREE.Mesh(cuffGeo, liningMat);
+                cuff.rotation.x = Math.PI / 2;
+                cuff.position.y = -dims.h / 2;
+                custom3D.rootGroup.add(cuff);
+
+                // Signature woven cream "Heath." tag on lower-right side seam
+                const tag = createHeathTagMesh(true);
+                const avgR = (dims.rTop + dims.rBot) / 2;
+                tag.position.set(avgR + 0.07, -dims.h / 2 + 0.44, 0.02);
+                custom3D.rootGroup.add(tag);
+
+                patchZ = ((dims.rTop + dims.rBot) / 2) + 0.03;
+                patchY = 0.25;
+            } else if (club === 'hybrid') {
+                // Exact Heath Hybrid proportions with OPEN bottom circumference (starts at r=0.37, not 0)
+                const lathePoints = [
+                    new THREE.Vector2(0.37, -1.14),
+                    new THREE.Vector2(0.39, -1.07),
+                    new THREE.Vector2(0.35, -0.98),
+                    new THREE.Vector2(0.33, -0.58),
+                    new THREE.Vector2(0.31, -0.18),
+                    new THREE.Vector2(0.30,  0.04),
+                    new THREE.Vector2(0.40,  0.28),
+                    new THREE.Vector2(0.51,  0.56),
+                    new THREE.Vector2(0.52,  0.78),
+                    new THREE.Vector2(0.45,  0.96),
+                    new THREE.Vector2(0.30,  1.09),
+                    new THREE.Vector2(0.14,  1.15),
+                    new THREE.Vector2(0.00,  1.17)
+                ];
+
+                const hybridGeo = new THREE.LatheGeometry(lathePoints, 48);
+                const hybridMesh = new THREE.Mesh(hybridGeo, fabricMat);
+                hybridMesh.scale.set(1.0, 1.0, 0.78);
+                custom3D.rootGroup.add(hybridMesh);
+
+                // Hollow inner plush velvet lining shell (visible looking up into the hybrid opening)
+                const innerHybridPoints = lathePoints.map(pt => new THREE.Vector2(pt.x * 0.88, pt.y === 1.17 ? 1.08 : pt.y));
+                const innerHybridGeo = new THREE.LatheGeometry(innerHybridPoints, 40);
+                const innerHybridMesh = new THREE.Mesh(innerHybridGeo, innerTunnelMat);
+                innerHybridMesh.scale.set(1.0, 1.0, 0.78);
+                custom3D.rootGroup.add(innerHybridMesh);
+
+                // Plush velvet rolled rim around the hollow bottom opening (matches selected lining color)
+                const cuffGeo = new THREE.TorusGeometry(0.355, 0.042, 16, 40);
+                const cuff = new THREE.Mesh(cuffGeo, liningMat);
+                cuff.rotation.x = Math.PI / 2;
+                cuff.position.y = -1.13;
+                cuff.scale.set(1.0, 0.78, 1.0);
+                custom3D.rootGroup.add(cuff);
+
+                // Signature woven cream "Heath." tag on lower-right side seam
+                const hybridTag = createHeathTagMesh(true);
+                hybridTag.position.set(0.41, -0.78, 0.02);
+                custom3D.rootGroup.add(hybridTag);
+
+                patchZ = 0.52 * 0.78 + 0.03;
+                patchY = 0.65;
+            } else if (club === 'blade') {
+                // Exact Heath Blade Putter proportions: 17cm (W) x 13cm (H), 30cm wrap-around (slim opening)
+                const shape = new THREE.Shape();
+                shape.moveTo(-0.82, -0.64);
+                shape.lineTo(-0.02, -0.64);
+                shape.lineTo(0.02, -0.14);
+                shape.quadraticCurveTo(0.05, 0.02, 0.28, 0.05);
+                shape.lineTo(0.76, 0.08);
+                shape.quadraticCurveTo(0.95, 0.14, 0.94, 0.36);
+                shape.quadraticCurveTo(0.92, 0.60, 0.66, 0.64);
+                shape.lineTo(-0.62, 0.66);
+                shape.quadraticCurveTo(-0.82, 0.65, -0.82, 0.46);
+                shape.lineTo(-0.82, -0.64);
+
+                const extrudeSettings = {
+                    depth: 0.28,
+                    bevelEnabled: true,
+                    bevelSegments: 8,
+                    steps: 2,
+                    bevelSize: 0.08,
+                    bevelThickness: 0.08
+                };
+                const bladeGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+                bladeGeo.center();
+
+                // Gently taper the extended toe tip while keeping the heel slim (~30cm wrap-around)
+                const posAttr = bladeGeo.attributes.position;
+                for (let i = 0; i < posAttr.count; i++) {
+                    const x = posAttr.getX(i);
+                    const y = posAttr.getY(i);
+                    const z = posAttr.getZ(i);
+                    const toeT = Math.max(0, Math.min(1, (x - 0.05) / 0.95)) * Math.max(0, Math.min(1, (y + 0.1) / 0.85));
+                    const zScale = 1.0 - toeT * 0.24;
+                    posAttr.setZ(i, z * zScale);
+                }
+
+                // Measure the exact bottom & back-spine perimeter so we can open a slim L-shaped hollow opening
+                bladeGeo.computeBoundingBox();
+                const minX = bladeGeo.boundingBox.min.x;
+                const minY = bladeGeo.boundingBox.min.y;
+                const maxY = bladeGeo.boundingBox.max.y;
+                const wallHalfZ = (bladeGeo.boundingBox.max.z - bladeGeo.boundingBox.min.z) / 2;
+                let botMaxX = -Infinity;
+                let spineMaxY = -Infinity;
+
+                for (let i = 0; i < posAttr.count; i++) {
+                    const x = posAttr.getX(i);
+                    const y = posAttr.getY(i);
+                    if (y <= minY + 0.05 && x > botMaxX) {
+                        botMaxX = x;
+                    }
+                    // Track the straight vertical back heel spine height
+                    if (x <= minX + 0.06 && y <= maxY - 0.18) {
+                        if (y > spineMaxY) spineMaxY = y;
+                    }
+                }
+                if (spineMaxY === -Infinity) spineMaxY = maxY - 0.22;
+
+                // Remove flat bottom-cap AND back-heel-spine triangles so the slim L-shaped opening is truly hollow
+                const uvAttr = bladeGeo.attributes.uv;
+                const keptPos = [];
+                const keptUv = [];
+                for (let i = 0; i < posAttr.count; i += 3) {
+                    const x0 = posAttr.getX(i), x1 = posAttr.getX(i + 1), x2 = posAttr.getX(i + 2);
+                    const y0 = posAttr.getY(i), y1 = posAttr.getY(i + 1), y2 = posAttr.getY(i + 2);
+                    const isBottomCap = (y0 <= minY + 0.045) && (y1 <= minY + 0.045) && (y2 <= minY + 0.045);
+                    const isBackSpine = (x0 <= minX + 0.05 && x1 <= minX + 0.05 && x2 <= minX + 0.05) &&
+                                        (y0 <= spineMaxY && y1 <= spineMaxY && y2 <= spineMaxY);
+                    if (!isBottomCap && !isBackSpine) {
+                        for (let k = 0; k < 3; k++) {
+                            keptPos.push(posAttr.getX(i + k), posAttr.getY(i + k), posAttr.getZ(i + k));
+                            if (uvAttr) keptUv.push(uvAttr.getX(i + k), uvAttr.getY(i + k));
+                        }
+                    }
+                }
+                const openBladeGeo = new THREE.BufferGeometry();
+                openBladeGeo.setAttribute('position', new THREE.Float32BufferAttribute(keptPos, 3));
+                if (keptUv.length > 0) {
+                    openBladeGeo.setAttribute('uv', new THREE.Float32BufferAttribute(keptUv, 2));
+                }
+                openBladeGeo.computeVertexNormals();
+                bladeGeo.dispose();
+
+                const bladeMesh = new THREE.Mesh(openBladeGeo, fabricMat);
+                custom3D.rootGroup.add(bladeMesh);
+
+                // Inner plush velvet lining attached flush inside the outer fabric (zero gap)
+                const innerBladeGeo = openBladeGeo.clone();
+                innerBladeGeo.scale(0.992, 0.992, 0.972);
+                const innerBladeMesh = new THREE.Mesh(innerBladeGeo, innerTunnelMat);
+                innerBladeMesh.position.set(0.004, 0.003, 0);
+                custom3D.rootGroup.add(innerBladeMesh);
+
+                // Snug plush velvet binding bridging the outer fabric & inner lining seamlessly along the L-opening
+                const rimZ = wallHalfZ - 0.024;
+                const rimR = 0.032;
+                const edgeX = minX + 0.048;
+                const edgeY = minY + 0.042;
+                const spineLen = Math.max(0.55, spineMaxY - edgeY);
+                const bottomLen = Math.max(0.45, botMaxX - edgeX - 0.02);
+
+                [-rimZ, rimZ].forEach(zSide => {
+                    // Vertical back-spine plush velvet lip
+                    const vLipGeo = new THREE.CylinderGeometry(rimR, rimR, spineLen, 14);
+                    const vLip = new THREE.Mesh(vLipGeo, liningMat);
+                    vLip.position.set(edgeX, edgeY + spineLen / 2, zSide);
+                    custom3D.rootGroup.add(vLip);
+
+                    // Horizontal bottom plush velvet lip
+                    const hLipGeo = new THREE.CylinderGeometry(rimR, rimR, bottomLen, 14);
+                    hLipGeo.rotateZ(Math.PI / 2);
+                    const hLip = new THREE.Mesh(hLipGeo, liningMat);
+                    hLip.position.set(edgeX + bottomLen / 2, edgeY, zSide);
+                    custom3D.rootGroup.add(hLip);
+
+                    // Smooth rounded plush corner joint where back & bottom openings meet
+                    const cornerGeo = new THREE.SphereGeometry(rimR, 14, 14);
+                    const corner = new THREE.Mesh(cornerGeo, liningMat);
+                    corner.position.set(edgeX, edgeY, zSide);
+                    custom3D.rootGroup.add(corner);
+                });
+
+                // Top back-spine arch closing the upper end of the magnetic opening
+                const topArchGeo = new THREE.CylinderGeometry(rimR, rimR, rimZ * 2, 14);
+                topArchGeo.rotateX(Math.PI / 2);
+                const topArch = new THREE.Mesh(topArchGeo, liningMat);
+                topArch.position.set(edgeX, spineMaxY, 0);
+                custom3D.rootGroup.add(topArch);
+
+                // Front bottom arch closing the front end of the shaft opening
+                const frontArchGeo = new THREE.CylinderGeometry(rimR, rimR, rimZ * 2, 14);
+                frontArchGeo.rotateX(Math.PI / 2);
+                const frontArch = new THREE.Mesh(frontArchGeo, liningMat);
+                frontArch.position.set(edgeX + bottomLen, edgeY, 0);
+                custom3D.rootGroup.add(frontArch);
+
+                // Signature woven cream "Heath." tag sandwiched right between the outer fabric & inner lining
+                const bladeTag = createHeathTagMesh(true);
+                bladeTag.position.set(edgeX - 0.065, edgeY + spineLen * 0.44, rimZ + 0.004);
+                custom3D.rootGroup.add(bladeTag);
+
+                patchZ = 0.25;
+                patchY = 0.28;
+            } else if (club === 'mallet') {
+                // Exact 360° Heath Mallet Putter (matching reference photo):
+                // Pillowed pouch + recessed left/right corner openings + prominent connected fold-over back flap
+                const w = 0.88;
+                const h = 0.74;
+                const r = 0.16;
+
+                // 1. Pillowed Front Half of Pouch (full height, flows seamlessly into top center flap)
+                const frontShape = new THREE.Shape();
+                frontShape.moveTo(-w + r, -h);
+                frontShape.lineTo(w - r, -h);
+                frontShape.quadraticCurveTo(w, -h, w, -h + r);
+                frontShape.lineTo(w, h - r);
+                frontShape.quadraticCurveTo(w, h, w - r, h);
+                frontShape.lineTo(-w + r, h);
+                frontShape.quadraticCurveTo(-w, h, -w, h - r);
+                frontShape.lineTo(-w, -h + r);
+                frontShape.quadraticCurveTo(-w, -h, -w + r, -h);
+
+                const frontGeo = new THREE.ExtrudeGeometry(frontShape, {
+                    depth: 0.18,
+                    bevelEnabled: true,
+                    bevelSegments: 8,
+                    steps: 2,
+                    bevelSize: 0.12,
+                    bevelThickness: 0.10
+                });
+                frontGeo.center();
+                const fPos = frontGeo.attributes.position;
+                for (let i = 0; i < fPos.count; i++) {
+                    const x = fPos.getX(i), y = fPos.getY(i), z = fPos.getZ(i);
+                    const nx = Math.min(1, Math.abs(x) / 1.0);
+                    const ny = Math.min(1, Math.abs(y) / 0.86);
+                    if (z > 0) {
+                        fPos.setZ(i, z * (1.0 + 0.18 * (1 - nx * nx) * (1 - ny * ny)));
+                    }
+                }
+                frontGeo.computeVertexNormals();
+                const frontMesh = new THREE.Mesh(frontGeo, fabricMat);
+                frontMesh.position.set(0, 0, 0.10);
+                custom3D.rootGroup.add(frontMesh);
+
+                // 2. Back Lower Wall of Pouch (outer back face sits at z = -0.30, top edge lowered for corner openings)
+                const backH = h - 0.18;
+                const backShape = new THREE.Shape();
+                backShape.moveTo(-w + r, -h);
+                backShape.lineTo(w - r, -h);
+                backShape.quadraticCurveTo(w, -h, w, -h + r);
+                backShape.lineTo(w, backH - 0.08);
+                backShape.quadraticCurveTo(w, backH, w - 0.10, backH);
+                backShape.lineTo(-w + 0.10, backH);
+                backShape.quadraticCurveTo(-w, backH, -w, backH - 0.08);
+                backShape.lineTo(-w, -h + r);
+                backShape.quadraticCurveTo(-w, -h, -w + r, -h);
+
+                const backGeo = new THREE.ExtrudeGeometry(backShape, {
+                    depth: 0.14,
+                    bevelEnabled: true,
+                    bevelSegments: 6,
+                    steps: 1,
+                    bevelSize: 0.11,
+                    bevelThickness: 0.08
+                });
+                backGeo.center();
+                const backMesh = new THREE.Mesh(backGeo, fabricMat);
+                backMesh.position.set(0, -0.09, -0.15);
+                custom3D.rootGroup.add(backMesh);
+
+                // 3. Recessed Inner Plush Lining inside Left & Right Top Corner Openings (framed cleanly inside fabric)
+                [-0.64, 0.64].forEach(sideX => {
+                    // Outer fabric side lip wrapping around the open corner pocket
+                    const lipGeo = new THREE.CylinderGeometry(0.18, 0.19, 0.24, 20, 1, true);
+                    const lipMesh = new THREE.Mesh(lipGeo, fabricMat);
+                    lipMesh.position.set(sideX, 0.66, -0.08);
+                    lipMesh.scale.set(1.45, 1.0, 0.92);
+                    custom3D.rootGroup.add(lipMesh);
+
+                    // Inner plush lining wall visible inside the open mouth
+                    const pocketInnerGeo = new THREE.CylinderGeometry(0.155, 0.165, 0.25, 20, 1, true);
+                    const pocketInner = new THREE.Mesh(pocketInnerGeo, innerTunnelMat);
+                    pocketInner.position.set(sideX, 0.66, -0.08);
+                    pocketInner.scale.set(1.42, 1.0, 0.88);
+                    custom3D.rootGroup.add(pocketInner);
+
+                    // Plush lining rim tucked just inside the pocket lip
+                    const pocketRimGeo = new THREE.TorusGeometry(0.16, 0.032, 12, 24);
+                    const pocketRim = new THREE.Mesh(pocketRimGeo, liningMat);
+                    pocketRim.rotation.x = Math.PI / 2;
+                    pocketRim.position.set(sideX, 0.76, -0.08);
+                    pocketRim.scale.set(1.40, 0.88, 1.0);
+                    custom3D.rootGroup.add(pocketRim);
+
+                    // Deep shaded interior floor inside the pocket
+                    const pocketFloorGeo = new THREE.CircleGeometry(0.16, 20);
+                    const pocketFloor = new THREE.Mesh(pocketFloorGeo, deepCavityMat);
+                    pocketFloor.rotation.x = -Math.PI / 2;
+                    pocketFloor.position.set(sideX, 0.56, -0.08);
+                    pocketFloor.scale.set(1.38, 0.85, 1.0);
+                    custom3D.rootGroup.add(pocketFloor);
+                });
+
+                // 4. Connected Fold-Over Magnetic Flap (arches smoothly from front top over spine & lays clearly OUTSIDE back wall)
+                const flapWidth = 0.76;
+
+                // Continuous curved top fold arching from front (z=+0.10) to outside of back wall (z=-0.34)
+                const foldGeo = new THREE.CylinderGeometry(0.24, 0.24, flapWidth, 28, 1, false, 0, Math.PI);
+                foldGeo.rotateZ(Math.PI / 2);
+                const foldMesh = new THREE.Mesh(foldGeo, fabricMat);
+                foldMesh.position.set(0, 0.66, -0.10);
+                foldMesh.scale.set(1.0, 0.82, 1.08);
+                custom3D.rootGroup.add(foldMesh);
+
+                // Rounded-bottom magnetic tongue lying clearly ON TOP OF the back wall (z = -0.34)
+                const flapShape = new THREE.Shape();
+                const fw = flapWidth / 2;
+                const fh = 0.42;
+                const fr = 0.11;
+                flapShape.moveTo(-fw + fr, -fh);
+                flapShape.lineTo(fw - fr, -fh);
+                flapShape.quadraticCurveTo(fw, -fh, fw, -fh + fr);
+                flapShape.lineTo(fw, fh);
+                flapShape.lineTo(-fw, fh);
+                flapShape.lineTo(-fw, -fh + fr);
+                flapShape.quadraticCurveTo(-fw, -fh, -fw + fr, -fh);
+
+                const flapGeo = new THREE.ExtrudeGeometry(flapShape, {
+                    depth: 0.055,
+                    bevelEnabled: true,
+                    bevelSegments: 5,
+                    bevelSize: 0.025,
+                    bevelThickness: 0.025
+                });
+                flapGeo.center();
+                const flapMesh = new THREE.Mesh(flapGeo, fabricMat);
+                flapMesh.position.set(0, 0.25, -0.345);
+                custom3D.rootGroup.add(flapMesh);
+
+                // Plush lining underside tucked beneath the flap (peeks cleanly along the bottom edge like your photo)
+                const flapLiningGeo = new THREE.ExtrudeGeometry(flapShape, {
+                    depth: 0.02,
+                    bevelEnabled: true,
+                    bevelSegments: 3,
+                    bevelSize: 0.015,
+                    bevelThickness: 0.012
+                });
+                flapLiningGeo.center();
+                const flapLining = new THREE.Mesh(flapLiningGeo, liningMat);
+                flapLining.position.set(0, 0.235, -0.312);
+                flapLining.scale.set(0.98, 1.01, 1.0);
+                custom3D.rootGroup.add(flapLining);
+
+                // 5. Signature woven cream "Heath." tag ("MADE IN MALAYSIA" on reverse) on lower-right side seam
+                const malletTag = createHeathTagMesh(true);
+                malletTag.position.set(1.04, -0.34, 0.02);
+                custom3D.rootGroup.add(malletTag);
+
+                patchZ = 0.34;
+                patchY = 0.04;
+            }
+
+            // Optional 3D Raised Embroidery Patch
+            const wantsPatch = document.getElementById('customLabPatchToggle')?.checked;
+            if (wantsPatch) {
+                const rawText = (document.getElementById('customLabPatchText')?.value || '').trim().toUpperCase();
+                const pos = document.getElementById('customLabPatchPos')?.value || 'Horizontal';
+                const borderHex = customLabState.color.hex === '#e8dcc8' ? '#4c111f' : customLabState.color.hex;
+                const patchTex = createCustomPatchTexture(rawText || 'HEATH', borderHex);
+                const patchMat = new THREE.MeshStandardMaterial({ map: patchTex, roughness: 0.6 });
+                const patchScale = (club === 'hybrid' || club === 'blade') ? 0.78 : 1.0;
+                const patchGeo = new THREE.BoxGeometry(0.84 * patchScale, 0.30 * patchScale, 0.035);
+                const patchMesh = new THREE.Mesh(patchGeo, patchMat);
+                patchMesh.position.set(0, patchY, patchZ);
+                patchMesh.rotation.x = patchRotX;
+                if (pos === 'Vertical') {
+                    patchMesh.rotation.z = Math.PI / 2;
+                }
+                custom3D.rootGroup.add(patchMesh);
+            }
+        }
+
+        window.submitCustomLabToWhatsApp = function(event) {
+            event.preventDefault();
+            const isUpcycle = customLabState.mode === 'upcycle';
+            const sym = PRICING[currentCurrency].symbol;
+            const prices = isUpcycle ? CUSTOM_LAB_UPCYCLE_PRICING[currentCurrency] : CUSTOM_LAB_PRICING[currentCurrency];
+            const patchFee = PRICING[currentCurrency].patch;
+
+            const activeClubObj = CUSTOM_LAB_CLUBS.find(c => c.id === customLabState.club) || CUSTOM_LAB_CLUBS[0];
+            const name = (document.getElementById('customLabName')?.value || '').trim();
+            const orderType = document.getElementById('customLabQty')?.value || 'Single Headcover';
+            const customColorNote = (document.getElementById('customColorNote')?.value || '').trim();
+            const notes = (document.getElementById('customLabNotes')?.value || '').trim();
+            const wantsPatch = document.getElementById('customLabPatchToggle')?.checked;
+            const patchText = (document.getElementById('customLabPatchText')?.value || '').trim().toUpperCase();
+            const patchPos = document.getElementById('customLabPatchPos')?.value || 'Horizontal';
+            const upcycleItem = (document.getElementById('customLabUpcycleItem')?.value || '').trim();
+            const estTotal = prices[customLabState.club] + (wantsPatch ? patchFee : 0);
+
+            const lines = [
+                isUpcycle
+                    ? `Hi Heath Studio! I'd like to start an Upcycle Project (own fabric):`
+                    : `Hi Heath Studio! I'd like to start a 1-of-1 Custom Order:`,
+                ``,
+                `• Project Type: ${isUpcycle ? 'Upcycle Project (Own Fabric)' : 'Custom Order (Studio Fabric)'}`,
+                `• Name: ${name || 'Not provided'}`,
+                `• Order Type: ${orderType}`,
+                `• Club Type: ${activeClubObj.label}`,
+                isUpcycle
+                    ? `• Item / Fabric to Upcycle: ${upcycleItem || 'Will share garment details/photos'}`
+                    : `• Primary Color: ${customLabState.color.name}${customColorNote ? ` (${customColorNote})` : ''}`,
+                isUpcycle ? null : `• Fabric / Pattern: ${customLabState.pattern.label}`,
+                `• Plush Velvet Lining: ${customLabState.lining.name}`,
+                wantsPatch ? `• Custom Embroidery Patch: Yes ("${patchText || 'TBD'}", ${patchPos})` : `• Custom Embroidery Patch: No`,
+                notes ? `• Extra Notes: ${notes}` : null,
+                ``,
+                `Est. Starting From: ${sym}${estTotal} (${currentCurrency})`,
+                isUpcycle
+                    ? `Please share the studio drop-off/courier address & confirm final quote!`
+                    : `Looking forward to confirming fabrics & final quote!`
+            ].filter(line => line !== null).join('\n');
+
+            const waUrl = `https://wa.me/60182757370?text=${encodeURIComponent(lines)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        };
+
+        // ----------------------------------------------------
+        // LOOPING COMMUNITY SLIDESHOW (Customer Photos)
         // ----------------------------------------------------
         function renderCommunitySlideshow() {
             const track = document.getElementById('communitySlideshowTrack');
@@ -1436,7 +3088,6 @@
                 </div>
             `;
 
-            // Duplicate the 5 photos once so CSS translateX(-50%) loops seamlessly with zero jump
             const loopedSlides = [...communityPhotos, ...communityPhotos];
             track.innerHTML = loopedSlides.map(buildSlideCard).join('');
         }
@@ -1485,10 +3136,6 @@
                 if (diff <= 0) {
                     if (heroCd) heroCd.classList.add('hidden');
                     if (cadenceCd) cadenceCd.classList.add('hidden');
-                    const heroBadge = document.getElementById('heroBadgeText');
-                    if (heroBadge && !isSaleActive) {
-                        heroBadge.textContent = "The Putter Series | Cadence Collection. Officially Live.";
-                    }
                     if (currentModalProduct) updateModalState();
                     return false;
                 }
@@ -1519,17 +3166,38 @@
             applySaleUI();
             startDropCountdown();
             setupEventListeners();
+            initCustomLabControls();
             renderProductGrids();
+            if (typeof window.startLiveStockSync === 'function') {
+                window.startLiveStockSync(allProducts, () => {
+                    renderShopAllGrid();
+                    if (currentModalProduct && !document.getElementById('productModal').classList.contains('hidden')) {
+                        updateModalState();
+                    }
+                });
+            }
             renderCommunitySlideshow();
             loadAndRenderReviews();
-            setupRouter(); 
+            setupRouter();
             await detectUserLocation();
-            setupMobileAutoplay(); 
+            setupMobileAutoplay();
             checkPaymentStatus();
         });
 
+        // Handle browser Back button restoring the page from cache (bfcache) when leaving HitPay unpaid
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                const btn = document.getElementById('checkoutBtn');
+                if (btn) {
+                    btn.innerHTML = 'Proceed to Payment';
+                    btn.disabled = cart.length === 0;
+                }
+                checkPaymentStatus();
+            }
+        });
+
         // ----------------------------------------------------
-        // COMMUNITY REVIEWS (Display + Leave a Review Modal)
+        // COMMUNITY REVIEWS (Live Real-Time Sync + Leave a Review Modal)
         // ----------------------------------------------------
         function escapeHtml(str) {
             return String(str || '')
@@ -1593,7 +3261,13 @@
             const localReviews = loadLocalReviews();
             renderReviews([...localReviews, ...DEFAULT_REVIEWS]);
 
-            if (typeof window.fetchCloudReviews === 'function') {
+            if (typeof window.startLiveReviewsSync === 'function') {
+                window.startLiveReviewsSync((cloudReviews) => {
+                    if (cloudReviews && cloudReviews.length > 0) {
+                        renderReviews([...cloudReviews, ...DEFAULT_REVIEWS]);
+                    }
+                });
+            } else if (typeof window.fetchCloudReviews === 'function') {
                 const cloudReviews = await window.fetchCloudReviews();
                 if (cloudReviews && cloudReviews.length > 0) {
                     renderReviews([...cloudReviews, ...DEFAULT_REVIEWS]);
@@ -1690,8 +3364,6 @@
                 await window.saveCloudReview(newReview);
             }
 
-            await loadAndRenderReviews();
-
             okEl.innerHTML = '<i class="fas fa-check-circle mr-1.5"></i>Thank you! Your review is now live on our page.';
             okEl.classList.remove('hidden');
             btn.disabled = false;
@@ -1738,11 +3410,43 @@
         }
 
         // ----------------------------------------------------
-        // PAYMENT STATUS CHECK
+        // PAYMENT STATUS CHECK (Mobile-Proof Paid vs. Unpaid Return)
         // ----------------------------------------------------
         function checkPaymentStatus() {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('status') === 'success' || urlParams.get('status') === 'completed' || urlParams.has('reference')) {
+            const normalizedSearch = window.location.search.replace(/\?/g, (m, offset) => offset === 0 ? '?' : '&');
+            const urlParams = new URLSearchParams(normalizedSearch);
+            const allStatuses = urlParams.getAll('status').map(s => s.toLowerCase());
+            const urlOrderId = urlParams.get('order') || urlParams.get('reference_number') || null;
+
+            const isCancelledOrFailed = allStatuses.some(s =>
+                ['canceled', 'cancelled', 'failed', 'expired'].includes(s)
+            );
+            const isPaid = !isCancelledOrFailed && allStatuses.some(s =>
+                ['completed', 'succeeded', 'success'].includes(s)
+            );
+
+            if (isPaid) {
+                let pendingItems = [];
+                let pendingOrderId = urlOrderId;
+
+                try {
+                    const pendingRaw = localStorage.getItem('heath_pending_order_v1');
+                    if (pendingRaw) {
+                        const parsed = JSON.parse(pendingRaw);
+                        localStorage.removeItem('heath_pending_order_v1');
+                        pendingItems = Array.isArray(parsed) ? parsed : (parsed.items || []);
+                        if (!pendingOrderId && !Array.isArray(parsed) && parsed.orderID) {
+                            pendingOrderId = parsed.orderID;
+                        }
+                    }
+                } catch (e) {
+                    console.error('Pending order deduction read error:', e);
+                }
+
+                if ((pendingItems.length > 0 || pendingOrderId) && typeof window.deductStockInFirebase === 'function') {
+                    window.deductStockInFirebase(pendingItems, pendingOrderId);
+                }
+
                 const successModal = document.getElementById('successModal');
                 const backdrop = document.getElementById('successModalBackdrop');
                 const content = document.getElementById('successModalContent');
@@ -1760,7 +3464,78 @@
                 cart = [];
                 saveCartToStorage();
                 updateCartUI();
+                return;
             }
+
+            let pendingOrder = null;
+            try {
+                const pendingRaw = localStorage.getItem('heath_pending_order_v1');
+                if (pendingRaw) {
+                    const parsed = JSON.parse(pendingRaw);
+                    const ageMs = parsed && parsed.createdAt ? (Date.now() - parsed.createdAt) : 0;
+                    if (parsed && ageMs < 2 * 60 * 60 * 1000) {
+                        pendingOrder = parsed;
+                    } else {
+                        localStorage.removeItem('heath_pending_order_v1');
+                    }
+                }
+            } catch (e) {
+                localStorage.removeItem('heath_pending_order_v1');
+            }
+
+            if (isCancelledOrFailed || (pendingOrder && cart.length > 0)) {
+                if (isCancelledOrFailed || urlParams.has('reference') || urlParams.has('order')) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                pendingPaymentUrl = pendingOrder && pendingOrder.paymentUrl ? pendingOrder.paymentUrl : null;
+                openUnpaidModal();
+            }
+        }
+
+        window.openUnpaidModal = function() {
+            const modal = document.getElementById('unpaidModal');
+            const backdrop = document.getElementById('unpaidModalBackdrop');
+            const content = document.getElementById('unpaidModalContent');
+            if (!modal || !backdrop || !content) return;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                content.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+        }
+
+        window.closeUnpaidModal = function(clearPending = true) {
+            const modal = document.getElementById('unpaidModal');
+            const backdrop = document.getElementById('unpaidModalBackdrop');
+            const content = document.getElementById('unpaidModalContent');
+            if (clearPending) {
+                localStorage.removeItem('heath_pending_order_v1');
+                pendingPaymentUrl = null;
+            }
+            if (!modal || !backdrop || !content) return;
+
+            backdrop.classList.add('opacity-0');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        window.resumeUnpaidOrder = function() {
+            if (pendingPaymentUrl) {
+                window.location.href = pendingPaymentUrl;
+            } else {
+                closeUnpaidModal(true);
+                openCart();
+            }
+        }
+
+        window.reviewUnpaidCart = function() {
+            closeUnpaidModal(true);
+            openCart();
         }
 
         window.closeSuccessModal = function() {
@@ -1786,30 +3561,36 @@
 
         function handleRoute(explicitHash) {
             const hash = typeof explicitHash === 'string' ? explicitHash : window.location.hash;
-            const viewHome = document.getElementById('view-home');
-            const viewCadence = document.getElementById('view-cadence');
-            const viewHeritage = document.getElementById('view-heritage');
-            const viewAtelier = document.getElementById('view-atelier');
-            const viewShopAll = document.getElementById('view-shop-all');
-            const viewTrackOrder = document.getElementById('view-track-order');
-            
-            if (!viewHome || !viewCadence || !viewHeritage || !viewAtelier || !viewShopAll || !viewTrackOrder) return;
+            const views = {
+                home: document.getElementById('view-home'),
+                cadence: document.getElementById('view-cadence'),
+                heritage: document.getElementById('view-heritage'),
+                atelier: document.getElementById('view-atelier'),
+                shopAll: document.getElementById('view-shop-all'),
+                trackOrder: document.getElementById('view-track-order'),
+                customLab: document.getElementById('view-custom-lab')
+            };
 
-            viewHome.classList.add('hidden');
-            viewCadence.classList.add('hidden');
-            viewHeritage.classList.add('hidden');
-            viewAtelier.classList.add('hidden');
-            viewShopAll.classList.add('hidden');
-            viewTrackOrder.classList.add('hidden');
+            Object.values(views).forEach(el => {
+                if (el) el.classList.add('hidden');
+            });
 
-            if (hash === '#track-order') {
-                viewTrackOrder.classList.remove('hidden');
+            if (hash === '#custom-lab' && views.customLab) {
+                views.customLab.classList.remove('hidden');
+                window.scrollTo(0, 0);
+                setTimeout(() => {
+                    initCustom3D();
+                    resizeCustom3D();
+                    updateCustomLabUI();
+                }, 40);
+            } else if (hash === '#track-order' && views.trackOrder) {
+                views.trackOrder.classList.remove('hidden');
                 const regionRadio = document.querySelector(`input[name="jtRegion"][value="${currentCurrency === 'SGD' ? 'SG' : 'MY'}"]`);
                 if (regionRadio) regionRadio.checked = true;
                 updateTrackPlaceholder();
                 window.scrollTo(0, 0);
-            } else if (hash === '#shop-all' || hash.startsWith('#shop-all-')) {
-                viewShopAll.classList.remove('hidden');
+            } else if ((hash === '#shop-all' || hash.startsWith('#shop-all-')) && views.shopAll) {
+                views.shopAll.classList.remove('hidden');
                 renderShopAllGrid();
                 if (hash.startsWith('#shop-all-')) {
                     setTimeout(() => {
@@ -1819,21 +3600,21 @@
                 } else {
                     window.scrollTo(0, 0);
                 }
-            } else if (hash === '#cadence') {
-                viewCadence.classList.remove('hidden');
+            } else if (hash === '#cadence' && views.cadence) {
+                views.cadence.classList.remove('hidden');
                 window.scrollTo(0, 0);
-            } else if (hash === '#heritage') {
-                viewHeritage.classList.remove('hidden');
+            } else if (hash === '#heritage' && views.heritage) {
+                views.heritage.classList.remove('hidden');
                 window.scrollTo(0, 0);
-            } else if (hash === '#atelier') {
-                viewAtelier.classList.remove('hidden');
+            } else if (hash === '#atelier' && views.atelier) {
+                views.atelier.classList.remove('hidden');
                 window.scrollTo(0, 0);
-            } else {
-                viewHome.classList.remove('hidden');
+            } else if (views.home) {
+                views.home.classList.remove('hidden');
                 if (hash === '#about') {
-                    setTimeout(() => document.getElementById('about').scrollIntoView({behavior: 'smooth'}), 100);
+                    setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }), 100);
                 } else if (hash === '#clubhouse') {
-                    setTimeout(() => document.getElementById('clubhouse').scrollIntoView({behavior: 'smooth'}), 100);
+                    setTimeout(() => document.getElementById('clubhouse')?.scrollIntoView({ behavior: 'smooth' }), 100);
                 } else {
                     window.scrollTo(0, 0);
                 }
@@ -1970,6 +3751,7 @@
             }
             
             renderProductGrids();
+            updateCustomLabUI();
             if(currentModalProduct) {
                 injectModalClubs(); 
                 updateModalPrice();
@@ -2026,29 +3808,34 @@
             renderShopAllGrid();
         }
 
-        // Toggle "In-Stock Only" filter on Shop All page
-        window.toggleShopAllInStock = function() {
-            shopAllInStockOnly = !shopAllInStockOnly;
-            const btn = document.getElementById('inStockToggleBtn');
-            const icon = document.getElementById('inStockToggleIcon');
-            if (btn && icon) {
-                if (shopAllInStockOnly) {
-                    btn.classList.remove('bg-white', 'text-[#4c111f]');
-                    btn.classList.add('bg-[#4c111f]', 'text-white');
-                    icon.className = 'fas fa-check-square text-xs';
-                } else {
-                    btn.classList.add('bg-white', 'text-[#4c111f]');
-                    btn.classList.remove('bg-[#4c111f]', 'text-white');
-                    icon.className = 'far fa-square text-xs';
-                }
-            }
+        // Update "In Stock" and "Out of Stock" tick boxes on Shop All page
+        window.updateShopAllFilters = function() {
+            const inBox = document.getElementById('filterInStock');
+            const outBox = document.getElementById('filterOutOfStock');
+            shopAllFilterInStock = inBox ? inBox.checked : true;
+            shopAllFilterOutOfStock = outBox ? outBox.checked : true;
             renderShopAllGrid();
-        }
+        };
 
         // Render the Shop All view grouped by Putter, Hybrid, Wood, Driver
         function renderShopAllGrid() {
             const container = document.getElementById('shopAllContainer');
             if (!container) return;
+
+            const outOfStockPrompt = document.getElementById('shopAllOutOfStockPrompt');
+            if (outOfStockPrompt) {
+                const showTopPrompt = !shopAllFilterInStock && shopAllFilterOutOfStock;
+                outOfStockPrompt.classList.toggle('hidden', !showTopPrompt);
+            }
+
+            if (!shopAllFilterInStock && !shopAllFilterOutOfStock) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-dashed border-gray-300 p-10 text-center">
+                        <p class="text-gray-600 text-sm font-medium">Tick <strong>In Stock</strong> or <strong>Out of Stock</strong> above to browse headcovers.</p>
+                    </div>
+                `;
+                return;
+            }
 
             const sym = PRICING[currentCurrency].symbol;
             const sections = [
@@ -2095,8 +3882,11 @@
 
                 items.sort((a, b) => (b.remaining > 0 ? 1 : 0) - (a.remaining > 0 ? 1 : 0));
 
-                const inStockCount = items.filter(i => i.remaining > 0).length;
-                const displayItems = shopAllInStockOnly ? items.filter(i => i.remaining > 0) : items;
+                const inStockCount = items.reduce((sum, i) => sum + i.remaining, 0);
+                const displayItems = items.filter(i =>
+                    (i.remaining > 0 && shopAllFilterInStock) ||
+                    (i.remaining <= 0 && shopAllFilterOutOfStock)
+                );
 
                 const cardsHtml = displayItems.length > 0
                     ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-7">
@@ -2135,7 +3925,7 @@
                         }).join('')}
                     </div>`
                     : `<div class="bg-white rounded-2xl border border-dashed border-gray-300 p-8 text-center">
-                        <p class="text-gray-500 text-sm font-medium">No ${section.title.toLowerCase()} headcovers currently in stock. Turn off "In-Stock Only" to view sold-out designs.</p>
+                        <p class="text-gray-500 text-sm font-medium">No ${section.title.toLowerCase()} headcovers match the selected stock filter.</p>
                     </div>`;
 
                 return `
@@ -2440,7 +4230,6 @@
             const colorData = currentModalProduct.colors[selectedColorIndex];
             const primaryImg = getSelectedItemImage(colorData, type);
 
-            // Use per-colorway galleryImages when available so switching swatches shows that colorway's angles
             const extraAngles = colorData.galleryImages || currentModalProduct.slideshowImages || [];
             const gallerySet = [primaryImg, ...extraAngles].filter(Boolean);
             modalGalleryImages = [...new Set(gallerySet)];
@@ -2505,7 +4294,7 @@
                 body.innerHTML = `
                     <p><strong>Blade Fit:</strong> Fits standard Newport / Anser-style blade putters (heel-shafted &amp; plumber-neck).</p>
                     <p><strong>Mallet Fit:</strong> Fits mid-mallet &amp; full mallet heads including TaylorMade Spider, Odyssey 2-Ball, and Scotty Cameron Phantom (heel-shafted &amp; plumber-neck).</p>
-                    <p><strong>Closure &amp; Lining:</strong> Strong hidden magnetic closure paired with ultra-soft plush velvet interior to prevent chatter.</p>
+                    <p><strong>Closure &amp; Lining:</strong> Hidden magnetic closure paired with ultra-soft plush velvet interior to prevent chatter.</p>
                     <p><strong>Care:</strong> Spot clean gently with a damp microfiber cloth and air dry away from direct heat.</p>
                 `;
             } else {
@@ -2536,6 +4325,7 @@
             const remaining = stockAvailable - inCart;
             const btn = document.getElementById('addToCartModalBtn');
             const stockStatus = document.getElementById('modalStockStatus');
+            const soldOutBox = document.getElementById('soldOutCustomBox');
             const restockBtn = document.getElementById('whatsappRestockBtn');
             
             const isCadence = getCollectionKey(currentModalProduct.id) === 'cadence';
@@ -2545,7 +4335,7 @@
                 btn.classList.add('opacity-50', 'cursor-not-allowed', 'bg-gray-800');
                 btn.classList.remove('hover:opacity-90', 'active:scale-95', 'bg-[#4c111f]', 'bg-gray-400');
                 stockStatus.innerHTML = `<span class="text-accent font-bold"><i class="fas fa-lock mr-1"></i>Unlocks Sat Nov 28 @ 8:00 PM</span>`;
-                if (restockBtn) restockBtn.classList.add('hidden');
+                if (soldOutBox) soldOutBox.classList.add('hidden');
                 return;
             }
 
@@ -2558,17 +4348,17 @@
 
                 if (restockBtn) {
                     const clubLabel = type.charAt(0).toUpperCase() + type.slice(1);
-                    const waMsg = encodeURIComponent(`Hi Heath Studio! Is the ${colorData.name} (${clubLabel}) restocking soon, or can I request a custom order?`);
+                    const waMsg = encodeURIComponent(`Hi Heath Studio! I saw ${colorData.name} (${clubLabel}) is sold out—I'd like to request a 1-of-1 Custom Lab slot.`);
                     restockBtn.href = `https://wa.me/60182757370?text=${waMsg}`;
-                    restockBtn.classList.remove('hidden');
                 }
+                if (soldOutBox) soldOutBox.classList.remove('hidden');
             } else {
                 btn.disabled = false;
                 btn.textContent = "Add to Cart";
                 btn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-gray-400', 'bg-gray-800');
                 btn.classList.add('hover:opacity-90', 'active:scale-95', 'bg-[#4c111f]');
                 stockStatus.innerHTML = `<span class="text-accent font-medium"><i class="fas fa-check-circle mr-1"></i>${remaining} left in stock</span>`;
-                if (restockBtn) restockBtn.classList.add('hidden');
+                if (soldOutBox) soldOutBox.classList.add('hidden');
             }
         }
 
@@ -2927,11 +4717,34 @@
                 : 'bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full';
 
             directLinkEl.href = directUrl;
-            directLinkTextEl.textContent = isTeleport ? 'Not loading? Open on Teleport' : 'Not loading? Open on J&T Express';
+            directLinkTextEl.textContent = isTeleport ? 'Not loading? Open on Teleport' : 'Open on J&T Express';
             document.getElementById('jtWhatsappHelp').href = waUrl;
 
             resultBox.classList.remove('hidden');
             embedContainer.innerHTML = '';
+
+            if (!isTeleport) {
+                embedContainer.innerHTML = `
+                    <div class="p-6 sm:p-8 text-center w-full">
+                        <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-truck-fast text-xl"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-[#4c111f] mb-1">Track on Official J&amp;T Express Portal</h4>
+                        <p class="text-xs text-gray-500 max-w-sm mx-auto mb-5 leading-relaxed">
+                            For security, J&amp;T Express Malaysia displays live parcel updates directly on their official website.
+                        </p>
+                        <a href="${directUrl}" target="_blank" rel="noopener noreferrer" onclick="copyTrackingNumber()" class="inline-flex items-center justify-center gap-2 bg-[#4c111f] text-white px-6 py-3.5 rounded-xl text-sm font-bold hover:opacity-90 active:scale-95 transition-all shadow-md">
+                            <span>View Live Status on J&amp;T Express</span>
+                            <i class="fas fa-external-link-alt text-xs"></i>
+                        </a>
+                        <p class="text-[11px] text-gray-400 mt-3">
+                            Your tracking number is copied automatically when you click above.
+                        </p>
+                    </div>
+                `;
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                return;
+            }
 
             const renderEmbeddedTracker = () => {
                 if (window.TrackButton && typeof window.TrackButton.embed === 'function') {
@@ -3290,18 +5103,35 @@
                 payload.append("phone", cPhone);
                 payload.append("purpose", `Order: ${cartDetails}. ${isPickup ? fullAddress : 'Ship to: ' + fullAddress}`);
                 payload.append("send_email", "true"); 
-                payload.append("redirect_url", window.location.origin + window.location.pathname + "?status=success"); 
+                // Attach ?order=HTHG-xxxx so mobile buyers switching browsers (IG -> Bank App -> Safari) still auto-deduct stock from Firebase
+                payload.append("redirect_url", window.location.origin + window.location.pathname + "?order=" + encodeURIComponent(orderID)); 
+                payload.append("webhook", window.location.origin + "/webhook");
 
                 try {
+                    if (typeof window.savePendingOrderToFirebase === 'function') {
+                        await window.savePendingOrderToFirebase(orderID, cart);
+                    }
                     const response = await fetch("/checkout", {
                         method: "POST",
                         headers: { "Content-Type": "application/x-www-form-urlencoded" },
                         body: payload.toString()
                     });
                     const data = await response.json();
-                    if (response.ok && data.url) window.location.href = data.url;
-                    else throw new Error("API Error");
+                    if (response.ok && data.url) {
+                        // Save orderID, items, and HitPay URL so unpaid returns can prompt "Forgot to Make Payment?"
+                        localStorage.setItem('heath_pending_order_v1', JSON.stringify({
+                            orderID,
+                            items: cart,
+                            paymentUrl: data.url,
+                            createdAt: Date.now()
+                        }));
+                        window.location.href = data.url;
+                    } else {
+                        console.error("Checkout API response:", response.status, data);
+                        throw new Error(data.error || data.message || "API Error");
+                    }
                 } catch (error) {
+                    console.error("Checkout error:", error);
                     err.innerHTML = 'Payment gateway error. Please try again.';
                     err.classList.remove('hidden');
                     btn.innerHTML = originalText;
