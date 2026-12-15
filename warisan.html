@@ -408,6 +408,59 @@
 
 
         <!-- ========================================== -->
+        <!-- VIEW: 1-OF-1 COLLECTION (Continuous Drop)  -->
+        <!-- ========================================== -->
+        <div id="view-one-of-one" class="hidden">
+            <div class="bg-gray-50 pt-6 pb-2 border-b border-gray-200/50 sticky top-[72px] md:top-[90px] z-30">
+                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                     <a href="#home" class="inline-flex items-center text-gray-500 hover:text-[#4c111f] font-bold text-xs uppercase tracking-wider transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Home
+                     </a>
+                     <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#4c111f] bg-amber-100/80 px-3 py-1 rounded-full">
+                        21 Pieces &bull; No Restocks
+                     </span>
+                 </div>
+            </div>
+
+            <section class="relative pt-12 pb-24 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-2 md:px-12 relative z-10">
+                    <div class="text-center mb-10 md:mb-16 px-2 flex flex-col items-center">
+                        <span class="bg-[#4c111f] text-amber-300 text-[10px] md:text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-5 inline-flex items-center gap-1.5 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span> Edition of One &bull; Updated Monthly
+                        </span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#4c111f] mb-4">THE 1-OF-1 COLLECTION</h2>
+                        <p class="text-gray-600 md:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+                            One pattern. One colorway. One golfer in the world. Every piece in this ongoing collection is handcrafted as a single unrepeatable edition—once it is sold, it will never be restocked. Refreshed with new one-off pieces every month.
+                        </p>
+
+                        <!-- Drop Breakdown Pills -->
+                        <div class="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-bold text-[#4c111f]">
+                            <span class="bg-white border border-[#4c111f]/15 px-3.5 py-1.5 rounded-full shadow-sm">7 Drivers (#01–#07)</span>
+                            <span class="bg-white border border-[#4c111f]/15 px-3.5 py-1.5 rounded-full shadow-sm">9 Woods (#08–#16)</span>
+                            <span class="bg-white border border-[#4c111f]/15 px-3.5 py-1.5 rounded-full shadow-sm">5 Hybrids (#17–#21)</span>
+                        </div>
+                    </div>
+
+                    <!-- 3-Grid Photo Collection: Driver | Wood | Hybrid -->
+                    <div class="grid grid-cols-3 gap-1.5 md:gap-10" id="oneOfOneGrid">
+                        <!-- 1-of-1 Driver, Wood, and Hybrid cards injected via JS -->
+                    </div>
+
+                    <!-- Subtle Link to Custom Lab for Sold-Out Hunters -->
+                    <div class="mt-14 md:mt-20 bg-white rounded-2xl border border-[#4c111f]/15 shadow-sm p-6 sm:p-8 text-center max-w-2xl mx-auto">
+                        <p class="text-xs font-bold uppercase tracking-widest text-accent mb-1.5">Missed the piece you wanted?</p>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#4c111f] mb-2">Commission Your Own 1-of-1 in The Custom Lab</h3>
+                        <p class="text-gray-600 text-xs sm:text-sm mb-5">Pick your club type, colorway, fabric weave, and lining—handcrafted exclusively for your bag.</p>
+                        <a href="#custom-lab" class="inline-flex items-center gap-2 bg-[#4c111f] text-white px-6 py-3 rounded-full font-bold text-xs sm:text-sm shadow-md hover:opacity-90 active:scale-95 transition-all">
+                            Enter The Custom Lab <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ========================================== -->
         <!-- VIEW: HERITAGE COLLECTION                  -->
         <!-- ========================================== -->
         <div id="view-heritage" class="hidden">
@@ -985,6 +1038,10 @@
                     <i class="fas fa-chevron-down text-sm transition-transform duration-300" id="collectionsMenuIcon"></i>
                 </button>
                 <div id="collectionsSubMenu" class="hidden flex-col pl-4 pb-2 space-y-2 mt-1">
+                    <a href="#one-of-one" class="menu-link block py-2 text-base font-bold text-[#4c111f] hover:text-accent transition-all leading-snug">
+                        1-of-1
+                        <span class="text-[10px] ml-1 bg-amber-100 text-[#4c111f] px-1.5 py-0.5 rounded uppercase align-middle">NEW</span>
+                    </a>
                     <a href="#cadence" class="menu-link block py-2 text-base font-bold text-accent hover:text-[#4c111f] transition-all leading-snug">
                         The Putter Series | Cadence Collection
                         <span class="text-[10px] ml-1 bg-red-100 text-red-700 px-1.5 py-0.5 rounded uppercase align-middle">NEW</span>
@@ -1200,8 +1257,8 @@
                     <h2 id="modalTitle" class="font-serif text-3xl font-bold text-[#4c111f] mb-3"></h2>
                     <p class="text-[#4c111f]/70 mb-4 leading-relaxed" id="modalDesc"></p>
                     <div class="mb-8">
-                        <h4 class="text-sm font-medium text-[#4c111f] mb-3 uppercase tracking-wide">Select Colorway</h4>
-                        <div class="flex gap-4" id="modalColors"></div>
+                        <h4 id="modalColorwayHeading" class="text-sm font-medium text-[#4c111f] mb-3 uppercase tracking-wide">Select Colorway</h4>
+                        <div class="flex flex-wrap gap-3" id="modalColors"></div>
                     </div>
                     <div class="mb-4">
                         <h4 class="text-sm font-medium text-[#4c111f] mb-3 uppercase tracking-wide" id="modalClubTypeHeading">Select Club Type</h4>
@@ -1871,13 +1928,72 @@
                 ] 
             }
         ];
+
+        // ============================================================
+        // Data for The 1-of-1 Collection (21 Unique Pieces: #01 - #21)
+        // Update image filenames below when your product photos are ready
+        // ============================================================
+        const oneOfOneProducts = [
+            {
+                id: 'one-of-one-driver',
+                series: '1-of-1 Driver',
+                fixedClubType: 'driver',
+                pieceRange: '7 Pieces • #01–#07',
+                desc: '7 singular 460cc driver covers (#01 to #07). One unit per pattern—never restocked once claimed.',
+                slideshowImages: ['1of1-01.jpg', '1of1-02.jpg', '1of1-03.jpg'],
+                colors: [
+                    { name: '#01', hex: '#4c111f', driverImg: '1of1-01.jpg', galleryImages: ['1of1-01.jpg'], stock: { driver: 1 } },
+                    { name: '#02', hex: '#1E3F20', driverImg: '1of1-02.jpg', galleryImages: ['1of1-02.jpg'], stock: { driver: 1 } },
+                    { name: '#03', hex: '#1b365d', driverImg: '1of1-03.jpg', galleryImages: ['1of1-03.jpg'], stock: { driver: 1 } },
+                    { name: '#04', hex: '#8B5A2B', driverImg: '1of1-04.jpg', galleryImages: ['1of1-04.jpg'], stock: { driver: 1 } },
+                    { name: '#05', hex: '#2B1B17', driverImg: '1of1-05.jpg', galleryImages: ['1of1-05.jpg'], stock: { driver: 1 } },
+                    { name: '#06', hex: '#5E6B5A', driverImg: '1of1-06.jpg', galleryImages: ['1of1-06.jpg'], stock: { driver: 1 } },
+                    { name: '#07', hex: '#7ba6c7', driverImg: '1of1-07.jpg', galleryImages: ['1of1-07.jpg'], stock: { driver: 1 } }
+                ]
+            },
+            {
+                id: 'one-of-one-wood',
+                series: '1-of-1 Wood',
+                fixedClubType: 'wood',
+                pieceRange: '9 Pieces • #08–#16',
+                desc: '9 singular fairway wood covers (#08 to #16). One unit per pattern—never restocked once claimed.',
+                slideshowImages: ['1of1-08.jpg', '1of1-09.jpg', '1of1-10.jpg'],
+                colors: [
+                    { name: '#08', hex: '#4c111f', woodImg: '1of1-08.jpg', galleryImages: ['1of1-08.jpg'], stock: { wood: 1 } },
+                    { name: '#09', hex: '#304529', woodImg: '1of1-09.jpg', galleryImages: ['1of1-09.jpg'], stock: { wood: 1 } },
+                    { name: '#10', hex: '#894E35', woodImg: '1of1-10.jpg', galleryImages: ['1of1-10.jpg'], stock: { wood: 1 } },
+                    { name: '#11', hex: '#151667', woodImg: '1of1-11.jpg', galleryImages: ['1of1-11.jpg'], stock: { wood: 1 } },
+                    { name: '#12', hex: '#C19A6B', woodImg: '1of1-12.jpg', galleryImages: ['1of1-12.jpg'], stock: { wood: 1 } },
+                    { name: '#13', hex: '#5E564C', woodImg: '1of1-13.jpg', galleryImages: ['1of1-13.jpg'], stock: { wood: 1 } },
+                    { name: '#14', hex: '#B22222', woodImg: '1of1-14.jpg', galleryImages: ['1of1-14.jpg'], stock: { wood: 1 } },
+                    { name: '#15', hex: '#30506E', woodImg: '1of1-15.jpg', galleryImages: ['1of1-15.jpg'], stock: { wood: 1 } },
+                    { name: '#16', hex: '#18181b', woodImg: '1of1-16.jpg', galleryImages: ['1of1-16.jpg'], stock: { wood: 1 } }
+                ]
+            },
+            {
+                id: 'one-of-one-hybrid',
+                series: '1-of-1 Hybrid',
+                fixedClubType: 'hybrid',
+                pieceRange: '5 Pieces • #17–#21',
+                desc: '5 singular hybrid covers (#17 to #21). One unit per pattern—never restocked once claimed.',
+                slideshowImages: ['1of1-17.jpg', '1of1-18.jpg', '1of1-19.jpg'],
+                colors: [
+                    { name: '#17', hex: '#4c111f', hybridImg: '1of1-17.jpg', galleryImages: ['1of1-17.jpg'], stock: { hybrid: 1 } },
+                    { name: '#18', hex: '#05472A', hybridImg: '1of1-18.jpg', galleryImages: ['1of1-18.jpg'], stock: { hybrid: 1 } },
+                    { name: '#19', hex: '#654321', hybridImg: '1of1-19.jpg', galleryImages: ['1of1-19.jpg'], stock: { hybrid: 1 } },
+                    { name: '#20', hex: '#aec9ea', hybridImg: '1of1-20.jpg', galleryImages: ['1of1-20.jpg'], stock: { hybrid: 1 } },
+                    { name: '#21', hex: '#D19C97', hybridImg: '1of1-21.jpg', galleryImages: ['1of1-21.jpg'], stock: { hybrid: 1 } }
+                ]
+            }
+        ];
         
-        const allProducts = [...cadenceProducts, ...heritageProducts, ...atelierProducts];
+        const allProducts = [...oneOfOneProducts, ...cadenceProducts, ...heritageProducts, ...atelierProducts];
 
         // Split Pricing Structure
         const PRICING = {
             MYR: { 
                 symbol: 'RM ', 
+                oneOfOne: { driver: 179, wood: 159, hybrid: 149 },
                 cadence: { blade: 159, mallet: 159 },
                 atelier: { wood: 109, driver: 129, hybrid: 0 },
                 heritage: { wood: 119, driver: 139, hybrid: 109 },
@@ -1888,6 +2004,7 @@
             },
             SGD: { 
                 symbol: 'S$ ', 
+                oneOfOne: { driver: 55, wood: 49, hybrid: 46 },
                 cadence: { blade: 51, mallet: 51 },
                 atelier: { wood: 35, driver: 42, hybrid: 0 },
                 heritage: { wood: 38, driver: 44, hybrid: 35 },
@@ -1899,6 +2016,7 @@
 
         // Helper to determine which collection a product belongs to
         function getCollectionKey(productId) {
+            if (oneOfOneProducts.some(p => p.id === productId)) return 'oneOfOne';
             if (cadenceProducts.some(p => p.id === productId)) return 'cadence';
             if (heritageProducts.some(p => p.id === productId)) return 'heritage';
             return 'atelier';
@@ -3563,6 +3681,7 @@
             const hash = typeof explicitHash === 'string' ? explicitHash : window.location.hash;
             const views = {
                 home: document.getElementById('view-home'),
+                oneOfOne: document.getElementById('view-one-of-one'),
                 cadence: document.getElementById('view-cadence'),
                 heritage: document.getElementById('view-heritage'),
                 atelier: document.getElementById('view-atelier'),
@@ -3575,7 +3694,10 @@
                 if (el) el.classList.add('hidden');
             });
 
-            if (hash === '#custom-lab' && views.customLab) {
+            if (hash === '#one-of-one' && views.oneOfOne) {
+                views.oneOfOne.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            } else if (hash === '#custom-lab' && views.customLab) {
                 views.customLab.classList.remove('hidden');
                 window.scrollTo(0, 0);
                 setTimeout(() => {
@@ -3770,17 +3892,23 @@
                 const collectionKey = getCollectionKey(product.id);
                 const prices = PRICING[currentCurrency][collectionKey];
                 
+                const isOneOfOne = collectionKey === 'oneOfOne';
                 const validPrices = Object.values(prices).filter(v => v > 0);
-                const startingPrice = Math.min(...validPrices);
+                const startingPrice = isOneOfOne && product.fixedClubType ? prices[product.fixedClubType] : Math.min(...validPrices);
                 const placeholderBg = collectionKey === 'cadence' ? '1E3F20' : '4c111f';
+                const pricePrefix = isOneOfOne ? '' : 'From ';
+                const rangeBadge = isOneOfOne && product.pieceRange
+                    ? `<span class="absolute top-2 left-2 md:top-3 md:left-3 bg-[#4c111f]/90 backdrop-blur-sm text-[#EDE8D0] text-[8px] md:text-[11px] font-bold px-2 py-0.5 md:px-3 md:py-1 rounded-full uppercase tracking-wider shadow-sm">${product.pieceRange}</span>`
+                    : '';
                 
                 return `
                 <div class="product-card group cursor-pointer" data-product-id="${product.id}" onclick="openModal('${product.id}')" onmouseenter="startHoverSlideshow('${product.id}', this)" onmouseleave="stopHoverSlideshow('${product.id}', this)">
                     <div class="relative bg-gray-100 rounded-lg md:rounded-2xl overflow-hidden aspect-[4/5] mb-2 md:mb-6 shadow-sm group-hover:shadow-xl transition-shadow duration-300 border border-gray-200/50">
                         <img src="${product.slideshowImages[0]}" alt="${product.series}" class="product-img w-full h-full object-cover transition-opacity duration-300" onerror="this.onerror=null; this.src='https://placehold.co/600x750/${placeholderBg}/ffffff?text=${encodeURIComponent(product.series)}'">
+                        ${rangeBadge}
                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center p-1 md:p-2">
                             <span class="bg-white text-primary px-2 py-1 md:px-8 md:py-3 rounded-full font-bold text-[10px] sm:text-xs md:text-base opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-xl text-center leading-tight">
-                                <span class="hidden md:inline">Select Options</span>
+                                <span class="hidden md:inline">${isOneOfOne ? 'View Pieces' : 'Select Options'}</span>
                                 <span class="md:hidden">View</span>
                             </span>
                         </div>
@@ -3790,8 +3918,8 @@
                         <p class="text-gray-600 text-[9px] sm:text-sm mb-1 md:mb-3 leading-snug line-clamp-2 md:line-clamp-none">${product.desc}</p>
                         <p class="font-semibold text-[14px] md:text-xl md:text-base flex items-center flex-wrap gap-1">
                             ${isSaleActive 
-                                ? `<span class="text-gray-400 line-through text-xs md:text-sm">${sym}${startingPrice}</span><span class="text-red-600">From ${sym}${Math.ceil(startingPrice * (1 - SALE_DISCOUNT))}</span>`
-                                : `<span class="text-[#4c111f]">From ${sym}${startingPrice}</span>`
+                                ? `<span class="text-gray-400 line-through text-xs md:text-sm">${sym}${startingPrice}</span><span class="text-red-600">${pricePrefix}${sym}${Math.ceil(startingPrice * (1 - SALE_DISCOUNT))}</span>`
+                                : `<span class="text-[#4c111f]">${pricePrefix}${sym}${startingPrice}</span>`
                             }
                         </p>
                     </div>
@@ -3799,6 +3927,8 @@
                 `;
             };
 
+            const oneOfOneGridEl = document.getElementById('oneOfOneGrid');
+            if (oneOfOneGridEl) oneOfOneGridEl.innerHTML = oneOfOneProducts.map(generateCard).join('');
             const cadenceGridEl = document.getElementById('cadenceGrid');
             if (cadenceGridEl) cadenceGridEl.innerHTML = cadenceProducts.map(generateCard).join('');
             const heritageGridEl = document.getElementById('heritageGrid');
@@ -3857,6 +3987,7 @@
                         if (!basePrice || basePrice <= 0) return;
 
                         product.colors.forEach((color, colorIndex) => {
+                            if (typeof color.stock[clubType] !== 'number') return;
                             const totalStock = color.stock[clubType] || 0;
                             const inCartCount = cart.filter(c =>
                                 c.series === product.series &&
@@ -4058,9 +4189,32 @@
                 document.getElementById('patchPriceLabel').textContent = `+${PRICING[currentCurrency].symbol}${PRICING[currentCurrency].patch.toFixed(2)}`;
             }
 
-            document.getElementById('modalColors').innerHTML = currentModalProduct.colors.map((color, index) => `
-                <button onclick="selectColor(${index})" title="${color.name}" aria-label="${color.name}" class="w-12 h-12 rounded-full transition-all ${index === selectedColorIndex ? 'border-4 border-white ring-2 ring-primary scale-110 shadow-md' : 'border-2 border-gray-200'}" style="${color.bgStyle ? color.bgStyle : `background-color: ${color.hex}`}" id="colorBtn-${index}"></button>
-            `).join('');
+            const isOneOfOne = viewCollectionKey === 'oneOfOne';
+            const colorwayHeading = document.getElementById('modalColorwayHeading');
+            if (colorwayHeading) {
+                colorwayHeading.textContent = isOneOfOne
+                    ? `Select 1-of-1 Edition (${currentModalProduct.pieceRange || 'Numbered'})`
+                    : 'Select Colorway';
+            }
+
+            if (isOneOfOne) {
+                const fixedType = currentModalProduct.fixedClubType;
+                document.getElementById('modalColors').innerHTML = currentModalProduct.colors.map((color, index) => {
+                    const isSoldOut = (color.stock[fixedType] || 0) <= 0;
+                    const isSelected = index === selectedColorIndex;
+                    return `
+                        <button type="button" onclick="selectColor(${index})" title="${color.name}" aria-label="${color.name}" id="colorBtn-${index}"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all border-2 flex items-center gap-2 ${isSelected ? 'border-[#4c111f] bg-[#4c111f] text-white shadow-md scale-105' : 'border-gray-200 bg-white text-[#4c111f] hover:border-[#4c111f]/40'} ${isSoldOut ? 'opacity-45 line-through' : ''}">
+                            <span class="w-3.5 h-3.5 rounded-full border border-white/60 shadow-inner flex-shrink-0" style="${color.bgStyle ? color.bgStyle : `background-color: ${color.hex}`}"></span>
+                            <span>${color.name}</span>
+                        </button>
+                    `;
+                }).join('');
+            } else {
+                document.getElementById('modalColors').innerHTML = currentModalProduct.colors.map((color, index) => `
+                    <button onclick="selectColor(${index})" title="${color.name}" aria-label="${color.name}" class="w-12 h-12 rounded-full transition-all ${index === selectedColorIndex ? 'border-4 border-white ring-2 ring-primary scale-110 shadow-md' : 'border-2 border-gray-200'}" style="${color.bgStyle ? color.bgStyle : `background-color: ${color.hex}`}" id="colorBtn-${index}"></button>
+                `).join('');
+            }
 
             document.getElementById('productModal').classList.remove('hidden');
             document.getElementById('productModal').classList.add('flex');
@@ -4077,6 +4231,7 @@
         function injectModalClubs(presetClubType = null) {
             const sym = PRICING[currentCurrency].symbol;
             const collectionKey = getCollectionKey(currentModalProduct.id);
+            const isOneOfOne = collectionKey === 'oneOfOne';
             const isCadence = collectionKey === 'cadence';
             const isHeritage = collectionKey === 'heritage';
             const prices = PRICING[currentCurrency][collectionKey];
@@ -4084,7 +4239,7 @@
             const clubTypesContainer = document.getElementById('modalClubTypes');
             const clubHeading = document.getElementById('modalClubTypeHeading');
             if (clubHeading) {
-                clubHeading.textContent = isCadence ? 'Select Putter Type' : 'Select Club Type';
+                clubHeading.textContent = isOneOfOne ? 'Club Type' : (isCadence ? 'Select Putter Type' : 'Select Club Type');
             }
             
             const formatClubPrice = (price) => {
@@ -4094,7 +4249,22 @@
 
             let html = '';
 
-            if (isCadence) {
+            if (isOneOfOne && currentModalProduct.fixedClubType) {
+                const fixedType = currentModalProduct.fixedClubType;
+                const clubLabel = fixedType.charAt(0).toUpperCase() + fixedType.slice(1);
+                clubTypesContainer.className = "grid grid-cols-1 gap-2 sm:gap-4";
+                html = `
+                    <label class="cursor-pointer group">
+                        <input type="radio" name="clubType" value="${fixedType}" class="peer sr-only" checked onchange="selectClubType()">
+                        <div class="rounded-xl border-2 border-[#4c111f] bg-[#4c111f]/5 p-3 sm:p-4 text-center flex items-center justify-between px-5">
+                            <span class="font-bold text-[#4c111f] text-sm sm:text-base">${clubLabel} &bull; 1-of-1 Edition</span>
+                            <span class="text-sm sm:text-base font-bold">
+                                ${formatClubPrice(prices[fixedType])}
+                            </span>
+                        </div>
+                    </label>
+                `;
+            } else if (isCadence) {
                 clubTypesContainer.className = "grid grid-cols-2 gap-2 sm:gap-4";
                 const defaultType = (presetClubType === 'mallet') ? 'mallet' : 'blade';
                 html = `
@@ -4200,10 +4370,22 @@
             document.getElementById('modalTitle').textContent = currentModalProduct.colors[index].name;
             document.getElementById('modalDesc').textContent = currentModalProduct.desc;
 
+            const isOneOfOne = getCollectionKey(currentModalProduct.id) === 'oneOfOne';
             currentModalProduct.colors.forEach((_, i) => {
                 const btn = document.getElementById(`colorBtn-${i}`);
-                if (i === index) btn.classList.add('border-4', 'border-white', 'ring-2', 'ring-primary', 'scale-110', 'shadow-md');
-                else btn.classList.remove('border-4', 'border-white', 'ring-2', 'ring-primary', 'scale-110', 'shadow-md');
+                if (!btn) return;
+                if (isOneOfOne) {
+                    if (i === index) {
+                        btn.classList.add('border-[#4c111f]', 'bg-[#4c111f]', 'text-white', 'shadow-md', 'scale-105');
+                        btn.classList.remove('border-gray-200', 'bg-white', 'text-[#4c111f]');
+                    } else {
+                        btn.classList.remove('border-[#4c111f]', 'bg-[#4c111f]', 'text-white', 'shadow-md', 'scale-105');
+                        btn.classList.add('border-gray-200', 'bg-white', 'text-[#4c111f]');
+                    }
+                } else {
+                    if (i === index) btn.classList.add('border-4', 'border-white', 'ring-2', 'ring-primary', 'scale-110', 'shadow-md');
+                    else btn.classList.remove('border-4', 'border-white', 'ring-2', 'ring-primary', 'scale-110', 'shadow-md');
+                }
             });
             updateModalState();
             updatePatchPreview();
@@ -4344,7 +4526,10 @@
                 btn.textContent = "Sold Out";
                 btn.classList.add('opacity-50', 'cursor-not-allowed', 'bg-gray-400');
                 btn.classList.remove('hover:opacity-90', 'active:scale-95', 'bg-[#4c111f]', 'bg-gray-800');
-                stockStatus.innerHTML = `<span class="text-red-500 font-bold"><i class="fas fa-times-circle mr-1"></i>Out of stock</span>`;
+                const isOneOfOne = getCollectionKey(currentModalProduct.id) === 'oneOfOne';
+                stockStatus.innerHTML = isOneOfOne
+                    ? `<span class="text-red-500 font-bold"><i class="fas fa-times-circle mr-1"></i>Claimed &bull; Never restocked</span>`
+                    : `<span class="text-red-500 font-bold"><i class="fas fa-times-circle mr-1"></i>Out of stock</span>`;
 
                 if (restockBtn) {
                     const clubLabel = type.charAt(0).toUpperCase() + type.slice(1);
@@ -4357,7 +4542,10 @@
                 btn.textContent = "Add to Cart";
                 btn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-gray-400', 'bg-gray-800');
                 btn.classList.add('hover:opacity-90', 'active:scale-95', 'bg-[#4c111f]');
-                stockStatus.innerHTML = `<span class="text-accent font-medium"><i class="fas fa-check-circle mr-1"></i>${remaining} left in stock</span>`;
+                const isOneOfOne = getCollectionKey(currentModalProduct.id) === 'oneOfOne';
+                stockStatus.innerHTML = isOneOfOne
+                    ? `<span class="text-accent font-bold"><i class="fas fa-crown mr-1"></i>1 of 1 &bull; Only 1 exists</span>`
+                    : `<span class="text-accent font-medium"><i class="fas fa-check-circle mr-1"></i>${remaining} left in stock</span>`;
                 if (soldOutBox) soldOutBox.classList.add('hidden');
             }
         }
