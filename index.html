@@ -1330,27 +1330,27 @@
         <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto m-4 relative z-10 shadow-2xl transform scale-95 opacity-0 transition-all duration-300 no-scrollbar flex flex-col md:block" id="modalContent">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
                 <!-- Modal Image Container with Multi-Angle Gallery & Zoom -->
-                <div class="bg-gray-100 flex flex-col items-center justify-center p-5 relative min-h-[300px] sm:min-h-[380px] md:min-h-[460px] shrink-0 sticky top-0 z-30 border-b border-gray-200/60 md:border-none shadow-sm md:shadow-none">
-                    <button id="closeModal" class="absolute top-4 right-4 text-[#4c111f]/60 hover:text-[#4c111f] z-40 bg-white/90 backdrop-blur rounded-full w-10 h-10 flex items-center justify-center shadow-sm focus:outline-none border border-white" onclick="event.stopPropagation();">
+                <div class="bg-gray-100 relative h-[320px] sm:h-[400px] md:h-[min(85vh,640px)] shrink-0 sticky top-0 z-30 border-b border-gray-200/60 md:border-none shadow-sm md:shadow-none overflow-hidden">
+                    <button id="closeModal" class="absolute top-4 right-4 text-[#4c111f]/70 hover:text-[#4c111f] z-40 bg-white/90 backdrop-blur rounded-full w-10 h-10 flex items-center justify-center shadow-md focus:outline-none border border-white" onclick="event.stopPropagation();">
                         <i class="fas fa-times text-lg"></i>
                     </button>
 
                     <!-- Main Image Stage -->
-                    <div class="relative w-full h-[220px] sm:h-[290px] md:h-[360px] flex items-center justify-center group cursor-zoom-in" onclick="openZoom(document.getElementById('modalImg').src)">
-                        <button type="button" id="modalPrevImgBtn" onclick="event.stopPropagation(); stepModalGallery(-1)" class="hidden absolute left-1 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#4c111f] shadow-md items-center justify-center transition-all" aria-label="Previous image">
+                    <div class="relative w-full h-full flex items-center justify-center group cursor-zoom-in" onclick="openZoom(document.getElementById('modalImg').src)">
+                        <button type="button" id="modalPrevImgBtn" onclick="event.stopPropagation(); stepModalGallery(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#4c111f] shadow-md items-center justify-center transition-all" aria-label="Previous image">
                             <i class="fas fa-chevron-left text-xs"></i>
                         </button>
-                        <img id="modalImg" src="" alt="Product" class="max-w-full max-h-full object-contain drop-shadow-xl rounded-lg transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x600/f3f4f6/4c111f?text=Product+Image'">
-                        <button type="button" id="modalNextImgBtn" onclick="event.stopPropagation(); stepModalGallery(1)" class="hidden absolute right-1 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#4c111f] shadow-md items-center justify-center transition-all" aria-label="Next image">
+                        <img id="modalImg" src="" alt="Product" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/600x750/f3f4f6/4c111f?text=Product+Image'">
+                        <button type="button" id="modalNextImgBtn" onclick="event.stopPropagation(); stepModalGallery(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#4c111f] shadow-md items-center justify-center transition-all" aria-label="Next image">
                             <i class="fas fa-chevron-right text-xs"></i>
                         </button>
-                        <div class="absolute bottom-2 right-2 bg-white/80 backdrop-blur text-[#4c111f] w-9 h-9 flex items-center justify-center rounded-full shadow-md opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
+                        <div class="absolute bottom-3 right-3 bg-white/85 backdrop-blur text-[#4c111f] w-9 h-9 flex items-center justify-center rounded-full shadow-md opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
                             <i class="fas fa-search-plus text-sm"></i>
                         </div>
                     </div>
 
                     <!-- Multi-Angle Thumbnail Strip -->
-                    <div id="modalThumbnails" class="flex items-center justify-center gap-2 mt-3 w-full overflow-x-auto no-scrollbar py-1"></div>
+                    <div id="modalThumbnails" class="empty:hidden absolute bottom-3 left-3 right-14 flex items-center gap-2 overflow-x-auto no-scrollbar py-1 z-20"></div>
                 </div>
                 <div class="p-8 md:p-12 flex flex-col justify-center">
                     <span id="modalSeries" class="text-sm font-semibold text-accent uppercase tracking-wider mb-2"></span>
@@ -2253,6 +2253,7 @@
         let selectedColorIndex = 0;
         let calculatedFinalTotal = 0; 
         let hoverIntervals = {};
+        let collectionSlideshowObserver = null;
         let shopAllFilterInStock = true;
         let shopAllFilterOutOfStock = true;
         let modalGalleryImages = [];
@@ -3968,9 +3969,12 @@
                 if (el) el.classList.add('hidden');
             });
 
+            if (typeof stopAllCardSlideshows === 'function') stopAllCardSlideshows();
+
             if (hash === '#one-of-one' && views.oneOfOne) {
                 views.oneOfOne.classList.remove('hidden');
                 window.scrollTo(0, 0);
+                setTimeout(() => setupMobileAutoplay(), 60);
             } else if (hash === '#custom-lab' && views.customLab) {
                 views.customLab.classList.remove('hidden');
                 window.scrollTo(0, 0);
@@ -3999,12 +4003,15 @@
             } else if (hash === '#cadence' && views.cadence) {
                 views.cadence.classList.remove('hidden');
                 window.scrollTo(0, 0);
+                setTimeout(() => setupMobileAutoplay(), 60);
             } else if (hash === '#heritage' && views.heritage) {
                 views.heritage.classList.remove('hidden');
                 window.scrollTo(0, 0);
+                setTimeout(() => setupMobileAutoplay(), 60);
             } else if (hash === '#atelier' && views.atelier) {
                 views.atelier.classList.remove('hidden');
                 window.scrollTo(0, 0);
+                setTimeout(() => setupMobileAutoplay(), 60);
             } else if (views.home) {
                 views.home.classList.remove('hidden');
                 if (hash === '#about') {
@@ -4251,6 +4258,7 @@
             const atelierGridEl = document.getElementById('atelierGrid');
             if (atelierGridEl) atelierGridEl.innerHTML = atelierProducts.map(generateCard).join('');
             renderShopAllGrid();
+            setupMobileAutoplay();
         }
 
         // Update "In Stock" and "Out of Stock" tick boxes on Shop All page
@@ -5348,33 +5356,72 @@
         function openMenu() { document.getElementById('menuOverlay').classList.remove('hidden', 'opacity-0'); document.getElementById('sideMenu').classList.remove('-translate-x-full'); }
         function closeMenu() { document.getElementById('sideMenu').classList.add('-translate-x-full'); document.getElementById('menuOverlay').classList.add('opacity-0'); setTimeout(() => document.getElementById('menuOverlay').classList.add('hidden'), 300); }
 
+        // --- COLLECTION CARD AUTO-SLIDESHOW (COPY FROM HERE) ---
+        let slideshowObserver = null;
+        let slideshowWatchersBound = false;
+
+        function stopAllCardSlideshows() {
+            if (slideshowObserver) slideshowObserver.disconnect();
+            Object.keys(hoverIntervals).forEach(pid => {
+                clearInterval(hoverIntervals[pid]);
+                delete hoverIntervals[pid];
+            });
+        }
+
         function setupMobileAutoplay() {
-            if (!('ontouchstart' in window)) return;
-            const observer = new IntersectionObserver((entries) => {
+            // Clear previous observer & timers so switching pages or currencies never duplicates slideshows
+            stopAllCardSlideshows();
+
+            slideshowObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     const pid = entry.target.getAttribute('data-product-id');
                     if (entry.isIntersecting) startHoverSlideshow(pid, entry.target);
                     else stopHoverSlideshow(pid, entry.target);
                 });
-            }, { threshold: 0.4 });
-            document.querySelectorAll('.product-card').forEach(card => observer.observe(card));
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.product-card').forEach(card => slideshowObserver.observe(card));
+
+            // Auto re-attach whenever a collection page opens or re-renders (e.g. currency switch)
+            if (!slideshowWatchersBound) {
+                slideshowWatchersBound = true;
+                const gridIds = ['oneOfOneGrid', 'cadenceGrid', 'heritageGrid', 'atelierGrid'];
+                const gridObserver = new MutationObserver(() => setupMobileAutoplay());
+                gridIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) gridObserver.observe(el, { childList: true });
+                });
+                window.addEventListener('hashchange', () => setTimeout(setupMobileAutoplay, 120));
+                document.addEventListener('click', (e) => {
+                    if (e.target.closest('a[href^="#"]')) setTimeout(setupMobileAutoplay, 120);
+                });
+            }
         }
 
         function startHoverSlideshow(pid, card) {
             const prod = allProducts.find(p => p.id === pid);
-            const imgEl = card.querySelector('.product-img');
-            if (!imgEl || !prod || prod.slideshowImages.length <= 1) return;
+            const imgEl = card ? card.querySelector('.product-img') : null;
+            if (!imgEl || !prod || !prod.slideshowImages || prod.slideshowImages.length <= 1) return;
             let i = 0;
             if (hoverIntervals[pid]) clearInterval(hoverIntervals[pid]);
-            hoverIntervals[pid] = setInterval(() => { i = (i + 1) % prod.slideshowImages.length; imgEl.src = prod.slideshowImages[i]; }, 1500); 
+            hoverIntervals[pid] = setInterval(() => {
+                i = (i + 1) % prod.slideshowImages.length;
+                imgEl.src = prod.slideshowImages[i];
+            }, 1800);
         }
 
         function stopHoverSlideshow(pid, card) {
-            clearInterval(hoverIntervals[pid]);
+            if (hoverIntervals[pid]) {
+                clearInterval(hoverIntervals[pid]);
+                delete hoverIntervals[pid];
+            }
             const prod = allProducts.find(p => p.id === pid);
-            const imgEl = card.querySelector('.product-img');
-            if (imgEl && prod) imgEl.src = prod.slideshowImages[0];
+            const imgEl = card ? card.querySelector('.product-img') : null;
+            if (imgEl && prod && prod.slideshowImages && prod.slideshowImages[0]) {
+                imgEl.src = prod.slideshowImages[0];
+            }
         }
+        // --- END COLLECTION CARD AUTO-SLIDESHOW (STOP COPY HERE) ---
 
         // --- ZOOM & MULTI-PHOTO GALLERY LOGIC (WITH TOUCH SWIPE SUPPORT) ---
         const zoomModal = document.getElementById('zoomModal');
