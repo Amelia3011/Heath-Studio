@@ -313,7 +313,7 @@
                     </div>
                 </div>
             </section>
-            
+
             <!-- Compact Teaser Strip Linking to Dedicated Custom Lab Page -->
             <section class="py-10 bg-[#4c111f] text-white border-t border-white/10">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -414,7 +414,7 @@
                             One pattern. One colorway. One golfer in the world. This continuous series is updated monthly with strictly unrepeatable pieces—once a numbered edition is sold, it is gone forever.
                         </p>
                         <div class="mt-5 flex flex-wrap justify-center gap-2 text-[11px] sm:text-xs font-bold text-[#4c111f]">
-                            <span class="bg-white border border-[#4c111f]/15 px-3.5 py-1.5 rounded-full shadow-sm">21 Pieces Total (#01–#21)</span>
+                            <span class="bg-white border border-[#4c111f]/15 px-3.5 py-1.5 rounded-full shadow-sm">22 Pieces Total (#01–#22)</span>
                         </div>
                     </div>
 
@@ -762,7 +762,7 @@
                         </span>
                         <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#4c111f] mb-3">Built for Your Bag.</h2>
                         <p class="text-gray-600 text-sm md:text-base font-medium leading-relaxed">
-                            Our monthly drops are strictly limited. Configure your structured 1-of-1 headcover below and send your brief directly to our studio on WhatsApp.
+                            Our monthly drops are strictly limited. Configure your structured 1-of-1 headcover below and send your brief directly to our studio on WhatsApp—no upfront website payment required.
                         </p>
                     </div>
 
@@ -1937,7 +1937,7 @@
                         galleryImages: ['Waffle1.JPG', 'WaffleB.JPG', 'Waffle2.JPG', 'Waffle4.JPEG', 'WaffleB2.JPG'],
                         stock: { blade: 1, mallet: 3 } 
                     },
-                     { 
+                    { 
                         name: 'Pine', 
                         hex: '#05472A', 
                         bladeImg: 'PineB.JPG', 
@@ -2055,8 +2055,7 @@
         ];
 
         // ============================================================
-        // Data for The 1-of-1 Collection (21 Unique Pieces: #01 - #21)
-        // Update image filenames below when your product photos are ready
+        // Data for The 1-of-1 Collection (22 Unique Pieces: #01 - #22)
         // ============================================================
         const oneOfOneProducts = [
             {
@@ -2081,7 +2080,7 @@
                 series: '1-of-1 Wood',
                 fixedClubType: 'wood',
                 pieceRange: '10 Pieces • #08–#17',
-                desc: '9 singular fairway wood covers (#08 to #17). One unit per pattern—never restocked once claimed.',
+                desc: '10 singular fairway wood covers (#08 to #17). One unit per pattern—never restocked once claimed.',
                 slideshowImages: ['1of1-08.JPG', '1of1-016B.JPG'],
                 colors: [
                     { name: '#08', hex: '#4c111f', woodImg: '1of1-08.JPG', galleryImages: ['1of1-08.JPG'], stock: { wood: 1 } },
@@ -2092,7 +2091,7 @@
                     { name: '#13', hex: '#5E564C', woodImg: '1of1-013.JPG', galleryImages: ['1of1-013.JPG'], stock: { wood: 1 } },
                     { name: '#14', hex: '#B22222', woodImg: '1of1-014.JPG', galleryImages: ['1of1-014.JPG'], stock: { wood: 1 } },
                     { name: '#15', hex: '#30506E', woodImg: '1of1-015.JPG', galleryImages: ['1of1-015.JPG'], stock: { wood: 1 } },
-                    { name: '#16', hex: '#18181b', woodImg: '1of1-016.JPG', galleryImages: ['1of1-016.JPG'], stock: { wood: 1 } }
+                    { name: '#16', hex: '#18181b', woodImg: '1of1-016.JPG', galleryImages: ['1of1-016.JPG'], stock: { wood: 1 } },
                     { name: '#17', hex: '#a19a81', woodImg: '1of1-017.JPG', galleryImages: ['1of1-017.JPG'], stock: { wood: 1 } }
                 ]
             },
@@ -2324,7 +2323,7 @@
             { name: 'Brown', hex: '#52301b', innerHex: '#2c170b' }
         ];
 
-        // Previous Custom Orders Showcase (Up to 3 swipeable photos per build — replace filenames with your real photos)
+        // Previous Custom Orders Showcase (Swipeable multi-photo galleries)
         const CUSTOM_LAB_SHOWCASE = [
             {
                 images: ['tengku01.JPG', 'tengku02.JPG', 'tengku03.JPG', 'tengku04.JPG', 'tengku05.JPG'],
@@ -2403,7 +2402,7 @@
         window.openShowcaseGallery = function(idx) {
             const item = CUSTOM_LAB_SHOWCASE[idx];
             if (!item) return;
-            const imgs = (Array.isArray(item.images) && item.images.length > 0 ? item.images : [item.img]).slice(0, 3);
+            const imgs = Array.isArray(item.images) && item.images.length > 0 ? item.images : [item.img];
             openZoomGallery(imgs, 0, item.title);
         };
 
@@ -5446,7 +5445,7 @@
         }
 
         window.openZoomGallery = function(images, startIndex = 0, title = '') {
-            zoomGalleryImages = (Array.isArray(images) ? images : [images]).filter(Boolean).slice(0, 3);
+            zoomGalleryImages = (Array.isArray(images) ? images : [images]).filter(Boolean);
             zoomGalleryIndex = Math.max(0, Math.min(startIndex, zoomGalleryImages.length - 1));
             zoomGalleryTitle = title || '';
 
@@ -5725,17 +5724,39 @@
                     ? 'SELF-PICKUP (Glenmarie, Shah Alam)'
                     : `${cAddress}, ${cPost} ${cCity}, ${cState}, ${countryCfg.name}`;
 
+                // Guard: /checkout only exists on your live Cloudflare domain (not local file:// or preview sandbox)
+                if (window.location.protocol === 'file:' || window.location.protocol === 'blob:' || window.location.href.includes('scf.usercontent.goog')) {
+                    err.innerHTML = 'Checkout can only be tested on your live Cloudflare website (e.g. heath.studio), not from a local file or preview window.';
+                    err.classList.remove('hidden');
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    return;
+                }
+
+                // Cap purpose to 250 chars so HitPay never rejects long multi-item orders (422)
+                const rawPurpose = `Order: ${cartDetails}. ${isPickup ? fullAddress : 'Ship to: ' + fullAddress}`;
+                const safePurpose = rawPurpose.length > 250 ? rawPurpose.slice(0, 247) + '...' : rawPurpose;
+
+                // Clean amount format (zero-decimal currencies like IDR/VND as integer; others to 2 decimals)
+                const isZeroDecimal = ['IDR', 'VND'].includes(currentCurrency);
+                const formattedAmount = isZeroDecimal
+                    ? String(Math.round(calculatedFinalTotal))
+                    : Number(calculatedFinalTotal).toFixed(2);
+
+                // Always use clean root redirect URL (avoids spaces/parentheses in test filenames like "warisan (2).html" breaking HitPay validation)
+                const cleanRedirectUrl = `${window.location.origin}/?order=${encodeURIComponent(orderID)}`;
+
                 const payload = new URLSearchParams();
-                payload.append("amount", calculatedFinalTotal); 
+                payload.append("amount", formattedAmount); 
                 payload.append("currency", currentCurrency); 
                 payload.append("reference_number", orderID);
                 payload.append("name", cName);
                 payload.append("email", cEmail);
                 payload.append("phone", cPhone);
-                payload.append("purpose", `Order: ${cartDetails}. ${isPickup ? fullAddress : 'Ship to: ' + fullAddress}`);
+                payload.append("purpose", safePurpose);
                 payload.append("send_email", "true"); 
                 // Attach ?order=HTHG-xxxx so mobile buyers switching browsers (IG -> Bank App -> Safari) still auto-deduct stock from Firebase
-                payload.append("redirect_url", window.location.origin + window.location.pathname + "?order=" + encodeURIComponent(orderID)); 
+                payload.append("redirect_url", cleanRedirectUrl); 
                 payload.append("webhook", window.location.origin + "/webhook");
 
                 try {
@@ -5747,7 +5768,16 @@
                         headers: { "Content-Type": "application/x-www-form-urlencoded" },
                         body: payload.toString()
                     });
-                    const data = await response.json();
+
+                    // Parse safely in case /checkout returns an HTML 404/500 page instead of JSON
+                    const rawText = await response.text();
+                    let data = {};
+                    try {
+                        data = rawText ? JSON.parse(rawText) : {};
+                    } catch (parseErr) {
+                        throw new Error(`Checkout endpoint returned non-JSON (HTTP ${response.status}). Make sure you are on your Cloudflare domain.`);
+                    }
+
                     if (response.ok && data.url) {
                         // Save orderID, items, and HitPay URL so unpaid returns can prompt "Forgot to Make Payment?"
                         localStorage.setItem('heath_pending_order_v1', JSON.stringify({
@@ -5759,11 +5789,17 @@
                         window.location.href = data.url;
                     } else {
                         console.error("Checkout API response:", response.status, data);
-                        throw new Error(data.error || data.message || "API Error");
+                        // Extract HitPay's specific validation error (e.g., unsupported currency, invalid phone)
+                        let detailMsg = data.error || data.message || `API Error (HTTP ${response.status})`;
+                        if (data.errors && typeof data.errors === 'object') {
+                            const firstFieldErr = Object.values(data.errors).flat()[0];
+                            if (firstFieldErr) detailMsg = `${detailMsg}: ${firstFieldErr}`;
+                        }
+                        throw new Error(detailMsg);
                     }
                 } catch (error) {
                     console.error("Checkout error:", error);
-                    err.innerHTML = 'Payment gateway error. Please try again.';
+                    err.innerHTML = `Payment gateway error: ${escapeHtml(error.message || 'Please try again.')}`;
                     err.classList.remove('hidden');
                     btn.innerHTML = originalText;
                     btn.disabled = false;
