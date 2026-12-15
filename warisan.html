@@ -157,14 +157,42 @@
                             <i class="fas fa-chevron-down text-[10px] opacity-80 transition-transform duration-200" id="headerSelectIcon"></i>
                         </button>
                         
-                        <div id="customHeaderCountryOptions" class="absolute top-full mt-2 right-0 w-32 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden hidden flex-col z-[65] opacity-0 transform -translate-y-2 transition-all duration-200 origin-top-right">
-                            <button onclick="selectHeaderCountry('MY')" class="w-full px-4 py-3 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
+                        <div id="customHeaderCountryOptions" class="absolute top-full mt-2 right-0 w-44 max-h-72 overflow-y-auto no-scrollbar bg-white rounded-xl shadow-xl border border-gray-100 hidden flex-col z-[65] opacity-0 transform -translate-y-2 transition-all duration-200 origin-top-right">
+                            <button onclick="selectHeaderCountry('MY')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
                                 <img src="https://flagcdn.com/w20/my.png" srcset="https://flagcdn.com/w40/my.png 2x" width="20" height="13" alt="Malaysia" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
-                                <span class="text-sm font-semibold text-gray-800">MYR</span>
+                                <span class="text-sm font-semibold text-gray-800">MYR (MY)</span>
                             </button>
-                            <button onclick="selectHeaderCountry('SG')" class="w-full px-4 py-3 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors group">
+                            <button onclick="selectHeaderCountry('SG')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
                                 <img src="https://flagcdn.com/w20/sg.png" srcset="https://flagcdn.com/w40/sg.png 2x" width="20" height="13" alt="Singapore" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
-                                <span class="text-sm font-semibold text-gray-800">SGD</span>
+                                <span class="text-sm font-semibold text-gray-800">SGD (SG)</span>
+                            </button>
+                            <button onclick="selectHeaderCountry('AU')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
+                                <img src="https://flagcdn.com/w20/au.png" srcset="https://flagcdn.com/w40/au.png 2x" width="20" height="13" alt="Australia" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="text-sm font-semibold text-gray-800">AUD (AU)</span>
+                            </button>
+                            <button onclick="selectHeaderCountry('GB')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
+                                <img src="https://flagcdn.com/w20/gb.png" srcset="https://flagcdn.com/w40/gb.png 2x" width="20" height="13" alt="United Kingdom" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="text-sm font-semibold text-gray-800">GBP (UK)</span>
+                            </button>
+                            <button onclick="selectHeaderCountry('US')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
+                                <img src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="13" alt="United States" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="text-sm font-semibold text-gray-800">USD (US)</span>
+                            </button>
+                            <button onclick="selectHeaderCountry('ID')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
+                                <img src="https://flagcdn.com/w20/id.png" srcset="https://flagcdn.com/w40/id.png 2x" width="20" height="13" alt="Indonesia" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="text-sm font-semibold text-gray-800">IDR (ID)</span>
+                            </button>
+                            <button onclick="selectHeaderCountry('PH')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
+                                <img src="https://flagcdn.com/w20/ph.png" srcset="https://flagcdn.com/w40/ph.png 2x" width="20" height="13" alt="Philippines" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="text-sm font-semibold text-gray-800">PHP (PH)</span>
+                            </button>
+                            <button onclick="selectHeaderCountry('TH')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 group">
+                                <img src="https://flagcdn.com/w20/th.png" srcset="https://flagcdn.com/w40/th.png 2x" width="20" height="13" alt="Thailand" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="text-sm font-semibold text-gray-800">THB (TH)</span>
+                            </button>
+                            <button onclick="selectHeaderCountry('VN')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors group">
+                                <img src="https://flagcdn.com/w20/vn.png" srcset="https://flagcdn.com/w40/vn.png 2x" width="20" height="13" alt="Vietnam" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="text-sm font-semibold text-gray-800">VND (VN)</span>
                             </button>
                         </div>
                     </div>
@@ -367,6 +395,54 @@
 
 
         <!-- ========================================== -->
+        <!-- VIEW: 1-OF-1 COLLECTION (21 Unique Pieces) -->
+        <!-- ========================================== -->
+        <div id="view-one-of-one" class="hidden">
+            <div class="bg-gray-50 pt-6 pb-2 border-b border-gray-200/50 sticky top-[72px] md:top-[90px] z-30">
+                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                     <a href="#home" class="inline-flex items-center text-gray-500 hover:text-[#4c111f] font-bold text-xs uppercase tracking-wider transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Home
+                     </a>
+                 </div>
+            </div>
+
+            <section class="relative pt-12 pb-24 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-2 md:px-12 relative z-10">
+                    <div class="text-center mb-10 md:mb-16 px-2 flex flex-col items-center">
+                        <span class="bg-[#4c111f] text-amber-300 text-[10px] md:text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-5 inline-flex items-center gap-1.5 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span> Edition of One &bull; Never Restocked
+                        </span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#4c111f] mb-4">THE 1-OF-1 COLLECTION</h2>
+                        <p class="text-gray-600 md:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+                            One pattern. One colorway. One golfer in the world. This continuous series is updated monthly with strictly unrepeatable pieces—once a numbered edition is sold, it is gone forever.
+                        </p>
+                        <div class="mt-5 flex flex-wrap justify-center gap-2 text-[11px] sm:text-xs font-bold text-[#4c111f]">
+                            <span class="bg-white border border-[#4c111f]/15 px-3.5 py-1.5 rounded-full shadow-sm">21 Pieces Total (#01–#21)</span>
+                            <span class="bg-white border border-[#4c111f]/15 px-3.5 py-1.5 rounded-full shadow-sm">7 Drivers &bull; 9 Woods &bull; 5 Hybrids</span>
+                            <span class="bg-white border border-[#4c111f]/15 px-3.5 py-1.5 rounded-full shadow-sm">Zero Restocks</span>
+                        </div>
+                    </div>
+
+                    <!-- 3-Grid Collection: Driver (#01-#07), Wood (#08-#16), Hybrid (#17-#21) -->
+                    <div class="grid grid-cols-3 gap-1.5 md:gap-10" id="oneOfOneGrid">
+                        <!-- 1-of-1 Club Cards injected via JS -->
+                    </div>
+
+                    <!-- Subtle Link to Custom Lab for Sold-Out Hunters -->
+                    <div class="mt-14 md:mt-20 bg-white rounded-2xl border border-[#4c111f]/15 shadow-sm p-6 sm:p-8 text-center max-w-2xl mx-auto">
+                        <p class="text-xs font-bold uppercase tracking-widest text-accent mb-1.5">Missed the piece you wanted?</p>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#4c111f] mb-2">Commission Your Own 1-of-1 in The Custom Lab</h3>
+                        <p class="text-gray-600 text-xs sm:text-sm mb-5">Pick your club type, colorway, fabric weave, and lining—handcrafted exclusively for your bag.</p>
+                        <a href="#custom-lab" class="inline-flex items-center gap-2 bg-[#4c111f] text-white px-6 py-3 rounded-full font-bold text-xs sm:text-sm shadow-md hover:opacity-90 active:scale-95 transition-all">
+                            Enter The Custom Lab <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ========================================== -->
         <!-- VIEW: CADENCE COLLECTION (3rd Drop)        -->
         <!-- ========================================== -->
         <div id="view-cadence" class="hidden">
@@ -486,6 +562,61 @@
                         <a href="#custom-lab" class="inline-flex items-center gap-2 bg-[#4c111f] text-white px-6 py-3 rounded-full font-bold text-xs sm:text-sm shadow-md hover:opacity-90 active:scale-95 transition-all">
                             Enter The Custom Lab <i class="fas fa-arrow-right text-xs"></i>
                         </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ========================================== -->
+        <!-- VIEW: SHOP ALL (Grouped by Club Type)      -->
+        <!-- ========================================== -->
+        <div id="view-shop-all" class="hidden">
+            <div class="bg-gray-50/95 backdrop-blur-md pt-5 pb-3 border-b border-gray-200/70 sticky top-[72px] md:top-[90px] z-30 shadow-sm">
+                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+                     <a href="#home" class="inline-flex items-center text-gray-500 hover:text-[#4c111f] font-bold text-xs uppercase tracking-wider transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Home
+                     </a>
+                     <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+                         <a href="#shop-all-putter" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f] hover:text-white transition-colors whitespace-nowrap">Putter</a>
+                         <a href="#shop-all-hybrid" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f] hover:text-white transition-colors whitespace-nowrap">Hybrid</a>
+                         <a href="#shop-all-wood" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f] hover:text-white transition-colors whitespace-nowrap">Wood</a>
+                         <a href="#shop-all-driver" class="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-bold text-[#4c111f] hover:bg-[#4c111f] hover:text-white transition-colors whitespace-nowrap">Driver</a>
+                         <div class="flex items-center gap-1.5 pl-1 border-l border-gray-300/80">
+                             <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#4c111f]/25 text-xs font-bold text-[#4c111f] cursor-pointer select-none whitespace-nowrap hover:bg-[#4c111f]/5 transition-colors">
+                                 <input type="checkbox" id="filterInStock" checked onchange="updateShopAllFilters()" class="w-3.5 h-3.5 accent-[#4c111f] rounded cursor-pointer">
+                                 <span>In Stock</span>
+                             </label>
+                             <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#4c111f]/25 text-xs font-bold text-[#4c111f] cursor-pointer select-none whitespace-nowrap hover:bg-[#4c111f]/5 transition-colors">
+                                 <input type="checkbox" id="filterOutOfStock" checked onchange="updateShopAllFilters()" class="w-3.5 h-3.5 accent-[#4c111f] rounded cursor-pointer">
+                                 <span>Out of Stock</span>
+                             </label>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+
+            <section class="relative pt-10 pb-24 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-10 md:mb-14">
+                        <span class="bg-[#4c111f] text-white text-[10px] md:text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-4 inline-block shadow-sm">Live Stock Overview</span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#4c111f] mb-4">SHOP ALL HEADCOVERS</h2>
+                        <p class="text-gray-600 md:text-lg max-w-2xl mx-auto font-medium">Browse every collection in one place, organized by club type with live availability.</p>
+                    </div>
+
+                    <!-- Out-of-Stock Prompt Banner (Shown when filtering Out of Stock only) -->
+                    <div id="shopAllOutOfStockPrompt" class="hidden mb-10 bg-[#fffaf1] border border-[#4c111f]/20 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-fade-in-down">
+                        <div class="text-center sm:text-left">
+                            <p class="font-bold text-sm sm:text-base text-[#4c111f]">Looking at sold-out pieces from past drops?</p>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">We rarely restock past patterns, but you can commission a 1-of-1 build in your own colorway.</p>
+                        </div>
+                        <a href="#custom-lab" class="flex-shrink-0 bg-[#4c111f] text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-md hover:opacity-90 transition-opacity inline-flex items-center gap-1.5">
+                            Enter The Custom Lab <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+
+                    <div id="shopAllContainer" class="space-y-14">
+                        <!-- Sections injected via JS -->
                     </div>
                 </div>
             </section>
@@ -1016,14 +1147,42 @@
                         <i class="fas fa-chevron-down text-sm text-gray-400 transition-transform duration-200" id="menuSelectIcon"></i>
                     </button>
                     
-                    <div id="customMenuCountryOptions" class="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden hidden flex-col z-50 opacity-0 transform -translate-y-2 transition-all duration-200">
-                        <button onclick="selectMenuCountry('MY')" class="w-full px-4 py-3 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
+                    <div id="customMenuCountryOptions" class="absolute top-full left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg hidden flex-col z-50 opacity-0 transform -translate-y-2 transition-all duration-200">
+                        <button onclick="selectMenuCountry('MY')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
                             <img src="https://flagcdn.com/w20/my.png" srcset="https://flagcdn.com/w40/my.png 2x" width="20" height="13" alt="Malaysia" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
-                            <span class="text-base text-gray-700 font-medium group-hover:text-[#4c111f]">Malaysia (MYR)</span>
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">Malaysia (MYR)</span>
                         </button>
-                        <button onclick="selectMenuCountry('SG')" class="w-full px-4 py-3 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors group">
+                        <button onclick="selectMenuCountry('SG')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
                             <img src="https://flagcdn.com/w20/sg.png" srcset="https://flagcdn.com/w40/sg.png 2x" width="20" height="13" alt="Singapore" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
-                            <span class="text-base text-gray-700 font-medium group-hover:text-[#4c111f]">Singapore (SGD)</span>
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">Singapore (SGD)</span>
+                        </button>
+                        <button onclick="selectMenuCountry('AU')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
+                            <img src="https://flagcdn.com/w20/au.png" srcset="https://flagcdn.com/w40/au.png 2x" width="20" height="13" alt="Australia" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">Australia (AUD)</span>
+                        </button>
+                        <button onclick="selectMenuCountry('GB')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
+                            <img src="https://flagcdn.com/w20/gb.png" srcset="https://flagcdn.com/w40/gb.png 2x" width="20" height="13" alt="United Kingdom" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">United Kingdom (GBP)</span>
+                        </button>
+                        <button onclick="selectMenuCountry('US')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
+                            <img src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="20" height="13" alt="United States" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">United States (USD)</span>
+                        </button>
+                        <button onclick="selectMenuCountry('ID')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
+                            <img src="https://flagcdn.com/w20/id.png" srcset="https://flagcdn.com/w40/id.png 2x" width="20" height="13" alt="Indonesia" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">Indonesia (IDR)</span>
+                        </button>
+                        <button onclick="selectMenuCountry('PH')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
+                            <img src="https://flagcdn.com/w20/ph.png" srcset="https://flagcdn.com/w40/ph.png 2x" width="20" height="13" alt="Philippines" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">Philippines (PHP)</span>
+                        </button>
+                        <button onclick="selectMenuCountry('TH')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors border-b border-gray-100 group">
+                            <img src="https://flagcdn.com/w20/th.png" srcset="https://flagcdn.com/w40/th.png 2x" width="20" height="13" alt="Thailand" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">Thailand (THB)</span>
+                        </button>
+                        <button onclick="selectMenuCountry('VN')" class="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-gray-50 transition-colors group">
+                            <img src="https://flagcdn.com/w20/vn.png" srcset="https://flagcdn.com/w40/vn.png 2x" width="20" height="13" alt="Vietnam" class="rounded-[2px] shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="text-sm text-gray-700 font-medium group-hover:text-[#4c111f]">Vietnam (VND)</span>
                         </button>
                     </div>
                 </div>
@@ -1092,6 +1251,13 @@
                     <select id="custCountry" class="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring-primary p-2 border text-base" required onchange="syncCountry(this.value)">
                         <option value="MY" selected>Malaysia</option>
                         <option value="SG">Singapore</option>
+                        <option value="AU">Australia</option>
+                        <option value="GB">United Kingdom</option>
+                        <option value="US">United States</option>
+                        <option value="ID">Indonesia</option>
+                        <option value="PH">Philippines</option>
+                        <option value="TH">Thailand</option>
+                        <option value="VN">Vietnam</option>
                     </select>
                     
                     <div id="deliveryAddressFields" class="space-y-2">
@@ -1103,6 +1269,7 @@
                         <select id="custState" class="w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring-primary p-2 border text-base" required>
                             <option value="" disabled selected>Select State...</option>
                         </select>
+                        <input type="text" id="custStateInput" placeholder="State / Province / Region" class="hidden w-full border-gray-300 rounded-md shadow-sm focus:border-primary focus:ring-primary p-2 border text-base">
                     </div>
                 </div>
                 <div id="formError" class="text-xs text-red-500 mb-3 hidden font-medium text-center">Please fill in all delivery details above.</div>
@@ -1151,6 +1318,12 @@
             <div id="sgDisclaimer" class="hidden">
                 <p class="text-[11px] text-center text-gray-600 leading-relaxed bg-red-50 text-red-800 p-2 rounded-lg border border-red-100 font-medium">
                     <i class="fas fa-info-circle mr-1"></i> Prices shown in SGD. Payments are securely processed via your local PayNow app at checkout.
+                </p>
+            </div>
+
+            <div id="intlDisclaimer" class="hidden">
+                <p class="text-[11px] text-center text-gray-700 leading-relaxed bg-amber-50 p-2.5 rounded-lg border border-amber-200/80 font-medium">
+                    <i class="fas fa-globe mr-1 text-[#4c111f]"></i> Prices shown in <span id="intlDisclaimerCurrency" class="font-bold">USD</span>. International cards (Visa/Mastercard) accepted securely via HitPay. Local import duties or taxes upon arrival are borne by the receiver.
                 </p>
             </div>
         </div>
@@ -1205,7 +1378,7 @@
                                     <input type="checkbox" id="addPatchCheckbox" class="w-5 h-5 text-[#4c111f] rounded border-gray-300 focus:ring-[#4c111f] cursor-pointer" onchange="togglePatchOptions()">
                                     <div>
                                         <span class="block font-bold text-[#4c111f]">Add Custom Embroidery Patch</span>
-                                        <span class="block text-xs text-gray-500 mt-0.5" id="patchPriceLabel">+RM 30.00</span>
+                                        <span class="block text-xs text-gray-500 mt-0.5" id="patchPriceLabel">+RM 30</span>
                                     </div>
                                 </div>
                                 <i class="fas fa-chevron-down text-gray-400 transition-transform duration-300" id="patchChevron"></i>
@@ -1338,16 +1511,14 @@
                                 Add to Cart
                             </button>
                         </div>
-                        <!-- Sold Out Custom Lab Redirect Box (Exclusivity + Balanced) -->
-                        <div id="soldOutCustomBox" class="hidden bg-[#fffaf1] border border-[#4c111f]/20 rounded-xl p-4 text-left animate-fade-in-down">
-                            <p class="font-bold text-sm text-[#4c111f]">This drop is gone—make yours 1-of-1.</p>
-                            <p class="text-xs text-gray-700 mt-1 leading-relaxed">
-                                We release new patterns monthly and rarely restock. Want a Hybrid, Wood, or Driver cover in your own colorway?
-                            </p>
-                            <a id="whatsappRestockBtn" href="#" target="_blank" rel="noopener noreferrer" class="mt-3 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-center shadow-sm transition-all flex items-center justify-center gap-2">
-                                <i class="fab fa-whatsapp text-base"></i> Request a Custom Slot &rarr;
+                        <!-- Sold Out Restock / Custom Order Lead Box -->
+                        <div id="soldOutCustomBox" class="hidden space-y-2">
+                            <button type="button" onclick="closeModal(); openCustomLab(document.querySelector('input[name=clubType]:checked')?.value);" class="w-full bg-[#4c111f] hover:opacity-90 text-white py-3 px-4 rounded-xl font-bold text-sm text-center shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-cut"></i> Build a 1-of-1 in The Custom Lab
+                            </button>
+                            <a id="whatsappRestockBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-3 px-4 rounded-xl font-bold text-sm text-center shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fab fa-whatsapp text-lg"></i> Request Restock / Custom Slot on WhatsApp
                             </a>
-                            <span class="block text-[11px] text-gray-500 mt-2 text-center">(Turnaround: 7–14 business days)</span>
                         </div>
                     </div>
                 </div>
@@ -1432,6 +1603,13 @@
                         <select id="reviewRegion" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:border-[#4c111f] focus:ring-[#4c111f] outline-none">
                             <option value="MY">MY</option>
                             <option value="SG">SG</option>
+                            <option value="AU">AU</option>
+                            <option value="UK">UK</option>
+                            <option value="US">US</option>
+                            <option value="ID">ID</option>
+                            <option value="PH">PH</option>
+                            <option value="TH">TH</option>
+                            <option value="VN">VN</option>
                         </select>
                     </div>
                 </div>
@@ -1921,7 +2099,32 @@
         
         const allProducts = [...oneOfOneProducts, ...cadenceProducts, ...heritageProducts, ...atelierProducts];
 
-        // Split Pricing Structure
+        // Supported Countries & Option B International Flat-Rate Air Freight (RM 145 base)
+        const COUNTRY_CONFIG = {
+            MY: { code: 'MY', name: 'Malaysia', currency: 'MYR', symbol: 'RM ', flag: 'my', isIntl: false },
+            SG: { code: 'SG', name: 'Singapore', currency: 'SGD', symbol: 'S$ ', flag: 'sg', isIntl: false },
+            AU: { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$ ', flag: 'au', isIntl: true, rateFromMYR: 0.372, shippingFlat: 54, roundStep: 1 },
+            GB: { code: 'GB', name: 'United Kingdom', currency: 'GBP', symbol: '£', flag: 'gb', isIntl: true, rateFromMYR: 0.186, shippingFlat: 27, roundStep: 1 },
+            US: { code: 'US', name: 'United States', currency: 'USD', symbol: 'US$ ', flag: 'us', isIntl: true, rateFromMYR: 0.241, shippingFlat: 35, roundStep: 1 },
+            ID: { code: 'ID', name: 'Indonesia', currency: 'IDR', symbol: 'Rp ', flag: 'id', isIntl: true, rateFromMYR: 4414, shippingFlat: 640000, roundStep: 1000 },
+            PH: { code: 'PH', name: 'Philippines', currency: 'PHP', symbol: '₱', flag: 'ph', isIntl: true, rateFromMYR: 15.38, shippingFlat: 2230, roundStep: 10 },
+            TH: { code: 'TH', name: 'Thailand', currency: 'THB', symbol: '฿', flag: 'th', isIntl: true, rateFromMYR: 8.14, shippingFlat: 1180, roundStep: 10 },
+            VN: { code: 'VN', name: 'Vietnam', currency: 'VND', symbol: '₫', flag: 'vn', isIntl: true, rateFromMYR: 6207, shippingFlat: 900000, roundStep: 1000 }
+        };
+
+        // Helper to round converted MYR prices neatly per currency
+        function convertFromMYR(myrAmount, rate, roundStep = 1) {
+            if (!myrAmount || myrAmount <= 0) return 0;
+            return Math.ceil((myrAmount * rate) / roundStep) * roundStep;
+        }
+
+        // Format currency numbers with commas for large currencies (IDR, VND, PHP, THB)
+        function formatAmount(num) {
+            const val = Math.round(Number(num) || 0);
+            return val.toLocaleString('en-US');
+        }
+
+        // Split Pricing Structure (MYR & SGD exact; 7 International currencies auto-built from MYR + Option B flat shipping)
         const PRICING = {
             MYR: { 
                 symbol: 'RM ', 
@@ -1932,11 +2135,11 @@
                 bundleDiscount: 15, 
                 patch: 30, 
                 shippingWest: 7, 
-                shippingEast: 14 
+                shippingEast: 15 
             },
             SGD: { 
                 symbol: 'S$ ', 
-                oneOfOne: { driver: 44, wood: 40, hybrid: 37 },
+                oneOfOne: { driver: 44, wood: 40, hybrid: 38 },
                 cadence: { blade: 51, mallet: 51 },
                 atelier: { wood: 35, driver: 42, hybrid: 0 },
                 heritage: { wood: 38, driver: 44, hybrid: 35 },
@@ -1945,6 +2148,38 @@
                 shipping: 12 
             } 
         };
+
+        Object.values(COUNTRY_CONFIG).forEach(cfg => {
+            if (!cfg.isIntl) return;
+            const r = cfg.rateFromMYR;
+            const step = cfg.roundStep || 1;
+            const myr = PRICING.MYR;
+            PRICING[cfg.currency] = {
+                symbol: cfg.symbol,
+                oneOfOne: {
+                    driver: convertFromMYR(myr.oneOfOne.driver, r, step),
+                    wood: convertFromMYR(myr.oneOfOne.wood, r, step),
+                    hybrid: convertFromMYR(myr.oneOfOne.hybrid, r, step)
+                },
+                cadence: {
+                    blade: convertFromMYR(myr.cadence.blade, r, step),
+                    mallet: convertFromMYR(myr.cadence.mallet, r, step)
+                },
+                atelier: {
+                    wood: convertFromMYR(myr.atelier.wood, r, step),
+                    driver: convertFromMYR(myr.atelier.driver, r, step),
+                    hybrid: 0
+                },
+                heritage: {
+                    wood: convertFromMYR(myr.heritage.wood, r, step),
+                    driver: convertFromMYR(myr.heritage.driver, r, step),
+                    hybrid: convertFromMYR(myr.heritage.hybrid, r, step)
+                },
+                bundleDiscount: convertFromMYR(myr.bundleDiscount, r, step),
+                patch: convertFromMYR(myr.patch, r, step),
+                shipping: cfg.shippingFlat
+            };
+        });
 
         // Helper to determine which collection a product belongs to
         function getCollectionKey(productId) {
@@ -2014,8 +2249,8 @@
         // ----------------------------------------------------
         // Pricing for Custom Order (Studio Fabrics)
         const CUSTOM_LAB_PRICING = {
-            MYR: { driver: 179, wood: 159, hybrid: 149, blade: 169, mallet: 169 },
-            SGD: { driver: 55, wood: 49, hybrid: 46, blade: 52, mallet: 52 }
+            MYR: { driver: 159, wood: 149, hybrid: 139, blade: 169, mallet: 169 },
+            SGD: { driver: 50, wood: 47, hybrid: 44, blade: 52, mallet: 52 }
         };
 
         // Separate Pricing for Upcycle Project (Customer Provides Own Garment / Fabric)
@@ -2023,6 +2258,20 @@
             MYR: { driver: 155, wood: 145, hybrid: 135, blade: 185, mallet: 185 },
             SGD: { driver: 48, wood: 45, hybrid: 42, blade: 57, mallet: 57 }
         };
+
+        Object.values(COUNTRY_CONFIG).forEach(cfg => {
+            if (!cfg.isIntl) return;
+            const r = cfg.rateFromMYR;
+            const step = cfg.roundStep || 1;
+            CUSTOM_LAB_PRICING[cfg.currency] = {};
+            CUSTOM_LAB_UPCYCLE_PRICING[cfg.currency] = {};
+            Object.entries(CUSTOM_LAB_PRICING.MYR).forEach(([club, amt]) => {
+                CUSTOM_LAB_PRICING[cfg.currency][club] = convertFromMYR(amt, r, step);
+            });
+            Object.entries(CUSTOM_LAB_UPCYCLE_PRICING.MYR).forEach(([club, amt]) => {
+                CUSTOM_LAB_UPCYCLE_PRICING[cfg.currency][club] = convertFromMYR(amt, r, step);
+            });
+        });
 
         const CUSTOM_LAB_CLUBS = [
             { id: 'driver', label: 'Driver', desc: '460cc Fit' },
@@ -2217,7 +2466,7 @@
             if (upcycleSec) upcycleSec.classList.toggle('hidden', !isUpcycle);
             if (studioSec) studioSec.classList.toggle('hidden', isUpcycle);
 
-            // 1. Render compact club buttons with live MYR/SGD prices for the active project mode
+            // 1. Render compact club buttons with live MYR/SGD/Intl prices for the active project mode
             clubWrap.innerHTML = CUSTOM_LAB_CLUBS.map(club => {
                 const active = customLabState.club === club.id;
                 return `
@@ -2225,7 +2474,7 @@
                         class="rounded-xl border-2 px-2.5 py-2 text-left transition-all focus:outline-none ${active ? 'border-[#4c111f] bg-[#4c111f]/5 shadow-sm' : 'border-gray-200 hover:border-[#4c111f]/30 bg-white'}">
                         <span class="block font-bold text-xs text-[#4c111f] leading-tight">${club.label}</span>
                         <span class="block text-[10px] text-gray-400 mt-0.5">${club.desc}</span>
-                        <span class="block text-xs font-bold text-accent mt-1">${sym}${prices[club.id]}</span>
+                        <span class="block text-xs font-bold text-accent mt-1">${sym}${formatAmount(prices[club.id])}</span>
                     </button>
                 `;
             }).join('');
@@ -2259,7 +2508,7 @@
             const patchFeeLabel = document.getElementById('customLabPatchFeeLabel');
             const wantsPatch = patchToggle && patchToggle.checked;
             if (patchFields) patchFields.classList.toggle('hidden', !wantsPatch);
-            if (patchFeeLabel) patchFeeLabel.textContent = `+${sym}${patchFee} (Included in estimate)`;
+            if (patchFeeLabel) patchFeeLabel.textContent = `+${sym}${formatAmount(patchFee)} (Included in estimate)`;
 
             // 4. Update interactive 360° 3D Headcover Model
             updateCustom3DModel();
@@ -2279,7 +2528,7 @@
             document.getElementById('customPreviewClubBadge').textContent = activeClubObj.label;
             document.getElementById('customSelectedColorLabel').textContent = customLabState.color.name;
             document.getElementById('customSelectedLiningLabel').textContent = customLabState.lining.name;
-            document.getElementById('customLabStartPrice').textContent = `${sym}${estTotal}`;
+            document.getElementById('customLabStartPrice').textContent = `${sym}${formatAmount(estTotal)}`;
             document.getElementById('customLabSummaryLine').textContent =
                 `${activeClubObj.label} • ${modeSummary} • ${customLabState.lining.name} Lining${wantsPatch ? ' • +Custom Patch' : ''}`;
         };
@@ -3167,7 +3416,7 @@
                 wantsPatch ? `• Custom Embroidery Patch: Yes ("${patchText || 'TBD'}", ${patchPos})` : `• Custom Embroidery Patch: No`,
                 notes ? `• Extra Notes: ${notes}` : null,
                 ``,
-                `Est. Starting From: ${sym}${estTotal} (${currentCurrency})`,
+                `Est. Starting From: ${sym}${formatAmount(estTotal)} (${currentCurrency})`,
                 isUpcycle
                     ? `Please share the studio drop-off/courier address & confirm final quote!`
                     : `Looking forward to confirming fabrics & final quote!`
@@ -3406,7 +3655,10 @@
 
             document.getElementById('reviewForm').reset();
             const regionSel = document.getElementById('reviewRegion');
-            if (regionSel) regionSel.value = currentCurrency === 'SGD' ? 'SG' : 'MY';
+            if (regionSel) {
+                const activeCountry = document.getElementById('custCountry')?.value || 'MY';
+                regionSel.value = activeCountry === 'GB' ? 'UK' : activeCountry;
+            }
             setReviewRating(5);
             document.getElementById('reviewFormError').classList.add('hidden');
             document.getElementById('reviewFormSuccess').classList.add('hidden');
@@ -3737,8 +3989,8 @@
                 const res = await fetch('https://ipapi.co/json/');
                 if (res.ok) {
                     const data = await res.json();
-                    if (data.country === 'SG') {
-                        countryCode = 'SG';
+                    if (data.country && COUNTRY_CONFIG[data.country]) {
+                        countryCode = data.country;
                     }
                 }
             } catch (e) {
@@ -3748,25 +4000,26 @@
         }
 
         window.syncCountry = function(code, closeSideMenu = false, shouldScroll = false) {
+            const cfg = COUNTRY_CONFIG[code] || COUNTRY_CONFIG.MY;
             const headerFlag = document.getElementById('headerSelectedFlag');
             const headerCurrency = document.getElementById('headerSelectedCurrency');
             const menuFlag = document.getElementById('menuSelectedFlag');
             const menuText = document.getElementById('menuSelectedText');
             const custCountry = document.getElementById('custCountry');
 
-            if (code === 'SG') {
-                if (headerFlag) { headerFlag.src = 'https://flagcdn.com/w20/sg.png'; headerFlag.srcset = 'https://flagcdn.com/w40/sg.png 2x'; }
-                if (headerCurrency) headerCurrency.textContent = 'SGD';
-                if (menuFlag) { menuFlag.src = 'https://flagcdn.com/w20/sg.png'; menuFlag.srcset = 'https://flagcdn.com/w40/sg.png 2x'; }
-                if (menuText) menuText.textContent = 'Singapore (SGD)';
-                if (custCountry) custCountry.value = 'SG';
-            } else {
-                if (headerFlag) { headerFlag.src = 'https://flagcdn.com/w20/my.png'; headerFlag.srcset = 'https://flagcdn.com/w40/my.png 2x'; }
-                if (headerCurrency) headerCurrency.textContent = 'MYR';
-                if (menuFlag) { menuFlag.src = 'https://flagcdn.com/w20/my.png'; menuFlag.srcset = 'https://flagcdn.com/w40/my.png 2x'; }
-                if (menuText) menuText.textContent = 'Malaysia (MYR)';
-                if (custCountry) custCountry.value = 'MY';
+            if (headerFlag) {
+                headerFlag.src = `https://flagcdn.com/w20/${cfg.flag}.png`;
+                headerFlag.srcset = `https://flagcdn.com/w40/${cfg.flag}.png 2x`;
+                headerFlag.alt = cfg.name;
             }
+            if (headerCurrency) headerCurrency.textContent = cfg.currency;
+            if (menuFlag) {
+                menuFlag.src = `https://flagcdn.com/w20/${cfg.flag}.png`;
+                menuFlag.srcset = `https://flagcdn.com/w40/${cfg.flag}.png 2x`;
+                menuFlag.alt = cfg.name;
+            }
+            if (menuText) menuText.textContent = `${cfg.name} (${cfg.currency})`;
+            if (custCountry) custCountry.value = cfg.code;
             
             handleCountryChange();
             if (closeSideMenu && typeof closeMenu === 'function') {
@@ -3785,10 +4038,14 @@
 
         window.handleCountryChange = function() {
             const country = document.getElementById('custCountry').value;
+            const cfg = COUNTRY_CONFIG[country] || COUNTRY_CONFIG.MY;
             const stateSelect = document.getElementById('custState');
+            const stateInput = document.getElementById('custStateInput');
             const shippingContainer = document.getElementById('shippingOptionsContainer');
             const myDisclaimer = document.getElementById('myDisclaimer');
             const sgDisclaimer = document.getElementById('sgDisclaimer');
+            const intlDisclaimer = document.getElementById('intlDisclaimer');
+            const intlDisclaimerCurrency = document.getElementById('intlDisclaimerCurrency');
             
             discountApplied = false;
             discountType = '';
@@ -3798,10 +4055,16 @@
             if(promoInput) promoInput.value = '';
             if(promoMsg) promoMsg.classList.add('hidden');
 
-            if (country === 'SG') {
-                currentCurrency = 'SGD';
+            currentCurrency = cfg.currency;
+
+            if (cfg.code === 'SG') {
                 myDisclaimer.classList.add('hidden');
                 sgDisclaimer.classList.remove('hidden');
+                if (intlDisclaimer) intlDisclaimer.classList.add('hidden');
+
+                stateSelect.classList.remove('hidden');
+                stateSelect.required = true;
+                if (stateInput) { stateInput.classList.add('hidden'); stateInput.required = false; stateInput.value = ''; }
 
                 stateSelect.innerHTML = `<option value="Singapore" selected>Singapore</option>`;
                 shippingContainer.innerHTML = `
@@ -3823,10 +4086,40 @@
                         </div>
                     </label>
                 `;
+            } else if (cfg.isIntl) {
+                myDisclaimer.classList.add('hidden');
+                sgDisclaimer.classList.add('hidden');
+                if (intlDisclaimer) intlDisclaimer.classList.remove('hidden');
+                if (intlDisclaimerCurrency) intlDisclaimerCurrency.textContent = cfg.currency;
+
+                stateSelect.classList.add('hidden');
+                stateSelect.required = false;
+                if (stateInput) {
+                    stateInput.classList.remove('hidden');
+                    stateInput.required = true;
+                }
+
+                const intlShipFee = PRICING[cfg.currency].shipping;
+                shippingContainer.innerHTML = `
+                    <label class="cursor-pointer group col-span-2">
+                        <input type="radio" name="shippingZone" value="international" class="peer sr-only" checked onchange="updateCartUI()">
+                        <div class="rounded-xl border-2 border-[#4c111f] bg-[#4c111f]/5 p-3.5 text-left flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block font-bold text-[#4c111f] text-sm"><i class="fas fa-plane-departure mr-1.5 text-accent"></i>International Air Freight (${cfg.name})</span>
+                                <span class="block text-[11px] text-gray-500 mt-0.5">DHL / FedEx Express &bull; Flat Rate (3–7 business days)</span>
+                            </div>
+                            <span class="text-sm font-bold text-[#4c111f] whitespace-nowrap">${cfg.symbol}${formatAmount(intlShipFee)}</span>
+                        </div>
+                    </label>
+                `;
             } else {
-                currentCurrency = 'MYR';
                 myDisclaimer.classList.remove('hidden');
                 sgDisclaimer.classList.add('hidden');
+                if (intlDisclaimer) intlDisclaimer.classList.add('hidden');
+
+                stateSelect.classList.remove('hidden');
+                stateSelect.required = true;
+                if (stateInput) { stateInput.classList.add('hidden'); stateInput.required = false; stateInput.value = ''; }
 
                 stateSelect.innerHTML = `
                     <option value="" disabled selected>Select State...</option>
@@ -3867,7 +4160,7 @@
                 updateModalPrice();
                 const patchPriceLabel = document.getElementById('patchPriceLabel');
                 if(patchPriceLabel) {
-                    patchPriceLabel.textContent = `+${PRICING[currentCurrency].symbol}${PRICING[currentCurrency].patch.toFixed(2)}`;
+                    patchPriceLabel.textContent = `+${PRICING[currentCurrency].symbol}${formatAmount(PRICING[currentCurrency].patch)}`;
                 }
             }
             updateCartUI(); 
@@ -3906,8 +4199,8 @@
                         <p class="text-gray-600 text-[9px] sm:text-sm mb-1 md:mb-3 leading-snug line-clamp-2 md:line-clamp-none">${product.desc}</p>
                         <p class="font-semibold text-[14px] md:text-xl md:text-base flex items-center flex-wrap gap-1">
                             ${isSaleActive 
-                                ? `<span class="text-gray-400 line-through text-xs md:text-sm">${sym}${startingPrice}</span><span class="text-red-600">${pricePrefix}${sym}${Math.ceil(startingPrice * (1 - SALE_DISCOUNT))}</span>`
-                                : `<span class="text-[#4c111f]">${pricePrefix}${sym}${startingPrice}</span>`
+                                ? `<span class="text-gray-400 line-through text-xs md:text-sm">${sym}${formatAmount(startingPrice)}</span><span class="text-red-600">${pricePrefix}${sym}${formatAmount(Math.ceil(startingPrice * (1 - SALE_DISCOUNT)))}</span>`
+                                : `<span class="text-[#4c111f]">${pricePrefix}${sym}${formatAmount(startingPrice)}</span>`
                             }
                         </p>
                     </div>
@@ -4017,8 +4310,8 @@
                                 : `<span class="absolute top-2 left-2 bg-green-600/90 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">${item.remaining} in stock</span>`;
 
                             const priceHtml = isSaleActive
-                                ? `<span class="text-gray-400 line-through text-xs mr-1">${sym}${item.price}</span><span class="text-red-600 font-bold">${sym}${Math.ceil(item.price * (1 - SALE_DISCOUNT))}</span>`
-                                : `<span class="text-[#4c111f] font-bold">${sym}${item.price}</span>`;
+                                ? `<span class="text-gray-400 line-through text-xs mr-1">${sym}${formatAmount(item.price)}</span><span class="text-red-600 font-bold">${sym}${formatAmount(Math.ceil(item.price * (1 - SALE_DISCOUNT)))}</span>`
+                                : `<span class="text-[#4c111f] font-bold">${sym}${formatAmount(item.price)}</span>`;
 
                             return `
                                 <div onclick="openModal('${item.productId}', ${item.colorIndex}, '${item.clubType}')" class="group cursor-pointer bg-white rounded-xl md:rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200/70 flex flex-col ${isSoldOut ? 'opacity-65' : ''}">
@@ -4174,7 +4467,7 @@
                 document.getElementById('patchErrorMsg').classList.add('hidden');
                 document.querySelector('input[name="patchFont"][value="Serif"]').checked = true;
                 document.querySelector('input[name="patchPlacement"][value="Horizontal"]').checked = true;
-                document.getElementById('patchPriceLabel').textContent = `+${PRICING[currentCurrency].symbol}${PRICING[currentCurrency].patch.toFixed(2)}`;
+                document.getElementById('patchPriceLabel').textContent = `+${PRICING[currentCurrency].symbol}${formatAmount(PRICING[currentCurrency].patch)}`;
             }
 
             const isOneOfOne = viewCollectionKey === 'oneOfOne';
@@ -4231,8 +4524,8 @@
             }
             
             const formatClubPrice = (price) => {
-                if (!isSaleActive) return `<span class="text-[#4c111f]/70">${sym}${price}</span>`;
-                return `<span class="text-gray-400 line-through mr-1">${sym}${price}</span><span class="text-red-600 font-bold">${sym}${Math.ceil(price * (1 - SALE_DISCOUNT))}</span>`;
+                if (!isSaleActive) return `<span class="text-[#4c111f]/70">${sym}${formatAmount(price)}</span>`;
+                return `<span class="text-gray-400 line-through mr-1">${sym}${formatAmount(price)}</span><span class="text-red-600 font-bold">${sym}${formatAmount(Math.ceil(price * (1 - SALE_DISCOUNT)))}</span>`;
             };
 
             let html = '';
@@ -4343,11 +4636,11 @@
             
             if (isSaleActive) {
                 document.getElementById('modalPrice').innerHTML = `
-                    <s class="text-gray-400 text-xl mr-2">${sym}${displayOriginal}</s> 
-                    <span class="text-red-600">${sym}${displayFinal}</span>
+                    <s class="text-gray-400 text-xl mr-2">${sym}${formatAmount(displayOriginal)}</s> 
+                    <span class="text-red-600">${sym}${formatAmount(displayFinal)}</span>
                 `;
             } else {
-                document.getElementById('modalPrice').innerHTML = `${sym}${displayOriginal}`;
+                document.getElementById('modalPrice').innerHTML = `${sym}${formatAmount(displayOriginal)}`;
             }
         }
 
@@ -4624,10 +4917,10 @@
                     let patchPrice = 0;
                     
                     if (item.patch) {
-                        patchPrice = item.patch.price;
+                        patchPrice = PRICING[currentCurrency].patch;
                         patchHtml = `
                             <div class="mt-2 bg-[#4c111f]/5 rounded p-2 text-xs border border-[#4c111f]/10">
-                                <span class="font-bold text-[#4c111f] block mb-0.5">Custom Patch (+${sym}${patchPrice})</span>
+                                <span class="font-bold text-[#4c111f] block mb-0.5">Custom Patch (+${sym}${formatAmount(patchPrice)})</span>
                                 <span class="text-gray-600 block">Text: <strong>"${item.patch.text}"</strong></span>
                                 <span class="text-gray-500 block">Style: ${item.patch.font} | ${item.patch.placement}</span>
                             </div>
@@ -4638,8 +4931,8 @@
                     const itemTotal = itemBasePrice + patchPrice;
 
                     let priceHtmlBlock = isSaleActive 
-                        ? `<p class="text-gray-400 line-through text-[10px] m-0">${sym}${originalItemTotal}</p><p class="font-bold text-red-600 m-0">${sym}${itemTotal}</p>`
-                        : `<p class="font-bold text-primary m-0">${sym}${originalItemTotal}</p>`;
+                        ? `<p class="text-gray-400 line-through text-[10px] m-0">${sym}${formatAmount(originalItemTotal)}</p><p class="font-bold text-red-600 m-0">${sym}${formatAmount(itemTotal)}</p>`
+                        : `<p class="font-bold text-primary m-0">${sym}${formatAmount(originalItemTotal)}</p>`;
 
                     return `
                         <div class="flex gap-4 border-b border-gray-100 pb-4 items-start">
@@ -4679,17 +4972,21 @@
             let bundlesCount = Math.min(woodsCount, driversCount);
             let totalBundleDiscount = bundlesCount * p.bundleDiscount;
             productsTotal = productsTotal - totalBundleDiscount;
-            
-            let totalPatchFees = cart.reduce((total, item) => total + (item.patch ? item.patch.price : 0), 0);
+
+            let totalPatchFees = cart.reduce((total, item) => total + (item.patch ? p.patch : 0), 0);
 
             const zoneInput = document.querySelector('input[name="shippingZone"]:checked');
             let shippingFee = 0;
             let isPickup = false;
+            let isIntlAir = false;
             if (zoneInput) {
                 if (zoneInput.value === 'west') shippingFee = p.shippingWest;
                 else if (zoneInput.value === 'east') shippingFee = p.shippingEast;
                 else if (zoneInput.value === 'singapore') shippingFee = p.shipping;
-                else if (zoneInput.value === 'pickup') {
+                else if (zoneInput.value === 'international') {
+                    shippingFee = p.shipping;
+                    isIntlAir = true;
+                } else if (zoneInput.value === 'pickup') {
                     shippingFee = 0;
                     isPickup = true;
                 }
@@ -4709,7 +5006,7 @@
             const freeShipThreshold = currentCurrency === 'MYR' ? FREE_SHIPPING_MYR : FREE_SHIPPING_SGD;
             let isFreeShipping = false;
             
-            if (!isPickup && isSaleActive && (productsTotal + totalPatchFees >= freeShipThreshold)) {
+            if (!isPickup && !isIntlAir && (currentCurrency === 'MYR' || currentCurrency === 'SGD') && isSaleActive && (productsTotal + totalPatchFees >= freeShipThreshold)) {
                 shippingFee = 0;
                 isFreeShipping = true;
             }
@@ -4722,27 +5019,27 @@
                     discountAmount = subTotal * 0.10; 
                 }
                 promoSavings = discountAmount;
-                calculatedFinalTotal = subTotal - discountAmount;
+                calculatedFinalTotal = Math.round(subTotal - discountAmount);
                 
                 totalEl.innerHTML = `
-                    <span class="text-gray-400 line-through text-lg mr-2">${sym}${subTotal.toFixed(0)}</span>
-                    <span class="text-green-600">${sym}${calculatedFinalTotal.toFixed(0)}</span>
+                    <span class="text-gray-400 line-through text-lg mr-2">${sym}${formatAmount(subTotal)}</span>
+                    <span class="text-green-600">${sym}${formatAmount(calculatedFinalTotal)}</span>
                 `;
             } else {
-                calculatedFinalTotal = cart.length > 0 ? subTotal : 0;
-                totalEl.textContent = `${sym}${calculatedFinalTotal.toFixed(0)}`;
+                calculatedFinalTotal = cart.length > 0 ? Math.round(subTotal) : 0;
+                totalEl.textContent = `${sym}${formatAmount(calculatedFinalTotal)}`;
             }
 
             const breakdownEl = document.getElementById('cartBreakdown');
             if (breakdownEl) {
                 if (cart.length > 0) {
                     breakdownEl.classList.remove('hidden');
-                    document.getElementById('breakdownItems').textContent = `${sym}${rawItemsSubtotal.toFixed(0)}`;
+                    document.getElementById('breakdownItems').textContent = `${sym}${formatAmount(rawItemsSubtotal)}`;
 
                     const patchRow = document.getElementById('breakdownPatchRow');
                     if (totalPatchFees > 0) {
                         patchRow.classList.remove('hidden');
-                        document.getElementById('breakdownPatches').textContent = `${sym}${totalPatchFees.toFixed(0)}`;
+                        document.getElementById('breakdownPatches').textContent = `${sym}${formatAmount(totalPatchFees)}`;
                     } else {
                         patchRow.classList.add('hidden');
                     }
@@ -4750,7 +5047,7 @@
                     const bundleRow = document.getElementById('breakdownBundleRow');
                     if (totalBundleDiscount > 0) {
                         bundleRow.classList.remove('hidden');
-                        document.getElementById('breakdownBundle').textContent = `-${sym}${totalBundleDiscount.toFixed(0)}`;
+                        document.getElementById('breakdownBundle').textContent = `-${sym}${formatAmount(totalBundleDiscount)}`;
                     } else {
                         bundleRow.classList.add('hidden');
                     }
@@ -4758,7 +5055,7 @@
                     const promoRow = document.getElementById('breakdownPromoRow');
                     if (promoSavings > 0) {
                         promoRow.classList.remove('hidden');
-                        document.getElementById('breakdownPromo').textContent = `-${sym}${promoSavings.toFixed(0)}`;
+                        document.getElementById('breakdownPromo').textContent = `-${sym}${formatAmount(promoSavings)}`;
                     } else {
                         promoRow.classList.add('hidden');
                     }
@@ -4768,12 +5065,15 @@
                     if (isPickup) {
                         shipLabelEl.textContent = 'Self-Pickup (Glenmarie)';
                         shipValEl.innerHTML = '<span class="text-green-700 font-bold">FREE</span>';
+                    } else if (isIntlAir) {
+                        shipLabelEl.textContent = 'Air Freight (DHL/FedEx)';
+                        shipValEl.textContent = `${sym}${formatAmount(shippingFee)}`;
                     } else if (shippingFee === 0) {
                         shipLabelEl.textContent = 'Shipping';
                         shipValEl.innerHTML = '<span class="text-green-700 font-bold">FREE</span>';
                     } else {
                         shipLabelEl.textContent = 'Shipping';
-                        shipValEl.textContent = `${sym}${shippingFee.toFixed(0)}`;
+                        shipValEl.textContent = `${sym}${formatAmount(shippingFee)}`;
                     }
                 } else {
                     breakdownEl.classList.add('hidden');
@@ -4785,11 +5085,11 @@
             const upsellLink = document.getElementById('bundleUpsellLink');
             if (upsellBox && upsellText && upsellLink) {
                 if (driversCount > woodsCount) {
-                    upsellText.innerHTML = `<i class="fas fa-sparkles mr-1 text-accent"></i>Add a matching <strong>Wood</strong> cover to save <strong>${sym}${p.bundleDiscount}</strong>!`;
+                    upsellText.innerHTML = `<i class="fas fa-sparkles mr-1 text-accent"></i>Add a matching <strong>Wood</strong> cover to save <strong>${sym}${formatAmount(p.bundleDiscount)}</strong>!`;
                     upsellLink.setAttribute('href', '#shop-all-wood');
                     upsellBox.classList.remove('hidden');
                 } else if (woodsCount > driversCount) {
-                    upsellText.innerHTML = `<i class="fas fa-sparkles mr-1 text-accent"></i>Add a matching <strong>Driver</strong> cover to save <strong>${sym}${p.bundleDiscount}</strong>!`;
+                    upsellText.innerHTML = `<i class="fas fa-sparkles mr-1 text-accent"></i>Add a matching <strong>Driver</strong> cover to save <strong>${sym}${formatAmount(p.bundleDiscount)}</strong>!`;
                     upsellLink.setAttribute('href', '#shop-all-driver');
                     upsellBox.classList.remove('hidden');
                 } else {
@@ -5103,14 +5403,14 @@
         }
 
         function setupEventListeners() {
-            document.getElementById('cartBtn').addEventListener('click', openCart);
-            document.getElementById('closeCart').addEventListener('click', closeCart);
-            document.getElementById('cartOverlay').addEventListener('click', closeCart);
-            document.getElementById('closeModal').addEventListener('click', closeModal);
-            document.getElementById('mobileMenuBtn').addEventListener('click', openMenu);
-            document.getElementById('closeMenuBtn').addEventListener('click', closeMenu);
-            document.getElementById('menuOverlay').addEventListener('click', closeMenu);
-            document.getElementById('addToCartModalBtn').addEventListener('click', addToCart);
+            document.getElementById('cartBtn')?.addEventListener('click', openCart);
+            document.getElementById('closeCart')?.addEventListener('click', closeCart);
+            document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
+            document.getElementById('closeModal')?.addEventListener('click', closeModal);
+            document.getElementById('mobileMenuBtn')?.addEventListener('click', openMenu);
+            document.getElementById('closeMenuBtn')?.addEventListener('click', closeMenu);
+            document.getElementById('menuOverlay')?.addEventListener('click', closeMenu);
+            document.getElementById('addToCartModalBtn')?.addEventListener('click', addToCart);
             
             const headerSelectBtn = document.getElementById('customHeaderCountrySelect');
             const headerOptions = document.getElementById('customHeaderCountryOptions');
@@ -5225,10 +5525,13 @@
                 const cEmail = document.getElementById('custEmail').value.trim();
                 const cPhone = document.getElementById('custPhone').value.trim();
                 const cCountry = document.getElementById('custCountry').value;
+                const countryCfg = COUNTRY_CONFIG[cCountry] || COUNTRY_CONFIG.MY;
                 const cAddress = document.getElementById('custAddress').value.trim();
                 const cCity = document.getElementById('custCity').value.trim();
                 const cPost = document.getElementById('custPostcode').value.trim();
-                const cState = document.getElementById('custState').value;
+                const cState = countryCfg.isIntl
+                    ? (document.getElementById('custStateInput')?.value || '').trim()
+                    : document.getElementById('custState').value;
                 const err = document.getElementById('formError');
                 const zoneInput = document.querySelector('input[name="shippingZone"]:checked');
                 const isPickup = zoneInput && zoneInput.value === 'pickup';
@@ -5268,7 +5571,7 @@
 
                 const fullAddress = isPickup
                     ? 'SELF-PICKUP (Glenmarie, Shah Alam)'
-                    : `${cAddress}, ${cPost} ${cCity}, ${cState}, ${cCountry === 'SG' ? 'Singapore' : 'Malaysia'}`;
+                    : `${cAddress}, ${cPost} ${cCity}, ${cState}, ${countryCfg.name}`;
 
                 const payload = new URLSearchParams();
                 payload.append("amount", calculatedFinalTotal); 
